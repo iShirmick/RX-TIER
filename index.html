@@ -34,8 +34,28 @@
     .hero p { font-size: 1.25rem; color: #b0b0b0; max-width: 700px; margin: 0 auto 2rem; border-left: 4px solid var(--orange-main); text-align: left; background: rgba(20,20,20,0.6); backdrop-filter: blur(4px); padding: 1rem 2rem; border-radius: 0 20px 20px 0; }
     .badge { display: inline-block; background: var(--orange-main); color: #0a0a0a; font-weight: 800; padding: 0.6rem 2rem; border-radius: 40px; font-size: 1.1rem; letter-spacing: 2px; box-shadow: 0 0 30px rgba(255,140,26,0.6); text-transform: uppercase; }
     .container { max-width: 1400px; margin: 0 auto; padding: 3rem 2rem; flex: 1; width: 100%; }
-    .section-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 2.5rem; display: flex; align-items: center; gap: 15px; color: #fff; border-left: 8px solid var(--orange-main); padding-left: 25px; text-transform: uppercase; letter-spacing: 2px; }
-    .section-title i { color: var(--orange-main); font-size: 2rem; }
+    
+    /* ИСПРАВЛЕНИЕ 1: Полоса справа, иконка слева */
+    .section-title { 
+      font-size: 2.2rem; 
+      font-weight: 700; 
+      margin-bottom: 2.5rem; 
+      display: flex; 
+      align-items: center; 
+      gap: 15px; 
+      color: #fff; 
+      border-right: 8px solid var(--orange-main); /* Полоса справа */
+      padding-right: 25px; /* Отступ справа */
+      text-transform: uppercase; 
+      letter-spacing: 2px; 
+      justify-content: flex-start; /* Выравнивание по левому краю */
+    }
+    .section-title i { 
+      color: var(--orange-main); 
+      font-size: 2rem; 
+      order: -1; /* Иконка всегда слева от текста */
+    }
+    
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.6rem; margin-bottom: 3rem; }
     .card { background: var(--dark-card); border: 1px solid #2a2a2a; border-radius: 20px; padding: 1.6rem 1.4rem; transition: all 0.3s ease; box-shadow: 0 10px 20px -10px rgba(0,0,0,0.8); position: relative; overflow: hidden; }
     .card::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--orange-main), var(--orange-soft), transparent); opacity: 0; transition: 0.3s; }
@@ -278,7 +298,7 @@
     <nav>
       <a href="#pvp" data-page="pvp"><i class="fas fa-swords"></i> PvP</a>
       <a href="#speedrun" data-page="speedrun"><i class="fas fa-bolt"></i> Спидран</a>
-      <a href="#combo" data-page="combo"><i class="fas fa-fire"></i> Комбо</a>
+      <!-- Убрана вкладка Комбо -->
       <a href="#pillars" data-page="pillars"><i class="fas fa-chess-rook"></i> Столбы</a>
       <a href="#rankcalc" data-page="rankcalc"><i class="fas fa-calculator"></i> Ранг</a>
       <a href="#players" data-page="players"><i class="fas fa-users"></i> Игроки</a>
@@ -289,8 +309,9 @@
 
   <section class="hero" id="heroSection">
     <h1>RX TIER</h1>
+    <!-- ИСПРАВЛЕНИЕ 2: Новый текст под заголовком -->
     <p><i class="fas fa-fire" style="color: var(--orange-main); margin-right: 12px;"></i>
-      Твой путь к вершине PvP и скоростного прохождения Minecraft. Оранжевый драйв, максимум скорости.</p>
+      Добро пожаловать на официальный сайт сообщества. Здесь ты можешь проверить свой ранг, вызвать соперника на дуэль и узнать последние новости из мира Minecraft PvP.</p>
     <div class="badge"><i class="fas fa-skull"></i> PvP & SPEEDRUN <i class="fas fa-bolt"></i></div>
   </section>
 
@@ -311,14 +332,7 @@
       <div id="speedrunListBlock"></div>
     </div>
 
-    <div class="page" id="page-combo">
-      <h2 class="section-title"><i class="fas fa-fire"></i> Комбо — тир-лист</h2>
-      <div class="grid">
-        <div class="card"><i class="fas fa-bolt"></i><h3>Combo Master</h3><p>Комбинации ударов, кристаллов и способностей. Кто умеет связывать — тот побеждает.</p><span class="range"><i class="fas fa-star"></i> S-TIER → <i class="fas fa-star-of-life"></i> B-TIER</span></div>
-        <div class="card"><i class="fas fa-crosshairs"></i><h3>Combo Ladder</h3><p>Ладдер на арене с фиксированными китами. Чистая механика и скорость реакции.</p><span class="range"><i class="fas fa-shield-alt"></i> ELITE → <i class="fas fa-gem"></i> PURE</span></div>
-      </div>
-      <div id="comboListBlock"></div>
-    </div>
+    <!-- УДАЛЕНА СТРАНИЦА КОМБО -->
 
     <div class="page" id="page-pillars">
       <h2 class="section-title"><i class="fas fa-chess-rook"></i> PvP Столбы — тир-лист</h2>
@@ -420,7 +434,7 @@
           <div class="admin-tabs" style="border-bottom:none; margin-bottom:1rem; padding-bottom:0;">
             <button class="admin-tab active" data-scope="pvp"><i class="fas fa-swords"></i> PvP</button>
             <button class="admin-tab" data-scope="speedrun"><i class="fas fa-bolt"></i> Спидран</button>
-            <button class="admin-tab" data-scope="combo"><i class="fas fa-fire"></i> Комбо</button>
+            <!-- Убрана кнопка Комбо -->
             <button class="admin-tab" data-scope="pillars"><i class="fas fa-chess-rook"></i> Столбы</button>
           </div>
           <div class="scope-header">
@@ -494,7 +508,6 @@
     const DATA_FILE = "data.json";
     const REPO = "ТВОЙ_ЛОГИН/ТВОЙ_РЕПО"; // ЗАМЕНИ
 
-    // ИСПРАВЛЕНЫ ИКОНКИ (все бесплатные из FontAwesome 6)
     const PVP_MODES = [
       { id: "duels",    name: "Duels",       icon: "fa-swords" },
       { id: "crystal",  name: "Crystal PvP", icon: "fa-gem" },
@@ -510,7 +523,6 @@
     const SCOPES = {
       pvp:      { name: "PvP",      icon: "fa-swords" },
       speedrun: { name: "Спидран",  icon: "fa-bolt" },
-      combo:    { name: "Комбо",    icon: "fa-fire" },
       pillars:  { name: "Столбы",   icon: "fa-chess-rook" }
     };
 
@@ -584,7 +596,7 @@
       };
     }
 
-    const defaultData = { players: { pvp: [], speedrun: [], combo: [], pillars: [] } };
+    const defaultData = { players: { pvp: [], speedrun: [], pillars: [] } };
 
     let data = JSON.parse(JSON.stringify(defaultData));
     let players = data.players;
@@ -635,7 +647,7 @@
         const res = await fetch(DATA_FILE + "?t=" + Date.now());
         if (!res.ok) throw new Error("no file");
         const json = await res.json();
-        data = { players: { pvp: [], speedrun: [], combo: [], pillars: [] } };
+        data = { players: { pvp: [], speedrun: [], pillars: [] } };
         if (json.players) Object.keys(SCOPES).forEach(k => {
           data.players[k] = Array.isArray(json.players[k]) ? json.players[k] : [];
         });
@@ -753,7 +765,6 @@
       });
     }
 
-    // Иконки всех режимов + текстовый ранг
     function modeIconsHtml(p) {
       const ranks = p.pvpRanks || {};
       return PVP_MODES.map(m => {
@@ -826,7 +837,6 @@
     function renderAllScopeLists() {
       renderScopeList("pvp", "pvpListBlock");
       renderScopeList("speedrun", "speedrunListBlock");
-      renderScopeList("combo", "comboListBlock");
       renderScopeList("pillars", "pillarsListBlock");
     }
 
@@ -908,7 +918,7 @@
       try {
         const f = await ghGetFile();
         data = f.content; dataSha = f.sha;
-        if (!data.players) data.players = { pvp: [], speedrun: [], combo: [], pillars: [] };
+        if (!data.players) data.players = { pvp: [], speedrun: [], pillars: [] };
         Object.keys(SCOPES).forEach(k => { if (!Array.isArray(data.players[k])) data.players[k] = []; });
         players = data.players;
         normalizeAll();
@@ -1087,12 +1097,12 @@
     setInterval(loadPublicData, 60000);
     window.addEventListener("hashchange", () => {
       const hash = location.hash.replace("#", "");
-      if (["pvp","speedrun","combo","pillars","rankcalc","players","request"].includes(hash)) navigate(hash);
+      if (["pvp","speedrun","pillars","rankcalc","players","request"].includes(hash)) navigate(hash);
       else navigate("home");
     });
     (function initRoute() {
       const initial = location.hash.replace("#", "");
-      if (["pvp","speedrun","combo","pillars","rankcalc","players","request"].includes(initial)) navigate(initial);
+      if (["pvp","speedrun","pillars","rankcalc","players","request"].includes(initial)) navigate(initial);
       else navigate("home");
     })();
   </script>
