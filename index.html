@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RX TIER · PvP & Speedrun</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -16,7 +16,7 @@
     ::-webkit-scrollbar-track { background: #1a1a1a; }
     ::-webkit-scrollbar-thumb { background: var(--orange-main); border-radius: 8px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--orange-bright); }
-    body { background-color: #0b0b0b; font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif; color: #e0e0e0; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    body { background-color: #0b0b0b; font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif; color: #e0e0e0; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
     header { background: linear-gradient(145deg, #0f0f0f, #080808); border-bottom: 2px solid var(--orange-main); box-shadow: 0 0 25px rgba(255,140,26,0.2); padding: 1.2rem 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
     .logo { display: flex; align-items: center; gap: 10px; font-size: 2.2rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
     .logo:hover { transform: translateY(-2px); transition: 0.2s; }
@@ -222,8 +222,50 @@
     }
     .tg-ad-footer a:hover { background: var(--orange-bright); box-shadow: 0 0 15px rgba(255,140,26,0.4); }
 
+    /* ========== АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ ========== */
+    @media (max-width: 900px) {
+      .add-form { grid-template-columns: 1fr 1fr; } 
+      .add-form .btn { grid-column: span 2; }
+      .request-grid { grid-template-columns: 1fr; }
+      .player-row { grid-template-columns: 40px 1fr 40px; }
+      .player-row .p-score { display: none; }
+    }
+    @media (max-width: 800px) {
+      header { flex-direction: column; gap: 1rem; padding: 1rem; }
+      nav { justify-content: center; gap: 1rem; }
+      nav a { font-size: 1rem; }
+      .hero h1 { font-size: 2.8rem; letter-spacing: 3px; } 
+      .hero p { font-size: 1.1rem; padding: 0.8rem 1.2rem; }
+      .section-title { font-size: 1.8rem; } 
+      .footer-content { flex-direction: column; }
+      .tierlist-wrap { padding: 1rem; }
+      .tl-player { flex-direction: column; align-items: flex-start; }
+    }
     @media (max-width: 560px) {
-      .tg-ad-widget { bottom: 10px; right: 10px; width: calc(100% - 20px); }
+      .hero h1 { font-size: 2rem; } 
+      .grid { grid-template-columns: 1fr; }
+      .player-row { grid-template-columns: 1fr 40px; gap: 0.5rem; }
+      .player-row .avatar { display: none; }
+      .add-form { grid-template-columns: 1fr; } 
+      .add-form .btn { grid-column: span 1; }
+      .modal { padding: 1.8rem 1.2rem; } 
+      .request-section { padding: 1.5rem; }
+      .toast { bottom: 12px; width: calc(100% - 24px); }
+      
+      /* Адаптация рекламного окна */
+      .tg-ad-widget { 
+        bottom: 0; 
+        right: 0; 
+        width: 100%; 
+        border-radius: 20px 20px 0 0; 
+        border-bottom: none;
+      }
+      .tg-ad-body { max-height: 180px; }
+      .tierlist-table thead { display: none; }
+      .tierlist-table tbody td { display: block; width: 100%; border: none; padding: 0.3rem 0; }
+      .tierlist-table tbody tr { display: flex; flex-direction: column; padding: 1rem; border-bottom: 1px solid #262626; }
+      .tl-rank { margin-bottom: 0.5rem; }
+      .tl-mode-rank { font-size: 0.7rem; padding: 0.2rem 0.4rem; }
     }
   </style>
 </head>
@@ -238,10 +280,10 @@
       <a href="#speedrun" data-page="speedrun"><i class="fas fa-bolt"></i> Спидран</a>
       <a href="#combo" data-page="combo"><i class="fas fa-fire"></i> Комбо</a>
       <a href="#pillars" data-page="pillars"><i class="fas fa-chess-rook"></i> Столбы</a>
-      <a href="#rankcalc" data-page="rankcalc"><i class="fas fa-calculator"></i> Ранг по баллам</a>
+      <a href="#rankcalc" data-page="rankcalc"><i class="fas fa-calculator"></i> Ранг</a>
       <a href="#players" data-page="players"><i class="fas fa-users"></i> Игроки</a>
       <a href="#request" data-page="request"><i class="fas fa-paper-plane"></i> Заявки</a>
-      <a href="https://t.me/rxtier" target="_blank" rel="noopener"><i class="fab fa-telegram"></i> Telegram</a>
+      <a href="https://t.me/rxtier" target="_blank" rel="noopener"><i class="fab fa-telegram"></i> ТГК</a>
     </nav>
   </header>
 
@@ -452,13 +494,14 @@
     const DATA_FILE = "data.json";
     const REPO = "ТВОЙ_ЛОГИН/ТВОЙ_РЕПО"; // ЗАМЕНИ
 
+    // ИСПРАВЛЕНЫ ИКОНКИ (все бесплатные из FontAwesome 6)
     const PVP_MODES = [
       { id: "duels",    name: "Duels",       icon: "fa-swords" },
       { id: "crystal",  name: "Crystal PvP", icon: "fa-gem" },
       { id: "sword",    name: "Sword",       icon: "fa-sword" },
       { id: "axe",      name: "Axe",         icon: "fa-hammer" },
-      { id: "uhc",      name: "UHC",         icon: "fa-heart-pulse" },
-      { id: "sumo",     name: "Sumo",        icon: "fa-people-arrows" },
+      { id: "uhc",      name: "UHC",         icon: "fa-heart" },
+      { id: "sumo",     name: "Sumo",        icon: "fa-users" },
       { id: "nodebuff", name: "NoDebuff",    icon: "fa-ban" },
       { id: "builduhc", name: "BuildUHC",    icon: "fa-cubes" },
       { id: "pillars",  name: "Столбы",      icon: "fa-chess-rook" }
