@@ -621,14 +621,20 @@
       });
     }
 
-    // Иконки всех режимов
+    // === ОБНОВЛЕНО: Вывод иконки режима + текстовый ранг рядом с ней ===
     function modeIconsHtml(p) {
       const ranks = p.pvpRanks || {};
       return PVP_MODES.map(m => {
         const rank = ranks[m.id];
-        const active = !!rank;
-        return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}${rank ? ': ' + escapeAttr(rank) : ''}" style="${active ? '' : 'opacity:0.3;'}">
-          <i class="fas ${m.icon}"></i>
+        if (!rank) {
+          // Если ранга нет, показываем только блёклую иконку
+          return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: нет ранга" style="opacity:0.3;">
+            <i class="fas ${m.icon}"></i>
+          </span>`;
+        }
+        // Если ранг есть, выводим иконку + текст ранга
+        return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: ${escapeAttr(rank)}">
+          <i class="fas ${m.icon}"></i> ${escapeHtml(rank)}
         </span>`;
       }).join("");
     }
@@ -651,11 +657,11 @@
               <div class="tl-name-row">
                 <span class="tl-name">${escapeHtml(p.name)}</span>
               </div>
-              <div class="tl-name-row">
+              <div class="tl-name-row" style="gap: 8px;">
                 ${modeIconsHtml(p)}
               </div>
               <div class="tl-name-row">
-                <span class="tl-mode-rank" title="Общий ранг">
+                <span class="tl-mode-rank" title="Общий ранг" style="background:var(--orange-deep); color:#fff; border-color:#000;">
                   <i class="fas ${tierIcon(p.totalRank)}"></i> ${escapeHtml(p.totalRank || "—")}
                 </span>
               </div>
