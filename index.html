@@ -243,7 +243,7 @@
       <h2 class="section-title"><i class="fas fa-calculator"></i> Ранг по баллам</h2>
       <div class="request-section" style="max-width:700px;">
         <p style="color:#999; margin-bottom:1.8rem;">
-          Введи сумму баллов — узнаешь свой ранг.
+          Введи сумму баллов — узнаешь свой ранг. Чем выше баллы, тем выше тир.
         </p>
         <div class="request-grid" style="grid-template-columns:1fr;">
           <div>
@@ -400,6 +400,7 @@
       "PURE": "fa-gem", "ELITE": "fa-shield-alt", "MASTER": "fa-medal"
     };
 
+    // ИСПРАВЛЕНО: Баллы теперь соответствуют скриншоту. Самый высокий тир (HT1) требует 60+ баллов, самый низкий (LT5) — 1 балл.
     const RANK_THRESHOLDS = [
       { min: 60, max: 99999, rank: "HT1", name: "High Tier 1" },
       { min: 45, max: 59,    rank: "LT1", name: "Low Tier 1" },
@@ -461,13 +462,14 @@
       return Number(p.score) || 0;
     }
 
-    function modeScoresHtml(p) {
+    // Иконки всех режимов (без цифр)
+    function modeIconsHtml(p) {
       const scores = p.modeScores || {};
       return PVP_MODES.map(m => {
         const sc = Number(scores[m.id]) || 0;
-        if (!sc) return "";
-        return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: ${escapeAttr(String(sc))}">
-          <i class="fas ${m.icon}"></i> ${escapeHtml(String(sc))}
+        const active = sc > 0;
+        return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}" style="${active ? '' : 'opacity:0.3;'}">
+          <i class="fas ${m.icon}"></i>
         </span>`;
       }).join("");
     }
@@ -650,6 +652,7 @@
       });
     }
 
+    // Публичная строка игрока: аватар, ник, иконки режимов, под ними — ранг
     function playerRowHtml(p, i) {
       const rankClass = i === 0 ? "gold" : i === 1 ? "silver" : i === 2 ? "bronze" : "";
       const rowClass = i === 0 ? "top1" : i === 1 ? "top2" : i === 2 ? "top3" : "";
@@ -657,6 +660,10 @@
       const avatarHtml = skin
         ? `<img class="tl-avatar" src="${escapeAttr(skin)}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="tl-avatar-ph" style="display:none;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</div>`
         : `<div class="tl-avatar-ph">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</div>`;
+
+      const total = totalScore(p);
+      const rank = rankByScore(total);
+
       return `<tr class="${rowClass}">
         <td><div class="tl-rank ${rankClass}">${i + 1}</div></td>
         <td>
@@ -667,19 +674,23 @@
                 <span class="tl-name">${escapeHtml(p.name)}</span>
               </div>
               <div class="tl-name-row">
-                ${modeScoresHtml(p)}
+                ${modeIconsHtml(p)}
+              </div>
+              <div class="tl-name-row">
+                <span class="tl-mode-rank" title="Общий ранг">
+                  <i class="fas ${tierIcon(rank)}"></i> ${escapeHtml(rank)}
+                </span>
               </div>
             </div>
           </div>
         </td>
-        <td class="tl-score">${totalScore(p)} / 100</td>
-        <td></td>
       </tr>`;
     }
 
     function renderScopeList(scopeKey, containerId) {
       const container = document.getElementById(containerId); if (!container) return;
       const scope = SCOPES[scopeKey];
+      // Сортировка: от большего количества баллов к меньшему (HT1 вверху, LT5 внизу)
       const list = [...(players[scopeKey] || [])].sort((a, b) => totalScore(b) - totalScore(a));
       let html = `<div class="tierlist-wrap">
         <div class="tierlist-head">
@@ -692,7 +703,6 @@
       }
       html += `<table class="tierlist-table"><thead><tr>
         <th style="width:50px;">#</th><th>Игрок</th>
-        <th style="width:100px; text-align:right;">Очки</th><th style="width:60px;"></th>
       </tr></thead><tbody>`;
       list.forEach((p, i) => { html += playerRowHtml(p, i); });
       html += `</tbody></table></div>`;
@@ -710,6 +720,7 @@
       let html = "";
       Object.keys(SCOPES).forEach(scopeKey => {
         const scope = SCOPES[scopeKey];
+        // Сортировка: от большего количества баллов к меньшему (HT1 вверху, LT5 внизу)
         const list = [...(players[scopeKey] || [])].sort((a, b) => totalScore(b) - totalScore(a));
         html += `<div class="tierlist-wrap">
           <div class="tierlist-head">
@@ -721,7 +732,6 @@
         } else {
           html += `<table class="tierlist-table"><thead><tr>
             <th style="width:50px;">#</th><th>Игрок</th>
-            <th style="width:100px; text-align:right;">Очки</th><th style="width:60px;"></th>
           </tr></thead><tbody>`;
           list.forEach((p, i) => { html += playerRowHtml(p, i); });
           html += `</tbody></table>`;
@@ -819,13 +829,16 @@
         const avatarHtml = skin
           ? `<img src="${escapeAttr(skin)}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span style="display:none;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</span>`
           : escapeHtml((p.name||"?").charAt(0).toUpperCase());
+        const total = totalScore(p);
+        const rank = rankByScore(total);
         return `<div class="player-row" data-index="${idx}">
           <div class="avatar">${avatarHtml}</div>
           <div class="p-name">
             <div class="p-name-row">${escapeHtml(p.name)}</div>
-            <div class="p-name-row">${modeScoresHtml(p)}</div>
+            <div class="p-name-row">${modeIconsHtml(p)}</div>
+            <div class="p-name-row"><span class="tl-mode-rank"><i class="fas ${tierIcon(rank)}"></i> ${escapeHtml(rank)}</span></div>
           </div>
-          <div class="p-score">${totalScore(p)} / 100</div>
+          <div class="p-score">${total} / 100</div>
           <div class="p-edit">
             <button class="btn ghost small" data-edit="${idx}"><i class="fas fa-pen"></i></button>
             <button class="btn danger small" data-del="${idx}"><i class="fas fa-trash"></i></button>
