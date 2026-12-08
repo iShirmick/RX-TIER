@@ -70,6 +70,7 @@
       padding: 12px 16px;
       margin-bottom: 10px;
       transition: 0.2s;
+      position: relative;
     }
     .player-card-row:hover { border-color: var(--orange-deep); background: #181818; }
     .player-card-row.top1 { background: linear-gradient(90deg, rgba(255,184,107,0.1), transparent); border-color: #5c3a00; }
@@ -103,6 +104,10 @@
       justify-content: center;
     }
     
+    .pc-name-row {
+      display: flex; align-items: center; gap: 10px;
+    }
+    
     .pc-name {
       font-size: 1.15rem; font-weight: 800; color: #fff;
       display: flex; align-items: center; gap: 8px;
@@ -117,9 +122,13 @@
     .region-ME { background: var(--me-color); color: #000; }
     .region-None { display: none; }
 
-    .pc-total {
+    /* ВЫВОД БАЛЛОВ СПРАВА */
+    .pc-points-badge {
+      margin-left: auto;
       font-size: 0.85rem; color: var(--gold); font-weight: 700;
       display: flex; align-items: center; gap: 6px;
+      background: rgba(255,184,107,0.1); border: 1px solid rgba(255,184,107,0.3);
+      padding: 4px 10px; border-radius: 8px;
     }
 
     .pc-modes-grid {
@@ -200,7 +209,7 @@
     .scope-header h3 { font-size: 1.4rem; color: #fff; display: flex; align-items: center; gap: 10px; }
     .scope-header h3 i { color: var(--orange-main); }
     .scope-count { color: #777; font-size: 0.9rem; }
-    .add-form { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr auto; gap: 0.8rem; margin-bottom: 1.8rem; background: #141414; padding: 1.2rem; border-radius: 16px; border: 1px solid #262626; }
+    .add-form { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr auto; gap: 0.8rem; margin-bottom: 1.8rem; background: #141414; padding: 1.2rem; border-radius: 16px; border: 1px solid #262626; }
     .add-form input, .add-form select { background: #0d0d0d; border: 1px solid #333; border-radius: 10px; padding: 0.75rem 0.9rem; color: #fff; font-size: 0.95rem; outline: none; transition: 0.2s; width: 100%; font-family: inherit; }
     .add-form input:focus, .add-form select:focus { border-color: var(--orange-main); }
     .add-form input::placeholder { color: #666; }
@@ -436,6 +445,7 @@
             <h3 id="scopeTitle"><i class="fas fa-list"></i> PvP — игроки</h3>
             <span class="scope-count" id="scopeCount">0 / 100</span>
           </div>
+          <!-- ДОБАВЛЕНО ПОЛЕ ДЛЯ БАЛЛОВ (points) -->
           <div class="add-form">
             <input type="text" id="newName" placeholder="Ник в Minecraft" maxlength="32">
             <select id="newRegion">
@@ -450,6 +460,7 @@
               <option>HT1</option><option>HT2</option><option>HT3</option><option>HT4</option><option>HT5</option>
               <option>LT1</option><option>LT2</option><option>LT3</option><option>LT4</option><option>LT5</option>
             </select>
+            <input type="number" id="newPoints" placeholder="Баллы (напр. 450)" min="0">
             <input type="text" id="newSkin" placeholder="Скин (URL, опц.)">
             <button class="btn" id="addPlayerBtn"><i class="fas fa-plus"></i> Добавить</button>
           </div>
@@ -592,6 +603,7 @@
       return {
         name: p.name || "",
         region: p.region || "",
+        points: Number(p.points) || 0,
         skin: p.skin || "",
         totalRank: p.totalRank || "—",
         pvpRanks: p.pvpRanks || {}
@@ -739,7 +751,7 @@
     const ghTokenInput = $("githubToken"), ghRepoInput = $("githubRepo");
     const adminTabs = $("adminTabs"), tabPlayers = $("tabPlayers");
     const scopeTitle = $("scopeTitle"), scopeCount = $("scopeCount"), playerList = $("playerList");
-    const newName = $("newName"), newRegion = $("newRegion"), newTotalRank = $("newTotalRank"), newSkin = $("newSkin");
+    const newName = $("newName"), newRegion = $("newRegion"), newTotalRank = $("newTotalRank"), newPoints = $("newPoints"), newSkin = $("newSkin");
     const addPlayerBtn = $("addPlayerBtn");
     const logoutBtn = $("logoutBtn"), publicLists = $("publicLists");
     const toast = $("toast");
@@ -805,7 +817,7 @@
       });
     }
 
-    // ОБНОВЛЕНО: Карточка игрока в стиле скриншота
+    // ОБНОВЛЕНО: Карточка игрока в стиле скриншота с баллами справа
     function playerCardHtml(p, i) {
       const placeClass = i === 0 ? "gold" : i === 1 ? "silver" : i === 2 ? "bronze" : "";
       const rowClass = i === 0 ? "top1" : i === 1 ? "top2" : i === 2 ? "top3" : "";
@@ -835,11 +847,17 @@
         <div class="pc-place ${placeClass}">${i + 1}</div>
         ${avatarHtml}
         <div class="pc-info">
-          <div class="pc-name">
-            ${escapeHtml(p.name)}
-            ${regionHtml}
+          <div class="pc-name-row">
+            <div class="pc-name">
+              ${escapeHtml(p.name)}
+              ${regionHtml}
+            </div>
+            ${p.points > 0 ? `
+            <div class="pc-points-badge">
+              <i class="fas fa-star"></i> ${p.points} PTS
+            </div>` : ''}
           </div>
-          <div class="pc-total">
+          <div class="pc-total" style="margin-top: 4px; margin-bottom: 2px;">
             <i class="fas fa-crown" style="color:var(--gold); font-size:0.8rem;"></i> ${escapeHtml(p.totalRank || "—")}
           </div>
           <div class="pc-modes-grid">
@@ -1020,6 +1038,7 @@
       newName.value = p.name || ""; 
       newRegion.value = p.region || "";
       newTotalRank.value = p.totalRank || "";
+      newPoints.value = p.points || 0; // добавлено поле баллов
       newSkin.value = p.skin || "";
       setModeRanks(p.pvpRanks);
       addPlayerBtn.innerHTML = `<i class="fas fa-save"></i> Сохранить`;
@@ -1028,7 +1047,7 @@
     }
     function cancelEdit() {
       editingIndex = -1;
-      newName.value = ""; newRegion.value = ""; newTotalRank.value = ""; newSkin.value = "";
+      newName.value = ""; newRegion.value = ""; newTotalRank.value = ""; newPoints.value = ""; newSkin.value = "";
       setModeRanks({});
       addPlayerBtn.innerHTML = `<i class="fas fa-plus"></i> Добавить`;
       addPlayerBtn.classList.remove("success");
@@ -1039,12 +1058,13 @@
       if (!name) { alert("Введите ник."); newName.focus(); return; }
       const region = newRegion.value;
       const totalRank = newTotalRank.value.trim() || "—";
+      const points = parseInt(newPoints.value, 10) || 0;
       const skin = newSkin.value.trim();
       const pvpRanks = getModeRanks();
       const list = players[currentScope];
 
       if (editingIndex >= 0) {
-        list[editingIndex] = { name, region, totalRank, skin, pvpRanks };
+        list[editingIndex] = { name, region, totalRank, points, skin, pvpRanks };
         data.players = players; await pushToGitHub(); refreshAll();
         showToast(`«${name}» обновлён`, "fa-save"); cancelEdit(); return;
       }
@@ -1052,15 +1072,15 @@
       if (list.some(p => p.name.toLowerCase() === name.toLowerCase())) {
         if (!confirm(`«${name}» уже есть. Добавить ещё?`)) return;
       }
-      list.push({ name, region, totalRank, skin, pvpRanks });
+      list.push({ name, region, totalRank, points, skin, pvpRanks });
       data.players = players; await pushToGitHub(); refreshAll();
       showToast(`«${name}» добавлен`, "fa-user-plus");
-      newName.value = ""; newRegion.value = ""; newTotalRank.value = ""; newSkin.value = "";
+      newName.value = ""; newRegion.value = ""; newTotalRank.value = ""; newPoints.value = ""; newSkin.value = "";
       setModeRanks({});
       newName.focus();
     }
     addPlayerBtn.addEventListener("click", addOrSavePlayer);
-    [newName, newRegion, newTotalRank, newSkin].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") addOrSavePlayer(); }));
+    [newName, newRegion, newTotalRank, newPoints, newSkin].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") addOrSavePlayer(); }));
 
     function fillRequestModes() {
       $("reqMode").innerHTML = PVP_MODES.map(m => `<option value="${escapeAttr(m.name)}">${escapeHtml(m.name)}</option>`).join("") + `<option value="Любой">Любой</option>`;
