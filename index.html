@@ -361,7 +361,6 @@
     const ADMIN_PASSWORD = "RX_Admin_2025!x9#Kp7";
     const MAX_PLAYERS = 100;
     const DATA_FILE = "data.json";
-
     const REPO = "ТВОЙ_ЛОГИН/ТВОЙ_РЕПО"; // ЗАМЕНИ
 
     const PVP_MODES = [
@@ -406,9 +405,7 @@
 
     const TIER_OPTIONS = ["", "RX+", "RX", "HT1", "HT2", "HT3", "HT4", "HT5", "LT1", "LT2", "LT3", "LT4", "LT5"];
 
-    function tierIcon(tier) {
-      return TIER_ICONS[tier] || "fa-tag";
-    }
+    function tierIcon(tier) { return TIER_ICONS[tier] || "fa-tag"; }
 
     function rankByScore(score) {
       let s = Number(score) || 0;
@@ -671,7 +668,6 @@
     function renderScopeList(scopeKey, containerId) {
       const container = document.getElementById(containerId); if (!container) return;
       const scope = SCOPES[scopeKey];
-      // Сортируем по алфавиту рангов (HT1, HT2... LT5)
       const tierOrder = { "RX+": 0, "RX": 1, "HT1": 2, "HT2": 3, "HT3": 4, "HT4": 5, "HT5": 6, "LT1": 7, "LT2": 8, "LT3": 9, "LT4": 10, "LT5": 11, "—": 99 };
       const list = [...(players[scopeKey] || [])].sort((a, b) => (tierOrder[a.totalRank] ?? 99) - (tierOrder[b.totalRank] ?? 99));
 
