@@ -1,10 +1,18 @@
 {
   "players": {
     "pvp": [
-    { "name": "KURATH67", "tier": "RX+", "score": 20, "skin": "https://static-cdn.jtvnw.net/jtv_user_pictures/63c9a64d-d36d-492c-889a-75767e409069-profile_image-70x70.png" }
-       ],
+      { "name": "KURATH67",  "tier": "RX+", "score": 20,   "skin": "https://static-cdn.jtvnw.net/jtv_user_pictures/63c9a64d-d36d-492c-889a-75767e409069-profile_image-70x70.png", "icon": "fa-crown",  "pvpMode": "duels" },
+      { "name": "CrystalKing","tier": "HT1", "score": 2630, "skin": "", "icon": "fa-fire",   "pvpMode": "crystal" },
+      { "name": "BladeMaster","tier": "HT2", "score": 2510, "skin": "", "icon": "fa-fire",   "pvpMode": "sword" },
+      { "name": "AxeWarden",  "tier": "HT3", "score": 2380, "skin": "", "icon": "fa-fire",   "pvpMode": "axe" },
+      { "name": "UHCHunter",  "tier": "RX",  "score": 2750, "skin": "", "icon": "fa-crown",  "pvpMode": "uhc" },
+      { "name": "SumoPush",   "tier": "LT1", "score": 1900, "skin": "", "icon": "fa-leaf",   "pvpMode": "sumo" },
+      { "name": "NoDebuffPro","tier": "LT2", "score": 1750, "skin": "", "icon": "fa-leaf",   "pvpMode": "nodebuff" },
+      { "name": "BuildUHCMaster","tier": "RX+", "score": 2800, "skin": "", "icon": "fa-crown", "pvpMode": "builduhc" },
+      { "name": "PillarKing", "tier": "HT1", "score": 2450, "skin": "", "icon": "fa-fire",   "pvpMode": "pillars" }
+    ],
     "speedrun": [],
-    "combo": []
-  },
-  "requests": []
+    "combo": [],
+    "pillars": []
+  }
 }
