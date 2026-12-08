@@ -387,15 +387,15 @@
           Заполни форму и нажми «Отправить заявку». Данные уйдут напрямую организаторам.
         </p>
         
-        <!-- ВАЖНО: Замени ТВОЙ_ID на реальный ID твоей формы из FormTango -->
-        <form action="https://formtango.com/f/ТВОЙ_ID" method="POST" class="request-grid" id="pvpRequestForm">
+        <!-- ТУТ ТВОЯ ССЫЛКА ОТ FORMTANGO -->
+        <form action="https://formtango.com/f/zqr2c87yjp" method="POST" class="request-grid" id="pvpRequestForm">
           <div><label class="field-label" for="reqName">Твой никнейм *</label><input type="text" id="reqName" name="name" placeholder="Например: xFlame" maxlength="32" required></div>
           <div><label class="field-label" for="reqContact">Discord / контакт *</label><input type="text" id="reqContact" name="contact" placeholder="например: user#1234" maxlength="64" required></div>
           <div><label class="field-label" for="reqOpponent">С кем хочешь PvP *</label><input type="text" id="reqOpponent" name="opponent" placeholder="Ник соперника или 'любой'" maxlength="32" required></div>
           <div><label class="field-label" for="reqMode">Режим</label><select id="reqMode" name="mode"></select></div>
           <div class="full"><label class="field-label" for="reqMessage">Сообщение (опыт, тир, пожелания)</label><textarea id="reqMessage" name="message" placeholder="Расскажи о себе..." maxlength="500"></textarea></div>
           
-          <!-- Скрытое поле для защиты от спама (honeypot), рекомендуется FormTango -->
+          <!-- Скрытое поле для защиты от спама (honeypot) -->
           <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
           
           <div class="full" style="display:flex; gap:1rem; flex-wrap:wrap;">
