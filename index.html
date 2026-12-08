@@ -128,13 +128,13 @@
     .add-form input, .add-form select { background: #0d0d0d; border: 1px solid #333; border-radius: 10px; padding: 0.75rem 0.9rem; color: #fff; font-size: 0.95rem; outline: none; transition: 0.2s; width: 100%; font-family: inherit; }
     .add-form input:focus, .add-form select:focus { border-color: var(--orange-main); }
     .add-form input::placeholder { color: #666; }
-    .mode-ranks-box { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.2rem; background: #141414; padding: 1rem; border-radius: 16px; border: 1px solid #262626; }
-    .mode-ranks-box .mode-row { display: flex; align-items: center; gap: 8px; }
-    .mode-ranks-box .mode-row i { color: var(--orange-main); width: 18px; text-align: center; }
-    .mode-ranks-box .mode-row span { width: 130px; font-size: 0.9rem; color: #ccc; }
-    .mode-ranks-box .mode-row input { flex: 1; background: #0d0d0d; border: 1px solid #333; border-radius: 8px; padding: 0.4rem 0.6rem; color: #fff; font-family: inherit; }
+    .mode-scores-box { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.2rem; background: #141414; padding: 1rem; border-radius: 16px; border: 1px solid #262626; }
+    .mode-scores-box .mode-row { display: flex; align-items: center; gap: 8px; }
+    .mode-scores-box .mode-row i { color: var(--orange-main); width: 18px; text-align: center; }
+    .mode-scores-box .mode-row span { width: 130px; font-size: 0.9rem; color: #ccc; }
+    .mode-scores-box .mode-row input { flex: 1; background: #0d0d0d; border: 1px solid #333; border-radius: 8px; padding: 0.4rem 0.6rem; color: #fff; font-family: inherit; }
     .player-list { display: flex; flex-direction: column; gap: 0.7rem; }
-    .player-row { display: grid; grid-template-columns: 44px 1fr 100px 88px 44px; gap: 0.8rem; align-items: center; background: #121212; border: 1px solid #242424; border-radius: 14px; padding: 0.8rem 1rem; transition: 0.2s; }
+    .player-row { display: grid; grid-template-columns: 44px 1fr 120px 88px 44px; gap: 0.8rem; align-items: center; background: #121212; border: 1px solid #242424; border-radius: 14px; padding: 0.8rem 1rem; transition: 0.2s; }
     .player-row:hover { border-color: var(--orange-deep); background: #161616; }
     .player-row .avatar { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, #2a1a00, #3d2500); display: flex; align-items: center; justify-content: center; color: var(--orange-main); font-weight: 800; font-size: 1.1rem; border: 1px solid var(--orange-deep); overflow: hidden; }
     .player-row .avatar img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
@@ -158,7 +158,7 @@
     @media (max-width: 900px) {
       .add-form { grid-template-columns: 1fr 1fr; } .add-form .btn { grid-column: span 2; }
       .request-grid { grid-template-columns: 1fr; }
-      .player-row { grid-template-columns: 40px 1fr 80px 40px; } .player-row .p-edit { grid-column: span 2; }
+      .player-row { grid-template-columns: 40px 1fr 100px 40px; } .player-row .p-edit { grid-column: span 2; }
     }
     @media (max-width: 800px) {
       header { flex-direction: column; gap: 1rem; padding: 1rem; }
@@ -186,6 +186,7 @@
       <a href="#speedrun" data-page="speedrun"><i class="fas fa-bolt"></i> Спидран</a>
       <a href="#combo" data-page="combo"><i class="fas fa-fire"></i> Комбо</a>
       <a href="#pillars" data-page="pillars"><i class="fas fa-chess-rook"></i> Столбы</a>
+      <a href="#rankcalc" data-page="rankcalc"><i class="fas fa-calculator"></i> Ранг по баллам</a>
       <a href="#players" data-page="players"><i class="fas fa-users"></i> Игроки</a>
       <a href="#request" data-page="request"><i class="fas fa-paper-plane"></i> Заявки</a>
       <a href="https://t.me/rxtier" target="_blank" rel="noopener"><i class="fab fa-telegram"></i> Telegram</a>
@@ -236,6 +237,32 @@
         </div>
       </div>
       <div id="pillarsListBlock"></div>
+    </div>
+
+    <div class="page" id="page-rankcalc">
+      <h2 class="section-title"><i class="fas fa-calculator"></i> Ранг по баллам</h2>
+      <div class="request-section" style="max-width:700px;">
+        <p style="color:#999; margin-bottom:1.8rem;">
+          Введи сумму баллов — узнаешь свой ранг.
+        </p>
+        <div class="request-grid" style="grid-template-columns:1fr;">
+          <div>
+            <label class="field-label" for="calcScore">Баллы</label>
+            <input type="number" id="calcScore" placeholder="Например: 50" min="0">
+          </div>
+          <div class="full">
+            <button class="btn" id="calcRankBtn"><i class="fas fa-calculator"></i> Узнать ранг</button>
+          </div>
+          <div class="full" id="calcResult"></div>
+        </div>
+        <div style="margin-top:2rem;">
+          <h3 style="color:#fff; margin-bottom:1rem; font-size:1.2rem;"><i class="fas fa-list" style="color:var(--orange-main);"></i> Таблица рангов</h3>
+          <table class="tierlist-table">
+            <thead><tr><th>TIER</th><th>NAME</th><th style="text-align:right;">POINTS</th></tr></thead>
+            <tbody id="rankTableBody"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
     <div class="page" id="page-players">
@@ -311,8 +338,8 @@
             <select id="newTier">
               <option value="">Тир</option>
               <option>RX+</option><option>RX</option>
-              <option>HT1</option><option>HT2</option><option>HT3</option><option>HT4</option>
-              <option>LT1</option><option>LT2</option><option>LT3</option>
+              <option>HT1</option><option>HT2</option><option>HT3</option><option>HT4</option><option>HT5</option>
+              <option>LT1</option><option>LT2</option><option>LT3</option><option>LT4</option><option>LT5</option>
               <option>SUB 16</option><option>SUB 17</option><option>SUB 18</option><option>SUB 20</option>
               <option>WR</option><option>S-TIER</option><option>A-TIER</option><option>B-TIER</option>
               <option>PURE</option><option>ELITE</option><option>MASTER</option>
@@ -321,8 +348,8 @@
             <input type="text" id="newSkin" placeholder="Скин (URL, опц.)">
             <button class="btn" id="addPlayerBtn"><i class="fas fa-plus"></i> Добавить</button>
           </div>
-          <div class="mode-ranks-box" id="modeRanksBox">
-            <span style="color:#888; font-size:0.85rem;">Ранги по режимам (пусто = не показывать):</span>
+          <div class="mode-scores-box" id="modeScoresBox">
+            <span style="color:#888; font-size:0.85rem;">Баллы по режимам (0–100):</span>
           </div>
           <div class="player-list" id="playerList"></div>
         </div>
@@ -365,36 +392,92 @@
 
     const TIER_ICONS = {
       "RX+": "fa-crown", "RX": "fa-crown",
-      "HT1": "fa-fire", "HT2": "fa-fire", "HT3": "fa-fire", "HT4": "fa-fire",
-      "LT1": "fa-leaf", "LT2": "fa-leaf", "LT3": "fa-leaf",
+      "HT1": "fa-fire", "HT2": "fa-fire", "HT3": "fa-fire", "HT4": "fa-fire", "HT5": "fa-fire",
+      "LT1": "fa-leaf", "LT2": "fa-leaf", "LT3": "fa-leaf", "LT4": "fa-leaf", "LT5": "fa-leaf",
       "SUB 16": "fa-stopwatch", "SUB 17": "fa-stopwatch", "SUB 18": "fa-stopwatch", "SUB 20": "fa-stopwatch",
       "WR": "fa-trophy",
       "S-TIER": "fa-star", "A-TIER": "fa-star-half-alt", "B-TIER": "fa-star-of-life",
       "PURE": "fa-gem", "ELITE": "fa-shield-alt", "MASTER": "fa-medal"
     };
 
+    const RANK_THRESHOLDS = [
+      { min: 60, max: 99999, rank: "HT1", name: "High Tier 1" },
+      { min: 45, max: 59,    rank: "LT1", name: "Low Tier 1" },
+      { min: 30, max: 44,    rank: "HT2", name: "High Tier 2" },
+      { min: 20, max: 29,    rank: "LT2", name: "Low Tier 2" },
+      { min: 10, max: 19,    rank: "HT3", name: "High Tier 3" },
+      { min: 6,  max: 9,     rank: "LT3", name: "Low Tier 3" },
+      { min: 4,  max: 5,     rank: "HT4", name: "High Tier 4" },
+      { min: 3,  max: 3,     rank: "LT4", name: "Low Tier 4" },
+      { min: 2,  max: 2,     rank: "HT5", name: "High Tier 5" },
+      { min: 1,  max: 1,     rank: "LT5", name: "Low Tier 5" },
+      { min: 0,  max: 0,     rank: "—",   name: "Нет ранга" }
+    ];
+
     function tierIcon(tier) {
       return TIER_ICONS[tier] || "fa-tag";
     }
 
-    function modeRanksHtml(p) {
-      const ranks = p.pvpRanks || {};
-      return Object.keys(ranks).map(id => {
-        const m = PVP_MODES.find(x => x.id === id);
-        if (!m) return "";
-        const rank = ranks[id];
-        if (!rank) return "";
-        return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: ${escapeAttr(rank)}">
-          <i class="fas ${m.icon}"></i> ${escapeHtml(rank)}
+    function rankByScore(score) {
+      let s = Number(score) || 0;
+      const row = RANK_THRESHOLDS.find(r => s >= r.min && s <= r.max);
+      return row ? row.rank : "—";
+    }
+
+    function renderRankTable() {
+      const tbody = $("rankTableBody"); if (!tbody) return;
+      tbody.innerHTML = RANK_THRESHOLDS.map(r => {
+        const pointsText = r.max >= 99999 ? r.min + "+" : (r.min === r.max ? r.min : r.min + " – " + r.max);
+        return `
+          <tr>
+            <td><span class="tl-mode-rank" style="font-size:0.9rem;"><i class="fas ${tierIcon(r.rank)}"></i> ${escapeHtml(r.rank)}</span></td>
+            <td style="color:#ddd;">${escapeHtml(r.name)}</td>
+            <td style="text-align:right; font-weight:700; color:var(--orange-main);">${escapeHtml(pointsText)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function calcRank() {
+      const score = $("calcScore").value.trim();
+      if (score === "") { alert("Введи баллы."); return; }
+      let s = Number(score) || 0;
+      const rankObj = RANK_THRESHOLDS.find(r => s >= r.min && s <= r.max) || { rank: "—", name: "Нет ранга" };
+      $("calcResult").innerHTML = `
+        <div style="background:#141414; border:1px solid var(--orange-deep); border-radius:16px; padding:1.5rem; text-align:center;">
+          <div style="color:#888; font-size:0.9rem; margin-bottom:0.5rem;">Твой ранг за ${escapeHtml(String(s))} баллов:</div>
+          <span class="tl-mode-rank" style="font-size:1.5rem; padding:0.5rem 1.5rem;">
+            <i class="fas ${tierIcon(rankObj.rank)}"></i> ${escapeHtml(rankObj.rank)}
+          </span>
+          <div style="color:#aaa; margin-top:0.6rem; font-size:0.9rem;">${escapeHtml(rankObj.name)}</div>
+        </div>
+      `;
+    }
+
+    function totalScore(p) {
+      if (p.modeScores && typeof p.modeScores === "object") {
+        return Object.values(p.modeScores).reduce((a, b) => a + (Number(b) || 0), 0);
+      }
+      return Number(p.score) || 0;
+    }
+
+    function modeScoresHtml(p) {
+      const scores = p.modeScores || {};
+      return PVP_MODES.map(m => {
+        const sc = Number(scores[m.id]) || 0;
+        if (!sc) return "";
+        return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: ${escapeAttr(String(sc))}">
+          <i class="fas ${m.icon}"></i> ${escapeHtml(String(sc))}
         </span>`;
       }).join("");
     }
 
     function normalizePlayer(p) {
-      return {
-        ...p,
-        pvpRanks: p.pvpRanks && typeof p.pvpRanks === "object" ? p.pvpRanks : {}
-      };
+      const ms = {};
+      PVP_MODES.forEach(m => {
+        ms[m.id] = Number(p.modeScores && p.modeScores[m.id]) || 0;
+      });
+      return { ...p, modeScores: ms };
     }
 
     const defaultData = { players: { pvp: [], speedrun: [], combo: [], pillars: [] } };
@@ -523,7 +606,7 @@
         <div class="card" style="grid-column: 1 / -1;">
           <i class="fas fa-swords"></i>
           <h3>PvP Режимы</h3>
-          <p>У каждого игрока — свой ранг в каждом режиме.</p>
+          <p>Баллы по каждому режиму (0–100), общий балл — сумма. Максимум 100 → RX+.</p>
           <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1rem;">
             ${PVP_MODES.map(m => `
               <span class="tl-mode-rank" style="font-size:0.85rem; padding:0.3rem 0.9rem;">
@@ -535,33 +618,35 @@
       `;
     }
 
-    function fillModeRanksBox() {
-      const box = $("modeRanksBox"); if (!box) return;
-      box.innerHTML = `<span style="color:#888; font-size:0.85rem;">Ранги по режимам (пусто = не показывать):</span>` +
+    function fillModeScoresBox() {
+      const box = $("modeScoresBox"); if (!box) return;
+      box.innerHTML = `<span style="color:#888; font-size:0.85rem;">Баллы по режимам (0–100):</span>` +
         PVP_MODES.map(m => `
           <div class="mode-row">
             <i class="fas ${m.icon}"></i>
             <span>${escapeHtml(m.name)}</span>
-            <input type="text" data-mode-rank="${escapeAttr(m.id)}" placeholder="Ранг" maxlength="20">
+            <input type="number" data-mode-score="${escapeAttr(m.id)}" placeholder="0–100" min="0" max="100">
           </div>
         `).join("");
     }
 
-    function getModeRanks() {
-      const box = $("modeRanksBox"); if (!box) return {};
-      const ranks = {};
-      box.querySelectorAll("input[data-mode-rank]").forEach(inp => {
-        const v = inp.value.trim();
-        if (v) ranks[inp.dataset.modeRank] = v;
+    function getModeScores() {
+      const box = $("modeScoresBox"); if (!box) return {};
+      const scores = {};
+      box.querySelectorAll("input[data-mode-score]").forEach(inp => {
+        let v = parseInt(inp.value, 10);
+        if (isNaN(v) || v < 0) v = 0;
+        if (v > 100) v = 100;
+        scores[inp.dataset.modeScore] = v;
       });
-      return ranks;
+      return scores;
     }
 
-    function setModeRanks(ranks) {
-      const box = $("modeRanksBox"); if (!box) return;
-      const r = ranks && typeof ranks === "object" ? ranks : {};
-      box.querySelectorAll("input[data-mode-rank]").forEach(inp => {
-        inp.value = r[inp.dataset.modeRank] || "";
+    function setModeScores(scores) {
+      const box = $("modeScoresBox"); if (!box) return;
+      const s = scores && typeof scores === "object" ? scores : {};
+      box.querySelectorAll("input[data-mode-score]").forEach(inp => {
+        inp.value = (s[inp.dataset.modeScore] !== undefined) ? s[inp.dataset.modeScore] : "";
       });
     }
 
@@ -582,12 +667,12 @@
                 <span class="tl-name">${escapeHtml(p.name)}</span>
               </div>
               <div class="tl-name-row">
-                ${modeRanksHtml(p)}
+                ${modeScoresHtml(p)}
               </div>
             </div>
           </div>
         </td>
-        <td class="tl-score">${p.score ?? 0}</td>
+        <td class="tl-score">${totalScore(p)} / 100</td>
         <td></td>
       </tr>`;
     }
@@ -595,7 +680,7 @@
     function renderScopeList(scopeKey, containerId) {
       const container = document.getElementById(containerId); if (!container) return;
       const scope = SCOPES[scopeKey];
-      const list = [...(players[scopeKey] || [])].sort((a, b) => (b.score || 0) - (a.score || 0));
+      const list = [...(players[scopeKey] || [])].sort((a, b) => totalScore(b) - totalScore(a));
       let html = `<div class="tierlist-wrap">
         <div class="tierlist-head">
           <h3><i class="fas ${scope.icon}"></i> ${scope.name} — тир-лист</h3>
@@ -625,7 +710,7 @@
       let html = "";
       Object.keys(SCOPES).forEach(scopeKey => {
         const scope = SCOPES[scopeKey];
-        const list = [...(players[scopeKey] || [])].sort((a, b) => (b.score || 0) - (a.score || 0));
+        const list = [...(players[scopeKey] || [])].sort((a, b) => totalScore(b) - totalScore(a));
         html += `<div class="tierlist-wrap">
           <div class="tierlist-head">
             <h3><i class="fas ${scope.icon}"></i> ${scope.name}</h3>
@@ -738,9 +823,9 @@
           <div class="avatar">${avatarHtml}</div>
           <div class="p-name">
             <div class="p-name-row">${escapeHtml(p.name)}</div>
-            <div class="p-name-row">${modeRanksHtml(p)}</div>
+            <div class="p-name-row">${modeScoresHtml(p)}</div>
           </div>
-          <div class="p-score">${p.score ?? 0}</div>
+          <div class="p-score">${totalScore(p)} / 100</div>
           <div class="p-edit">
             <button class="btn ghost small" data-edit="${idx}"><i class="fas fa-pen"></i></button>
             <button class="btn danger small" data-del="${idx}"><i class="fas fa-trash"></i></button>
@@ -765,7 +850,7 @@
       editingIndex = idx;
       newName.value = p.name || ""; newTier.value = p.tier || "";
       newScore.value = p.score ?? 0; newSkin.value = p.skin || "";
-      setModeRanks(p.pvpRanks);
+      setModeScores(p.modeScores);
       addPlayerBtn.innerHTML = `<i class="fas fa-save"></i> Сохранить`;
       addPlayerBtn.classList.add("success");
       newName.focus(); showToast("Режим редактирования.", "fa-pen");
@@ -773,7 +858,7 @@
     function cancelEdit() {
       editingIndex = -1;
       newName.value = ""; newTier.value = ""; newScore.value = ""; newSkin.value = "";
-      setModeRanks({});
+      setModeScores({});
       addPlayerBtn.innerHTML = `<i class="fas fa-plus"></i> Добавить`;
       addPlayerBtn.classList.remove("success");
     }
@@ -784,11 +869,11 @@
       const tier = newTier.value.trim() || "—";
       const score = newScore.value.trim() === "" ? 0 : Math.max(0, parseInt(newScore.value, 10) || 0);
       const skin = newSkin.value.trim();
-      const pvpRanks = getModeRanks();
+      const modeScores = getModeScores();
       const list = players[currentScope];
 
       if (editingIndex >= 0) {
-        list[editingIndex] = { name, tier, score, skin, pvpRanks };
+        list[editingIndex] = { name, tier, score, skin, modeScores };
         data.players = players; await pushToGitHub(); refreshAll();
         showToast(`«${name}» обновлён`, "fa-save"); cancelEdit(); return;
       }
@@ -796,11 +881,11 @@
       if (list.some(p => p.name.toLowerCase() === name.toLowerCase())) {
         if (!confirm(`«${name}» уже есть. Добавить ещё?`)) return;
       }
-      list.push({ name, tier, score, skin, pvpRanks });
+      list.push({ name, tier, score, skin, modeScores });
       data.players = players; await pushToGitHub(); refreshAll();
       showToast(`«${name}» добавлен`, "fa-user-plus");
       newName.value = ""; newTier.value = ""; newScore.value = ""; newSkin.value = "";
-      setModeRanks({});
+      setModeScores({});
       newName.focus();
     }
     addPlayerBtn.addEventListener("click", addOrSavePlayer);
@@ -870,17 +955,20 @@
 
     renderPvpModes();
     fillRequestModes();
-    fillModeRanksBox();
+    fillModeScoresBox();
+    renderRankTable();
+    $("calcRankBtn").addEventListener("click", calcRank);
+    $("calcScore").addEventListener("keydown", e => { if (e.key === "Enter") calcRank(); });
     loadPublicData();
     setInterval(loadPublicData, 60000);
     window.addEventListener("hashchange", () => {
       const hash = location.hash.replace("#", "");
-      if (["pvp","speedrun","combo","pillars","players","request"].includes(hash)) navigate(hash);
+      if (["pvp","speedrun","combo","pillars","rankcalc","players","request"].includes(hash)) navigate(hash);
       else navigate("home");
     });
     (function initRoute() {
       const initial = location.hash.replace("#", "");
-      if (["pvp","speedrun","combo","pillars","players","request"].includes(initial)) navigate(initial);
+      if (["pvp","speedrun","combo","pillars","rankcalc","players","request"].includes(initial)) navigate(initial);
       else navigate("home");
     })();
   </script>
