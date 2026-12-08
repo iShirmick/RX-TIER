@@ -1,12 +1,21 @@
 {
   "players": {
     "pvp": [
-     {
-  "name": "KURATH67",
-  "tier": "RX+",
-  "score": 20,
-  "skin": "https://static-cdn.jtvnw.net/jtv_user_pictures/63c9a64d-d36d-492c-889a-75767e409069-profile_image-70x70.png",
-  "pvpModes": ["NoDebuff", "sumo", "duels,"]
+  {
+  "players": {
+    "pvp": [
+      {
+        "name": "KURATH67",
+        "tier": "RX+",
+        "score": 20,
+        "skin": "https://static-cdn.jtvnw.net/jtv_user_pictures/63c9a64d-d36d-492c-889a-75767e409069-profile_image-70x70.png",
+        "pvpModes": ["duels", "crystal", "sword", "axe", "uhc", "sumo", "nodebuff", "builduhc", "pillars"]
+      }
+    ],
+    "speedrun": [],
+    "combo": [],
+    "pillars": []
+  }
 }
     ],
     "speedrun": [],
