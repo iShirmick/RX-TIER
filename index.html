@@ -153,23 +153,77 @@
     .status-line .pill.ok { background: #103a14; color: #9bff9b; border: 1px solid #2a662a; }
     .status-line .pill.warn { background: #3a2e00; color: #ffd966; border: 1px solid #665200; }
     .status-line .pill.err { background: #3a1010; color: #ff9b9b; border: 1px solid #662a2a; }
-    @media (max-width: 900px) {
-      .add-form { grid-template-columns: 1fr 1fr; } .add-form .btn { grid-column: span 2; }
-      .request-grid { grid-template-columns: 1fr; }
-      .player-row { grid-template-columns: 40px 1fr 40px; }
+    
+    /* ========== РЕКЛАМА ТГК ========== */
+    .tg-ad-widget {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 320px;
+      background: #101010;
+      border: 2px solid var(--orange-main);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255,140,26,0.2);
+      z-index: 999;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
-    @media (max-width: 800px) {
-      header { flex-direction: column; gap: 1rem; padding: 1rem; }
-      .hero h1 { font-size: 2.8rem; letter-spacing: 3px; } .hero p { font-size: 1.1rem; padding: 0.8rem 1.2rem; }
-      .section-title { font-size: 1.8rem; } .footer-content { flex-direction: column; }
+    @keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .tg-ad-widget.hidden { display: none; }
+    .tg-ad-header {
+      background: linear-gradient(135deg, var(--orange-main), var(--orange-bright));
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
     }
+    .tg-ad-header .tg-title {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 800; color: #0a0a0a; font-size: 1rem; text-transform: uppercase;
+    }
+    .tg-ad-header .tg-title i { font-size: 1.2rem; }
+    .tg-ad-close {
+      background: rgba(0,0,0,0.2);
+      border: none; color: #0a0a0a; width: 24px; height: 24px;
+      border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; transition: 0.2s;
+    }
+    .tg-ad-close:hover { background: rgba(0,0,0,0.4); transform: scale(1.1); }
+    .tg-ad-body {
+      padding: 1rem;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+    .tg-ad-body::-webkit-scrollbar { width: 4px; }
+    .tg-ad-body::-webkit-scrollbar-thumb { background: var(--orange-deep); border-radius: 2px; }
+    .tg-news-item {
+      display: flex; gap: 10px; margin-bottom: 12px;
+      padding-bottom: 12px; border-bottom: 1px solid #222;
+      font-size: 0.85rem;
+    }
+    .tg-news-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .tg-news-item i { color: var(--orange-main); margin-top: 3px; }
+    .tg-news-text strong { color: #fff; }
+    .tg-news-text span { color: #999; }
+    .tg-ad-footer {
+      padding: 0.8rem 1rem;
+      background: #0a0a0a;
+      border-top: 1px solid #222;
+      text-align: center;
+    }
+    .tg-ad-footer a {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--orange-main); color: #000; text-decoration: none;
+      padding: 0.6rem 1.2rem; border-radius: 12px;
+      font-weight: 800; font-size: 0.9rem; text-transform: uppercase;
+      width: 100%; transition: 0.2s;
+    }
+    .tg-ad-footer a:hover { background: var(--orange-bright); box-shadow: 0 0 15px rgba(255,140,26,0.4); }
+
     @media (max-width: 560px) {
-      .hero h1 { font-size: 2rem; } .grid { grid-template-columns: 1fr; }
-      .player-row { grid-template-columns: 1fr 40px; gap: 0.5rem; }
-      .player-row .avatar { display: none; }
-      .add-form { grid-template-columns: 1fr; } .add-form .btn { grid-column: span 1; }
-      .modal { padding: 1.8rem 1.2rem; } .request-section { padding: 1.5rem; }
-      .toast { bottom: 12px; width: calc(100% - 24px); }
+      .tg-ad-widget { bottom: 10px; right: 10px; width: calc(100% - 20px); }
     }
   </style>
 </head>
@@ -357,6 +411,41 @@
 
   <div class="toast" id="toast"></div>
 
+  <!-- ========== РЕКЛАМНОЕ ОКНО ТГК ========== -->
+  <div class="tg-ad-widget" id="tgAdWidget">
+    <div class="tg-ad-header">
+      <div class="tg-title"><i class="fab fa-telegram"></i> RX TIER NEWS</div>
+      <button class="tg-ad-close" onclick="document.getElementById('tgAdWidget').classList.add('hidden')" title="Закрыть">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="tg-ad-body">
+      <div class="tg-news-item">
+        <i class="fas fa-swords"></i>
+        <div class="tg-news-text">
+          <strong>Дуэль:</strong> KURATH67 <span>вызвал на бой</span> xFlame <span>в режиме Crystal PvP!</span>
+        </div>
+      </div>
+      <div class="tg-news-item">
+        <i class="fas fa-bolt"></i>
+        <div class="tg-news-text">
+          <strong>Спидран:</strong> <span>Обновлён мировой рекорд в категории</span> Any% <span>— SUB 15!</span>
+        </div>
+      </div>
+      <div class="tg-news-item">
+        <i class="fas fa-info-circle"></i>
+        <div class="tg-news-text">
+          <strong>Сайт:</strong> <span>Добавлена таблица рангов по баллам и калькулятор.</span>
+        </div>
+      </div>
+    </div>
+    <div class="tg-ad-footer">
+      <a href="https://t.me/rxtier" target="_blank" rel="noopener">
+        <i class="fab fa-telegram"></i> Подписаться на ТГК
+      </a>
+    </div>
+  </div>
+
   <script>
     const ADMIN_PASSWORD = "RX_Admin_2025!x9#Kp7";
     const MAX_PLAYERS = 100;
@@ -364,7 +453,7 @@
     const REPO = "ТВОЙ_ЛОГИН/ТВОЙ_РЕПО"; // ЗАМЕНИ
 
     const PVP_MODES = [
-      { id: "duels",    name: "Duels",       icon: "fa-shield-haltered" },
+      { id: "duels",    name: "Duels",       icon: "fa-swords" },
       { id: "crystal",  name: "Crystal PvP", icon: "fa-gem" },
       { id: "sword",    name: "Sword",       icon: "fa-sword" },
       { id: "axe",      name: "Axe",         icon: "fa-hammer" },
@@ -621,25 +710,22 @@
       });
     }
 
-    // === ОБНОВЛЕНО: Вывод иконки режима + текстовый ранг рядом с ней ===
+    // Иконки всех режимов + текстовый ранг
     function modeIconsHtml(p) {
       const ranks = p.pvpRanks || {};
       return PVP_MODES.map(m => {
         const rank = ranks[m.id];
         if (!rank) {
-          // Если ранга нет, показываем только блёклую иконку
           return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: нет ранга" style="opacity:0.3;">
             <i class="fas ${m.icon}"></i>
           </span>`;
         }
-        // Если ранг есть, выводим иконку + текст ранга
         return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: ${escapeAttr(rank)}">
           <i class="fas ${m.icon}"></i> ${escapeHtml(rank)}
         </span>`;
       }).join("");
     }
 
-    // Публичная строка игрока
     function playerRowHtml(p, i) {
       const rankClass = i === 0 ? "gold" : i === 1 ? "silver" : i === 2 ? "bronze" : "";
       const rowClass = i === 0 ? "top1" : i === 1 ? "top2" : i === 2 ? "top3" : "";
