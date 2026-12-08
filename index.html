@@ -11,6 +11,7 @@
       --orange-bright: #ff7b00; --orange-main: #ff8c1a; --orange-soft: #ff9e3d;
       --orange-deep: #cc5500; --dark-bg: #0a0a0a; --dark-card: #141414;
       --dark-border: #2a2a2a; --text-dim: #b0b0b0; --gold: #ffb86b;
+      --na-color: #ff4b4b; --eu-color: #4bff4b; --me-color: #ffd700;
     }
     ::-webkit-scrollbar { width: 10px; }
     ::-webkit-scrollbar-track { background: #1a1a1a; }
@@ -36,24 +37,10 @@
     .container { max-width: 1400px; margin: 0 auto; padding: 3rem 2rem; flex: 1; width: 100%; }
     
     .section-title { 
-      font-size: 2.2rem; 
-      font-weight: 700; 
-      margin-bottom: 2.5rem; 
-      display: flex; 
-      align-items: center; 
-      gap: 15px; 
-      color: #fff; 
-      border-right: 8px solid var(--orange-main);
-      padding-right: 25px; 
-      text-transform: uppercase; 
-      letter-spacing: 2px; 
-      justify-content: flex-start; 
+      font-size: 2.2rem; font-weight: 700; margin-bottom: 2.5rem; display: flex; align-items: center; gap: 15px; color: #fff; 
+      border-right: 8px solid var(--orange-main); padding-right: 25px; text-transform: uppercase; letter-spacing: 2px; justify-content: flex-start;
     }
-    .section-title i { 
-      color: var(--orange-main); 
-      font-size: 2rem; 
-      order: -1;
-    }
+    .section-title i { color: var(--orange-main); font-size: 2rem; order: -1; }
     
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.6rem; margin-bottom: 3rem; }
     .card { background: var(--dark-card); border: 1px solid #2a2a2a; border-radius: 20px; padding: 1.6rem 1.4rem; transition: all 0.3s ease; box-shadow: 0 10px 20px -10px rgba(0,0,0,0.8); position: relative; overflow: hidden; }
@@ -65,33 +52,103 @@
     .card p { color: #a0a0a0; margin-bottom: 1.2rem; font-size: 0.95rem; }
     .card .range { display: inline-block; background: #1e1e1e; border: 1px solid var(--orange-deep); color: var(--orange-main); font-weight: 700; padding: 0.25rem 0.8rem; border-radius: 20px; font-size: 0.8rem; letter-spacing: 0.5px; }
     .card .range i { font-size: 0.8rem; margin: 0 2px; text-shadow: none; }
+    
+    /* ========== СТИЛИ ДЛЯ НОВОГО ТИР-ЛИСТА (КАРТОЧКИ) ========== */
     .tierlist-wrap { background: #101010; border: 1px solid #262626; border-radius: 24px; padding: 1.8rem; margin-bottom: 3rem; box-shadow: inset 0 0 30px #00000055, 0 10px 30px #00000088; }
     .tierlist-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid #262626; }
     .tierlist-head h3 { font-size: 1.5rem; color: #fff; display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 1px; }
     .tierlist-head h3 i { color: var(--orange-main); }
     .tierlist-count { color: var(--orange-main); font-weight: 600; font-size: 0.9rem; background: #1e1e1e; padding: 0.3rem 0.9rem; border-radius: 30px; border: 1px solid var(--orange-deep); }
-    .tierlist-table { width: 100%; border-collapse: collapse; }
-    .tierlist-table thead th { text-align: left; color: #888; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; padding: 0.6rem 0.8rem; border-bottom: 2px solid #262626; position: sticky; top: 0; background: #101010; }
-    .tierlist-table tbody td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #1c1c1c; font-size: 0.95rem; }
-    .tierlist-table tbody tr:hover { background: #161616; }
-    .tierlist-table tbody tr.top1 { background: linear-gradient(90deg, rgba(255,184,107,0.08), transparent); }
-    .tierlist-table tbody tr.top2 { background: linear-gradient(90deg, rgba(200,200,200,0.05), transparent); }
-    .tierlist-table tbody tr.top3 { background: linear-gradient(90deg, rgba(205,127,50,0.06), transparent); }
-    .tl-rank { width: 34px; height: 34px; border-radius: 9px; background: #1f1f1f; display: flex; align-items: center; justify-content: center; color: var(--orange-main); font-weight: 800; font-size: 0.85rem; border: 1px solid var(--orange-deep); }
-    .tl-rank.gold { background: linear-gradient(135deg, #3a2600, #6b4300); color: var(--gold); }
-    .tl-rank.silver { background: linear-gradient(135deg, #2a2a2a, #4a4a4a); color: #ddd; }
-    .tl-rank.bronze { background: linear-gradient(135deg, #33200a, #553311); color: #e0a060; }
-    .tl-player { display: flex; align-items: flex-start; gap: 0.7rem; flex-wrap: wrap; }
-    .tl-avatar { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; border: 1px solid var(--orange-deep); background: #1a1a1a; image-rendering: pixelated; }
-    .tl-avatar-ph { width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, #2a1a00, #3d2500); display: flex; align-items: center; justify-content: center; color: var(--orange-main); font-weight: 800; font-size: 1rem; border: 1px solid var(--orange-deep); }
-    .tl-player-info { display: flex; flex-direction: column; gap: 6px; }
-    .tl-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .tl-name { font-weight: 700; color: #fff; }
-    .tl-mode-rank { display: inline-flex; align-items: center; gap: 3px; background: #1e1e1e; border: 1px solid var(--orange-deep); color: var(--orange-main); font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 14px; font-size: 0.75rem; white-space: nowrap; }
-    .tl-mode-rank i { font-size: 0.75rem; }
-    .tl-score { color: var(--gold); font-weight: 700; text-align: right; }
+
+    .player-card-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: #141414;
+      border: 1px solid #262626;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+    .player-card-row:hover { border-color: var(--orange-deep); background: #181818; }
+    .player-card-row.top1 { background: linear-gradient(90deg, rgba(255,184,107,0.1), transparent); border-color: #5c3a00; }
+    .player-card-row.top2 { background: linear-gradient(90deg, rgba(200,200,200,0.05), transparent); }
+    .player-card-row.top3 { background: linear-gradient(90deg, rgba(205,127,50,0.05), transparent); }
+
+    .pc-place {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--orange-main);
+      min-width: 30px;
+      text-align: center;
+      text-shadow: 0 0 10px rgba(255,140,26,0.3);
+    }
+    .pc-place.gold { color: var(--gold); }
+    .pc-place.silver { color: #ddd; }
+    .pc-place.bronze { color: #e0a060; }
+
+    .pc-avatar {
+      width: 46px; height: 46px; border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--orange-deep);
+      background: #1a1a1a;
+      image-rendering: pixelated;
+    }
+
+    .pc-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .pc-name {
+      font-size: 1.15rem; font-weight: 800; color: #fff;
+      display: flex; align-items: center; gap: 8px;
+    }
+    
+    .pc-region {
+      font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 6px;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .region-NA { background: var(--na-color); color: #fff; }
+    .region-EU { background: var(--eu-color); color: #000; }
+    .region-ME { background: var(--me-color); color: #000; }
+    .region-None { display: none; }
+
+    .pc-total {
+      font-size: 0.85rem; color: var(--gold); font-weight: 700;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .pc-modes-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pc-mode-badge {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #1a1a1a; border: 1px solid #333; border-radius: 8px;
+      padding: 4px;
+      min-width: 40px;
+      transition: 0.2s;
+    }
+    .pc-mode-badge:hover { border-color: var(--orange-main); transform: translateY(-2px); }
+    .pc-mode-badge i { font-size: 0.9rem; color: #ccc; margin-bottom: 2px; }
+    .pc-mode-badge.active i { color: var(--orange-main); text-shadow: 0 0 5px rgba(255,140,26,0.4); }
+    .pc-mode-badge span { font-size: 0.6rem; font-weight: 800; color: #888; }
+    .pc-mode-badge.active span { color: var(--orange-main); }
+    
+    .pc-mode-badge.empty { opacity: 0.3; }
+    .pc-mode-badge.empty i { color: #555; }
+
     .tl-empty { text-align: center; padding: 2.5rem 1rem; color: #555; font-size: 0.95rem; border: 1px dashed #2a2a2a; border-radius: 16px; }
     .tl-empty i { font-size: 2rem; color: #333; display: block; margin-bottom: 0.8rem; }
+
+    /* ========== ОСТАЛЬНОЕ ========== */
     .request-section { background: #101010; border: 1px solid #262626; border-radius: 28px; padding: 2.5rem; margin-bottom: 3rem; box-shadow: inset 0 0 30px #00000055, 0 10px 30px #00000088; }
     .request-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; max-width: 800px; }
     .request-grid .full { grid-column: 1 / -1; }
@@ -117,6 +174,7 @@
     .footer-links a { color: #9a9a9a; text-decoration: none; transition: 0.2s; font-weight: 500; display: flex; align-items: center; gap: 6px; }
     .footer-links a:hover { color: var(--orange-main); }
     .copyright { color: #555; font-size: 0.9rem; margin-top: 2rem; border-top: 1px solid #1e1e1e; padding-top: 1.5rem; }
+    
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1.5rem; overflow-y: auto; }
     .modal-overlay.active { display: flex; }
     .modal { background: #0f0f0f; border: 2px solid var(--orange-main); border-radius: 28px; width: 100%; max-width: 1000px; padding: 2.5rem 2rem; position: relative; box-shadow: 0 0 60px rgba(255,140,26,0.25); max-height: 92vh; overflow-y: auto; animation: modalIn 0.3s ease; }
@@ -142,7 +200,7 @@
     .scope-header h3 { font-size: 1.4rem; color: #fff; display: flex; align-items: center; gap: 10px; }
     .scope-header h3 i { color: var(--orange-main); }
     .scope-count { color: #777; font-size: 0.9rem; }
-    .add-form { display: grid; grid-template-columns: 1.6fr 1fr 1fr auto; gap: 0.8rem; margin-bottom: 1.8rem; background: #141414; padding: 1.2rem; border-radius: 16px; border: 1px solid #262626; }
+    .add-form { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr auto; gap: 0.8rem; margin-bottom: 1.8rem; background: #141414; padding: 1.2rem; border-radius: 16px; border: 1px solid #262626; }
     .add-form input, .add-form select { background: #0d0d0d; border: 1px solid #333; border-radius: 10px; padding: 0.75rem 0.9rem; color: #fff; font-size: 0.95rem; outline: none; transition: 0.2s; width: 100%; font-family: inherit; }
     .add-form input:focus, .add-form select:focus { border-color: var(--orange-main); }
     .add-form input::placeholder { color: #666; }
@@ -208,8 +266,6 @@
       .hero p { font-size: 1.1rem; padding: 0.8rem 1.2rem; }
       .section-title { font-size: 1.8rem; } 
       .footer-content { flex-direction: column; }
-      .tierlist-wrap { padding: 1rem; }
-      .tl-player { flex-direction: column; align-items: flex-start; }
     }
     @media (max-width: 560px) {
       .hero h1 { font-size: 2rem; } 
@@ -223,11 +279,13 @@
       .toast { bottom: 12px; width: calc(100% - 24px); }
       .tg-ad-widget { bottom: 0; right: 0; width: 100%; border-radius: 20px 20px 0 0; border-bottom: none; }
       .tg-ad-body { max-height: 180px; }
-      .tierlist-table thead { display: none; }
-      .tierlist-table tbody td { display: block; width: 100%; border: none; padding: 0.3rem 0; }
-      .tierlist-table tbody tr { display: flex; flex-direction: column; padding: 1rem; border-bottom: 1px solid #262626; }
-      .tl-rank { margin-bottom: 0.5rem; }
-      .tl-mode-rank { font-size: 0.7rem; padding: 0.2rem 0.4rem; }
+      
+      /* Мобильная адаптация карточек игроков */
+      .player-card-row { flex-wrap: wrap; gap: 10px; }
+      .pc-avatar { width: 40px; height: 40px; }
+      .pc-place { font-size: 1.2rem; min-width: 25px; }
+      .pc-info { width: 100%; margin-top: 5px; }
+      .pc-modes-grid { justify-content: flex-start; }
     }
   </style>
 </head>
@@ -323,7 +381,6 @@
         <p style="color:#999; margin-bottom:1.8rem; max-width:700px;">
           Заполни форму и нажми «Отправить заявку». Данные уйдут напрямую организаторам.
         </p>
-        <!-- ИЗМЕНЕНО: Форма теперь отправляет данные в SplitForms -->
         <form id="pvpRequestForm" class="request-grid" onsubmit="submitPvpRequest(event)">
           <div><label class="field-label" for="reqName">Твой никнейм *</label><input type="text" id="reqName" name="name" placeholder="Например: xFlame" maxlength="32" required></div>
           <div><label class="field-label" for="reqContact">Discord / контакт *</label><input type="text" id="reqContact" name="contact" placeholder="например: user#1234" maxlength="64" required></div>
@@ -381,6 +438,12 @@
           </div>
           <div class="add-form">
             <input type="text" id="newName" placeholder="Ник в Minecraft" maxlength="32">
+            <select id="newRegion">
+              <option value="">Регион</option>
+              <option value="NA">NA</option>
+              <option value="EU">EU</option>
+              <option value="ME">ME</option>
+            </select>
             <select id="newTotalRank">
               <option value="">Общий ранг</option>
               <option>RX+</option><option>RX</option>
@@ -440,9 +503,7 @@
   </div>
 
   <script>
-    // ВСТАВЬ СЮДА СВОЙ ACCESS KEY ИЗ SPLITFORMS (если ID, который ты дал, это не ключ, замени его)
     const SPLITFORMS_KEY = "2313bb8f7d1546da9d279681d5256cac"; 
-    
     const ADMIN_PASSWORD = "RX_Admin_2025!x9#Kp7";
     const MAX_PLAYERS = 100;
     const DATA_FILE = "data.json";
@@ -530,6 +591,7 @@
     function normalizePlayer(p) {
       return {
         name: p.name || "",
+        region: p.region || "",
         skin: p.skin || "",
         totalRank: p.totalRank || "—",
         pvpRanks: p.pvpRanks || {}
@@ -547,7 +609,6 @@
 
     const $ = id => document.getElementById(id);
 
-    // Функция отправки заявки в SplitForms
     async function submitPvpRequest(event) {
       event.preventDefault();
       const btn = $("submitReqBtn");
@@ -558,7 +619,6 @@
       const form = event.target;
       const formData = new FormData(form);
       
-      // Добавляем access_key и subject
       formData.append("access_key", SPLITFORMS_KEY);
       formData.append("subject", "Новая заявка на PvP дуэль");
 
@@ -574,7 +634,6 @@
         if (response.ok && result.success) {
           showToast("Заявка отправлена! Ожидай ответа.", "fa-check");
           form.reset();
-          // Сброс селекта режима на первый вариант (если нужно)
           if($("reqMode").options.length > 0) $("reqMode").selectedIndex = 0;
         } else {
           throw new Error(result.message || "Ошибка отправки");
@@ -587,8 +646,6 @@
         btn.innerHTML = originalText;
       }
     }
-
-    // ... (Остальной JS код для админки, тир-листов и т.д. остаётся без изменений) ...
 
     async function ghGetFile() {
       const res = await fetch(`https://api.github.com/repos/${ghRepo}/contents/${DATA_FILE}`, {
@@ -682,7 +739,7 @@
     const ghTokenInput = $("githubToken"), ghRepoInput = $("githubRepo");
     const adminTabs = $("adminTabs"), tabPlayers = $("tabPlayers");
     const scopeTitle = $("scopeTitle"), scopeCount = $("scopeCount"), playerList = $("playerList");
-    const newName = $("newName"), newTotalRank = $("newTotalRank"), newSkin = $("newSkin");
+    const newName = $("newName"), newRegion = $("newRegion"), newTotalRank = $("newTotalRank"), newSkin = $("newSkin");
     const addPlayerBtn = $("addPlayerBtn");
     const logoutBtn = $("logoutBtn"), publicLists = $("publicLists");
     const toast = $("toast");
@@ -748,50 +805,48 @@
       });
     }
 
-    function modeIconsHtml(p) {
-      const ranks = p.pvpRanks || {};
-      return PVP_MODES.map(m => {
-        const rank = ranks[m.id];
-        if (!rank) {
-          return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: нет ранга" style="opacity:0.3;">
-            <i class="fas ${m.icon}"></i>
-          </span>`;
-        }
-        return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: ${escapeAttr(rank)}">
-          <i class="fas ${m.icon}"></i> ${escapeHtml(rank)}
-        </span>`;
-      }).join("");
-    }
-
-    function playerRowHtml(p, i) {
-      const rankClass = i === 0 ? "gold" : i === 1 ? "silver" : i === 2 ? "bronze" : "";
+    // ОБНОВЛЕНО: Карточка игрока в стиле скриншота
+    function playerCardHtml(p, i) {
+      const placeClass = i === 0 ? "gold" : i === 1 ? "silver" : i === 2 ? "bronze" : "";
       const rowClass = i === 0 ? "top1" : i === 1 ? "top2" : i === 2 ? "top3" : "";
       const skin = skinUrl(p);
+      
       const avatarHtml = skin
-        ? `<img class="tl-avatar" src="${escapeAttr(skin)}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="tl-avatar-ph" style="display:none;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</div>`
-        : `<div class="tl-avatar-ph">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</div>`;
+        ? `<img class="pc-avatar" src="${escapeAttr(skin)}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="tl-avatar-ph" style="display:none; width:46px; height:46px; border-radius:10px;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</div>`
+        : `<div class="tl-avatar-ph" style="width:46px; height:46px; border-radius:10px;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</div>`;
 
-      return `<tr class="${rowClass}">
-        <td><div class="tl-rank ${rankClass}">${i + 1}</div></td>
-        <td>
-          <div class="tl-player">
-            ${avatarHtml}
-            <div class="tl-player-info">
-              <div class="tl-name-row">
-                <span class="tl-name">${escapeHtml(p.name)}</span>
-              </div>
-              <div class="tl-name-row" style="gap: 8px;">
-                ${modeIconsHtml(p)}
-              </div>
-              <div class="tl-name-row">
-                <span class="tl-mode-rank" title="Общий ранг" style="background:var(--orange-deep); color:#fff; border-color:#000;">
-                  <i class="fas ${tierIcon(p.totalRank)}"></i> ${escapeHtml(p.totalRank || "—")}
-                </span>
-              </div>
-            </div>
+      const regionClass = p.region ? `region-${p.region}` : "region-None";
+      const regionHtml = p.region ? `<span class="pc-region ${regionClass}">${escapeHtml(p.region)}</span>` : "";
+
+      const modesHtml = PVP_MODES.map(m => {
+        const rank = (p.pvpRanks || {})[m.id];
+        if (!rank) {
+          return `<div class="pc-mode-badge empty" title="${escapeAttr(m.name)}: нет ранга">
+            <i class="fas ${m.icon}"></i>
+          </div>`;
+        }
+        return `<div class="pc-mode-badge active" title="${escapeAttr(m.name)}: ${escapeAttr(rank)}">
+          <i class="fas ${m.icon}"></i>
+          <span>${escapeHtml(rank)}</span>
+        </div>`;
+      }).join("");
+
+      return `<div class="player-card-row ${rowClass}">
+        <div class="pc-place ${placeClass}">${i + 1}</div>
+        ${avatarHtml}
+        <div class="pc-info">
+          <div class="pc-name">
+            ${escapeHtml(p.name)}
+            ${regionHtml}
           </div>
-        </td>
-      </tr>`;
+          <div class="pc-total">
+            <i class="fas fa-crown" style="color:var(--gold); font-size:0.8rem;"></i> ${escapeHtml(p.totalRank || "—")}
+          </div>
+          <div class="pc-modes-grid">
+            ${modesHtml}
+          </div>
+        </div>
+      </div>`;
     }
 
     function renderScopeList(scopeKey, containerId) {
@@ -809,11 +864,10 @@
         html += `<div class="tl-empty"><i class="fas fa-user-slash"></i>Пока никого нет.</div></div>`;
         container.innerHTML = html; return;
       }
-      html += `<table class="tierlist-table"><thead><tr>
-        <th style="width:50px;">#</th><th>Игрок</th>
-      </tr></thead><tbody>`;
-      list.forEach((p, i) => { html += playerRowHtml(p, i); });
-      html += `</tbody></table></div>`;
+      
+      html += `<div class="player-list" style="gap:0;">`;
+      list.forEach((p, i) => { html += playerCardHtml(p, i); });
+      html += `</div></div>`;
       container.innerHTML = html;
     }
 
@@ -837,11 +891,9 @@
         if (list.length === 0) {
           html += `<div class="tl-empty"><i class="fas fa-user-slash"></i>Пока никого нет в этой сфере.</div>`;
         } else {
-          html += `<table class="tierlist-table"><thead><tr>
-            <th style="width:50px;">#</th><th>Игрок</th>
-          </tr></thead><tbody>`;
-          list.forEach((p, i) => { html += playerRowHtml(p, i); });
-          html += `</tbody></table>`;
+          html += `<div class="player-list" style="gap:0;">`;
+          list.forEach((p, i) => { html += playerCardHtml(p, i); });
+          html += `</div>`;
         }
         html += `</div>`;
       });
@@ -939,7 +991,7 @@
         return `<div class="player-row" data-index="${idx}">
           <div class="avatar">${avatarHtml}</div>
           <div class="p-name">
-            <div class="p-name-row">${escapeHtml(p.name)}</div>
+            <div class="p-name-row">${escapeHtml(p.name)} ${p.region ? `<span class="pc-region region-${p.region}">${p.region}</span>` : ''}</div>
             <div class="p-name-row">${modeIconsHtml(p)}</div>
             <div class="p-name-row"><span class="tl-mode-rank"><i class="fas ${tierIcon(p.totalRank)}"></i> ${escapeHtml(p.totalRank || "—")}</span></div>
           </div>
@@ -966,6 +1018,7 @@
       const p = players[currentScope][idx]; if (!p) return;
       editingIndex = idx;
       newName.value = p.name || ""; 
+      newRegion.value = p.region || "";
       newTotalRank.value = p.totalRank || "";
       newSkin.value = p.skin || "";
       setModeRanks(p.pvpRanks);
@@ -975,7 +1028,7 @@
     }
     function cancelEdit() {
       editingIndex = -1;
-      newName.value = ""; newTotalRank.value = ""; newSkin.value = "";
+      newName.value = ""; newRegion.value = ""; newTotalRank.value = ""; newSkin.value = "";
       setModeRanks({});
       addPlayerBtn.innerHTML = `<i class="fas fa-plus"></i> Добавить`;
       addPlayerBtn.classList.remove("success");
@@ -984,13 +1037,14 @@
     async function addOrSavePlayer() {
       const name = newName.value.trim();
       if (!name) { alert("Введите ник."); newName.focus(); return; }
+      const region = newRegion.value;
       const totalRank = newTotalRank.value.trim() || "—";
       const skin = newSkin.value.trim();
       const pvpRanks = getModeRanks();
       const list = players[currentScope];
 
       if (editingIndex >= 0) {
-        list[editingIndex] = { name, totalRank, skin, pvpRanks };
+        list[editingIndex] = { name, region, totalRank, skin, pvpRanks };
         data.players = players; await pushToGitHub(); refreshAll();
         showToast(`«${name}» обновлён`, "fa-save"); cancelEdit(); return;
       }
@@ -998,15 +1052,15 @@
       if (list.some(p => p.name.toLowerCase() === name.toLowerCase())) {
         if (!confirm(`«${name}» уже есть. Добавить ещё?`)) return;
       }
-      list.push({ name, totalRank, skin, pvpRanks });
+      list.push({ name, region, totalRank, skin, pvpRanks });
       data.players = players; await pushToGitHub(); refreshAll();
       showToast(`«${name}» добавлен`, "fa-user-plus");
-      newName.value = ""; newTotalRank.value = ""; newSkin.value = "";
+      newName.value = ""; newRegion.value = ""; newTotalRank.value = ""; newSkin.value = "";
       setModeRanks({});
       newName.focus();
     }
     addPlayerBtn.addEventListener("click", addOrSavePlayer);
-    [newName, newTotalRank, newSkin].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") addOrSavePlayer(); }));
+    [newName, newRegion, newTotalRank, newSkin].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") addOrSavePlayer(); }));
 
     function fillRequestModes() {
       $("reqMode").innerHTML = PVP_MODES.map(m => `<option value="${escapeAttr(m.name)}">${escapeHtml(m.name)}</option>`).join("") + `<option value="Любой">Любой</option>`;
