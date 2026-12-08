@@ -35,7 +35,6 @@
     .badge { display: inline-block; background: var(--orange-main); color: #0a0a0a; font-weight: 800; padding: 0.6rem 2rem; border-radius: 40px; font-size: 1.1rem; letter-spacing: 2px; box-shadow: 0 0 30px rgba(255,140,26,0.6); text-transform: uppercase; }
     .container { max-width: 1400px; margin: 0 auto; padding: 3rem 2rem; flex: 1; width: 100%; }
     
-    /* ИСПРАВЛЕНИЕ 1: Полоса справа, иконка слева */
     .section-title { 
       font-size: 2.2rem; 
       font-weight: 700; 
@@ -44,16 +43,16 @@
       align-items: center; 
       gap: 15px; 
       color: #fff; 
-      border-right: 8px solid var(--orange-main); /* Полоса справа */
-      padding-right: 25px; /* Отступ справа */
+      border-right: 8px solid var(--orange-main);
+      padding-right: 25px; 
       text-transform: uppercase; 
       letter-spacing: 2px; 
-      justify-content: flex-start; /* Выравнивание по левому краю */
+      justify-content: flex-start; 
     }
     .section-title i { 
       color: var(--orange-main); 
       font-size: 2rem; 
-      order: -1; /* Иконка всегда слева от текста */
+      order: -1;
     }
     
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.6rem; margin-bottom: 3rem; }
@@ -174,75 +173,26 @@
     .status-line .pill.warn { background: #3a2e00; color: #ffd966; border: 1px solid #665200; }
     .status-line .pill.err { background: #3a1010; color: #ff9b9b; border: 1px solid #662a2a; }
     
-    /* ========== РЕКЛАМА ТГК ========== */
-    .tg-ad-widget {
-      position: fixed;
-      bottom: 25px;
-      right: 25px;
-      width: 320px;
-      background: #101010;
-      border: 2px solid var(--orange-main);
-      border-radius: 20px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255,140,26,0.2);
-      z-index: 999;
-      overflow: hidden;
-      transition: all 0.3s ease;
-      animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
+    .tg-ad-widget { position: fixed; bottom: 25px; right: 25px; width: 320px; background: #101010; border: 2px solid var(--orange-main); border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255,140,26,0.2); z-index: 999; overflow: hidden; transition: all 0.3s ease; animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
     @keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     .tg-ad-widget.hidden { display: none; }
-    .tg-ad-header {
-      background: linear-gradient(135deg, var(--orange-main), var(--orange-bright));
-      padding: 0.8rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-    .tg-ad-header .tg-title {
-      display: flex; align-items: center; gap: 8px;
-      font-weight: 800; color: #0a0a0a; font-size: 1rem; text-transform: uppercase;
-    }
+    .tg-ad-header { background: linear-gradient(135deg, var(--orange-main), var(--orange-bright)); padding: 0.8rem 1rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+    .tg-ad-header .tg-title { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #0a0a0a; font-size: 1rem; text-transform: uppercase; }
     .tg-ad-header .tg-title i { font-size: 1.2rem; }
-    .tg-ad-close {
-      background: rgba(0,0,0,0.2);
-      border: none; color: #0a0a0a; width: 24px; height: 24px;
-      border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
-      font-size: 0.8rem; transition: 0.2s;
-    }
+    .tg-ad-close { background: rgba(0,0,0,0.2); border: none; color: #0a0a0a; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; transition: 0.2s; }
     .tg-ad-close:hover { background: rgba(0,0,0,0.4); transform: scale(1.1); }
-    .tg-ad-body {
-      padding: 1rem;
-      max-height: 250px;
-      overflow-y: auto;
-    }
+    .tg-ad-body { padding: 1rem; max-height: 250px; overflow-y: auto; }
     .tg-ad-body::-webkit-scrollbar { width: 4px; }
     .tg-ad-body::-webkit-scrollbar-thumb { background: var(--orange-deep); border-radius: 2px; }
-    .tg-news-item {
-      display: flex; gap: 10px; margin-bottom: 12px;
-      padding-bottom: 12px; border-bottom: 1px solid #222;
-      font-size: 0.85rem;
-    }
+    .tg-news-item { display: flex; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #222; font-size: 0.85rem; }
     .tg-news-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
     .tg-news-item i { color: var(--orange-main); margin-top: 3px; }
     .tg-news-text strong { color: #fff; }
     .tg-news-text span { color: #999; }
-    .tg-ad-footer {
-      padding: 0.8rem 1rem;
-      background: #0a0a0a;
-      border-top: 1px solid #222;
-      text-align: center;
-    }
-    .tg-ad-footer a {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: var(--orange-main); color: #000; text-decoration: none;
-      padding: 0.6rem 1.2rem; border-radius: 12px;
-      font-weight: 800; font-size: 0.9rem; text-transform: uppercase;
-      width: 100%; transition: 0.2s;
-    }
+    .tg-ad-footer { padding: 0.8rem 1rem; background: #0a0a0a; border-top: 1px solid #222; text-align: center; }
+    .tg-ad-footer a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--orange-main); color: #000; text-decoration: none; padding: 0.6rem 1.2rem; border-radius: 12px; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; width: 100%; transition: 0.2s; }
     .tg-ad-footer a:hover { background: var(--orange-bright); box-shadow: 0 0 15px rgba(255,140,26,0.4); }
 
-    /* ========== АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ ========== */
     @media (max-width: 900px) {
       .add-form { grid-template-columns: 1fr 1fr; } 
       .add-form .btn { grid-column: span 2; }
@@ -271,15 +221,7 @@
       .modal { padding: 1.8rem 1.2rem; } 
       .request-section { padding: 1.5rem; }
       .toast { bottom: 12px; width: calc(100% - 24px); }
-      
-      /* Адаптация рекламного окна */
-      .tg-ad-widget { 
-        bottom: 0; 
-        right: 0; 
-        width: 100%; 
-        border-radius: 20px 20px 0 0; 
-        border-bottom: none;
-      }
+      .tg-ad-widget { bottom: 0; right: 0; width: 100%; border-radius: 20px 20px 0 0; border-bottom: none; }
       .tg-ad-body { max-height: 180px; }
       .tierlist-table thead { display: none; }
       .tierlist-table tbody td { display: block; width: 100%; border: none; padding: 0.3rem 0; }
@@ -298,7 +240,6 @@
     <nav>
       <a href="#pvp" data-page="pvp"><i class="fas fa-swords"></i> PvP</a>
       <a href="#speedrun" data-page="speedrun"><i class="fas fa-bolt"></i> Спидран</a>
-      <!-- Убрана вкладка Комбо -->
       <a href="#pillars" data-page="pillars"><i class="fas fa-chess-rook"></i> Столбы</a>
       <a href="#rankcalc" data-page="rankcalc"><i class="fas fa-calculator"></i> Ранг</a>
       <a href="#players" data-page="players"><i class="fas fa-users"></i> Игроки</a>
@@ -309,7 +250,6 @@
 
   <section class="hero" id="heroSection">
     <h1>RX TIER</h1>
-    <!-- ИСПРАВЛЕНИЕ 2: Новый текст под заголовком -->
     <p><i class="fas fa-fire" style="color: var(--orange-main); margin-right: 12px;"></i>
       Добро пожаловать на официальный сайт сообщества. Здесь ты можешь проверить свой ранг, вызвать соперника на дуэль и узнать последние новости из мира Minecraft PvP.</p>
     <div class="badge"><i class="fas fa-skull"></i> PvP & SPEEDRUN <i class="fas fa-bolt"></i></div>
@@ -331,8 +271,6 @@
       </div>
       <div id="speedrunListBlock"></div>
     </div>
-
-    <!-- УДАЛЕНА СТРАНИЦА КОМБО -->
 
     <div class="page" id="page-pillars">
       <h2 class="section-title"><i class="fas fa-chess-rook"></i> PvP Столбы — тир-лист</h2>
@@ -383,18 +321,19 @@
       <h2 class="section-title"><i class="fas fa-paper-plane"></i> Заявка на PvP-дуэль</h2>
       <div class="request-section">
         <p style="color:#999; margin-bottom:1.8rem; max-width:700px;">
-          Заполни форму и нажми «Отправить заявку». Откроется GitHub с готовой заявкой — нажми «Submit new issue». Нужен аккаунт GitHub.
+          Заполни форму и нажми «Отправить заявку». Данные уйдут напрямую организаторам.
         </p>
-        <div class="request-grid">
-          <div><label class="field-label" for="reqName">Твой никнейм *</label><input type="text" id="reqName" placeholder="Например: xFlame" maxlength="32"></div>
-          <div><label class="field-label" for="reqContact">Discord / контакт *</label><input type="text" id="reqContact" placeholder="например: user#1234" maxlength="64"></div>
-          <div><label class="field-label" for="reqOpponent">С кем хочешь PvP *</label><input type="text" id="reqOpponent" placeholder="Ник соперника или 'любой'" maxlength="32"></div>
-          <div><label class="field-label" for="reqMode">Режим</label><select id="reqMode"></select></div>
-          <div class="full"><label class="field-label" for="reqMessage">Сообщение (опыт, тир, пожелания)</label><textarea id="reqMessage" placeholder="Расскажи о себе..." maxlength="500"></textarea></div>
+        <!-- ИЗМЕНЕНО: Форма теперь отправляет данные в SplitForms -->
+        <form id="pvpRequestForm" class="request-grid" onsubmit="submitPvpRequest(event)">
+          <div><label class="field-label" for="reqName">Твой никнейм *</label><input type="text" id="reqName" name="name" placeholder="Например: xFlame" maxlength="32" required></div>
+          <div><label class="field-label" for="reqContact">Discord / контакт *</label><input type="text" id="reqContact" name="contact" placeholder="например: user#1234" maxlength="64" required></div>
+          <div><label class="field-label" for="reqOpponent">С кем хочешь PvP *</label><input type="text" id="reqOpponent" name="opponent" placeholder="Ник соперника или 'любой'" maxlength="32" required></div>
+          <div><label class="field-label" for="reqMode">Режим</label><select id="reqMode" name="mode"></select></div>
+          <div class="full"><label class="field-label" for="reqMessage">Сообщение (опыт, тир, пожелания)</label><textarea id="reqMessage" name="message" placeholder="Расскажи о себе..." maxlength="500"></textarea></div>
           <div class="full" style="display:flex; gap:1rem; flex-wrap:wrap;">
-            <button class="btn" onclick="openIssue()"><i class="fas fa-paper-plane"></i> Отправить заявку</button>
+            <button type="submit" class="btn" id="submitReqBtn"><i class="fas fa-paper-plane"></i> Отправить заявку</button>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   </div>
@@ -434,7 +373,6 @@
           <div class="admin-tabs" style="border-bottom:none; margin-bottom:1rem; padding-bottom:0;">
             <button class="admin-tab active" data-scope="pvp"><i class="fas fa-swords"></i> PvP</button>
             <button class="admin-tab" data-scope="speedrun"><i class="fas fa-bolt"></i> Спидран</button>
-            <!-- Убрана кнопка Комбо -->
             <button class="admin-tab" data-scope="pillars"><i class="fas fa-chess-rook"></i> Столбы</button>
           </div>
           <div class="scope-header">
@@ -467,7 +405,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- ========== РЕКЛАМНОЕ ОКНО ТГК ========== -->
   <div class="tg-ad-widget" id="tgAdWidget">
     <div class="tg-ad-header">
       <div class="tg-title"><i class="fab fa-telegram"></i> RX TIER NEWS</div>
@@ -503,10 +440,13 @@
   </div>
 
   <script>
+    // ВСТАВЬ СЮДА СВОЙ ACCESS KEY ИЗ SPLITFORMS (если ID, который ты дал, это не ключ, замени его)
+    const SPLITFORMS_KEY = "2313bb8f7d1546da9d279681d5256cac"; 
+    
     const ADMIN_PASSWORD = "RX_Admin_2025!x9#Kp7";
     const MAX_PLAYERS = 100;
     const DATA_FILE = "data.json";
-    const REPO = "ТВОЙ_ЛОГИН/ТВОЙ_РЕПО"; // ЗАМЕНИ
+    const REPO = "ТВОЙ_ЛОГИН/ТВОЙ_РЕПО"; // ЗАМЕНИ ДЛЯ АДМИНКИ
 
     const PVP_MODES = [
       { id: "duels",    name: "Duels",       icon: "fa-swords" },
@@ -606,6 +546,49 @@
     let ghToken = "", ghRepo = "", dataSha = null;
 
     const $ = id => document.getElementById(id);
+
+    // Функция отправки заявки в SplitForms
+    async function submitPvpRequest(event) {
+      event.preventDefault();
+      const btn = $("submitReqBtn");
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+
+      const form = event.target;
+      const formData = new FormData(form);
+      
+      // Добавляем access_key и subject
+      formData.append("access_key", SPLITFORMS_KEY);
+      formData.append("subject", "Новая заявка на PvP дуэль");
+
+      try {
+        const response = await fetch("https://splitforms.com/api/submit", {
+          method: "POST",
+          body: formData,
+          headers: { "Accept": "application/json" }
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          showToast("Заявка отправлена! Ожидай ответа.", "fa-check");
+          form.reset();
+          // Сброс селекта режима на первый вариант (если нужно)
+          if($("reqMode").options.length > 0) $("reqMode").selectedIndex = 0;
+        } else {
+          throw new Error(result.message || "Ошибка отправки");
+        }
+      } catch (error) {
+        console.error(error);
+        showToast("Ошибка: " + error.message, "fa-times");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    }
+
+    // ... (Остальной JS код для админки, тир-листов и т.д. остаётся без изменений) ...
 
     async function ghGetFile() {
       const res = await fetch(`https://api.github.com/repos/${ghRepo}/contents/${DATA_FILE}`, {
@@ -1026,43 +1009,7 @@
     [newName, newTotalRank, newSkin].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") addOrSavePlayer(); }));
 
     function fillRequestModes() {
-      $("reqMode").innerHTML = PVP_MODES.map(m => `<option>${escapeHtml(m.name)}</option>`).join("") + `<option>Любой</option>`;
-    }
-
-    function openIssue() {
-      const name = $("reqName").value.trim();
-      const contact = $("reqContact").value.trim();
-      const opponent = $("reqOpponent").value.trim();
-      const mode = $("reqMode").value;
-      const message = $("reqMessage").value.trim();
-
-      if (!name || !contact || !opponent) {
-        alert("Заполни ник, контакт и соперника.");
-        return;
-      }
-
-      const repo = (ghRepo && ghRepo.includes("/")) ? ghRepo : REPO;
-      const title = "Заявка на PvP: " + name;
-      const body =
-        "Ник: " + name + "\n" +
-        "Контакт: " + contact + "\n" +
-        "Соперник: " + opponent + "\n" +
-        "Режим: " + mode + "\n" +
-        "Сообщение: " + (message || "—");
-
-      const url =
-        "https://github.com/" + repo + "/issues/new" +
-        "?title=" + encodeURIComponent(title) +
-        "&body=" + encodeURIComponent(body) +
-        "&labels=pvp-request";
-
-      window.open(url, "_blank");
-
-      $("reqName").value = "";
-      $("reqContact").value = "";
-      $("reqOpponent").value = "";
-      $("reqMessage").value = "";
-      showToast("Открыт GitHub — нажми «Submit new issue».", "fa-github");
+      $("reqMode").innerHTML = PVP_MODES.map(m => `<option value="${escapeAttr(m.name)}">${escapeHtml(m.name)}</option>`).join("") + `<option value="Любой">Любой</option>`;
     }
 
     let toastTimer;
