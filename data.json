@@ -3,20 +3,20 @@
     "pvp": [
       {
         "name": "KURATH67",
-        "region": "EU",
+        "region": "RU",
         "points": 450,
         "skin": "https://static-cdn.jtvnw.net/jtv_user_pictures/63c9a64d-d36d-492c-889a-75767e409069-profile_image-70x70.png",
         "totalRank": "RX+",
         "pvpRanks": {
-          "duels": "HT1",
-          "crystal": "RX+",
+          "duels": "LT2",
+          "crystal": "LT4",
           "sword": "LT2",
           "axe": "HT2",
-          "uhc": "RX",
-          "sumo": "LT1",
-          "nodebuff": "HT3",
-          "builduhc": "RX+",
-          "pillars": "HT1"
+          "uhc": "LT4",
+          "sumo": "LT2",
+          "nodebuff": "HT5",
+          "builduhc": "LT2",
+          "pillars": "LT1"
         }
       }
     ],
