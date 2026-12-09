@@ -18,6 +18,31 @@
     ::-webkit-scrollbar-thumb { background: var(--orange-main); border-radius: 8px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--orange-bright); }
     body { background-color: #0b0b0b; font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif; color: #e0e0e0; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+    
+    /* --- АНИМАЦИЯ ВСТУПЛЕНИЯ --- */
+    .intro-overlay {
+      position: fixed; inset: 0; background: #080808; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 1s cubic-bezier(0.19, 1, 0.22, 1), visibility 1s;
+    }
+    .intro-overlay.hidden { opacity: 0; visibility: hidden; }
+    .intro-logo {
+      font-size: 5rem; font-weight: 900; text-transform: uppercase; letter-spacing: 10px;
+      color: #fff; opacity: 0; transform: translateY(30px);
+      animation: introLogoAnim 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards 0.2s;
+    }
+    .intro-logo span { color: var(--orange-main); text-shadow: 0 0 30px rgba(255,140,26,0.8); }
+    .intro-text {
+      color: #888; font-size: 1.2rem; margin-top: 10px; letter-spacing: 5px; text-transform: uppercase;
+      opacity: 0; animation: introTextAnim 1s ease forwards 1s;
+    }
+    @keyframes introLogoAnim { to { opacity: 1; transform: translateY(0); } }
+    @keyframes introTextAnim { to { opacity: 1; } }
+    
+    /* --- АНИМАЦИИ ПОЯВЛЕНИЯ КОНТЕНТА --- */
+    .fade-in-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+    
     header { background: linear-gradient(145deg, #0f0f0f, #080808); border-bottom: 2px solid var(--orange-main); box-shadow: 0 0 25px rgba(255,140,26,0.2); padding: 1.2rem 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
     .logo { display: flex; align-items: center; gap: 10px; font-size: 2.2rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
     .logo:hover { transform: translateY(-2px); transition: 0.2s; }
@@ -30,57 +55,104 @@
     nav a:hover { color: var(--orange-main); border-bottom-color: var(--orange-main); transform: translateY(-2px); }
     nav a.active { color: var(--orange-main); border-bottom-color: var(--orange-main); }
     
-    /* Обновленный Hero-блок */
+    /* Hero */
     .hero { background: radial-gradient(circle at 30% 30%, #1f1a14, #030303); padding: 5rem 2rem 4rem; text-align: center; border-bottom: 1px solid #2b1f0f; position: relative; overflow: hidden; }
     .hero::before { content: ""; position: absolute; top: -50%; left: -20%; width: 140%; height: 140%; background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,140,26,0.02) 40px, rgba(255,140,26,0.02) 80px); pointer-events: none; }
     .hero h1 { font-size: 4rem; font-weight: 900; text-transform: uppercase; letter-spacing: 6px; background: linear-gradient(135deg, #ffb86b, #ff8c1a, #cc5500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 30px rgba(255,140,26,0.5); margin-bottom: 1rem; }
     .hero p.lead { font-size: 1.3rem; color: #e0e0e0; max-width: 800px; margin: 0 auto 1.5rem; font-weight: 500; }
-    
-    /* Сетка режимов PvP */
-    .mode-picker { max-width: 1200px; margin: 2rem auto 3rem; padding: 0 1rem; }
-    .mode-picker h2 { text-align: left; color: #fff; margin-bottom: 1.5rem; font-size: 1.8rem; display: flex; align-items: center; gap: 10px; }
-    .mode-picker h2 i { color: var(--orange-main); }
-    .mode-picker p { color: #999; margin-bottom: 2rem; text-align: left; }
-    .mode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
-    
-    .mode-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 12px; padding: 1rem; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; text-align: left; }
-    .mode-card:hover { border-color: var(--orange-main); transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.5); background: #181818; }
-    .mode-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.8rem; }
-    .mode-card-header img { width: 32px; height: 32px; border-radius: 6px; border: 1px solid #333; }
-    .mode-card-title { font-weight: 700; color: #fff; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
-    .mode-card-title i { color: var(--orange-main); font-size: 1.2rem; }
-    .mode-card-preview { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; margin: 0.5rem 0 1rem; opacity: 0.8; }
-    .mode-slot { width: 100%; aspect-ratio: 1; background: #222; border: 1px solid #333; border-radius: 2px; }
-    .mode-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; border-top: 1px solid #333; padding-top: 0.8rem; }
-    .mode-card-footer .discord-icon { color: #7289DA; font-size: 1.2rem; }
-
     .hero .badge-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
     .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--orange-main); color: #0a0a0a; font-weight: 800; padding: 0.6rem 2rem; border-radius: 40px; font-size: 1rem; letter-spacing: 1px; box-shadow: 0 0 30px rgba(255,140,26,0.4); text-transform: uppercase; text-decoration: none; transition: 0.2s; cursor: pointer; border: none;}
     .badge:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(255,140,26,0.7); }
     .badge.outline { background: transparent; border: 2px solid var(--orange-main); color: var(--orange-main); box-shadow: none; }
     .badge.outline:hover { background: var(--orange-main); color: #000; }
 
-    /* FAQ */
-    .faq-section { max-width: 900px; margin: 0 auto 4rem; padding: 0 1rem; text-align: left; }
-    .faq-section h2 { color: #fff; font-size: 2rem; margin-bottom: 2rem; border-left: 6px solid var(--orange-main); padding-left: 15px; }
-    .faq-item { background: #101010; border: 1px solid #262626; border-radius: 12px; margin-bottom: 1rem; padding: 1.2rem 1.5rem; }
-    .faq-item h4 { color: var(--orange-main); font-size: 1.1rem; margin-bottom: 0.5rem; }
-    .faq-item p { color: #a0a0a0; font-size: 0.95rem; margin: 0; }
-
     .container { max-width: 1400px; margin: 0 auto; padding: 3rem 2rem; flex: 1; width: 100%; }
-    
     .section-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 2.5rem; display: flex; align-items: center; gap: 15px; color: #fff; border-right: 8px solid var(--orange-main); padding-right: 25px; text-transform: uppercase; letter-spacing: 2px; justify-content: flex-start; }
     .section-title i { color: var(--orange-main); font-size: 2rem; order: -1; }
+
+    /* Стили для карточек режимов PvP */
+    .pvp-modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .pvp-mode-card {
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .pvp-mode-card:hover {
+      border-color: var(--orange-main);
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 20px rgba(255,140,26,0.15);
+    }
+    .pvp-mode-header {
+      padding: 1rem 1.2rem;
+      background: linear-gradient(90deg, rgba(255,140,26,0.1), transparent);
+      border-bottom: 1px solid #2a2a2a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pvp-mode-title {
+      font-weight: 800;
+      color: #fff;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pvp-mode-title i { color: var(--orange-main); }
+
+    /* Сетка инвентаря */
+    .inventory-preview {
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 4px;
+      background: #101010;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    .inv-slot {
+      aspect-ratio: 1;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .inv-slot img { width: 80%; height: 80%; object-fit: contain; image-rendering: pixelated; }
     
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.6rem; margin-bottom: 3rem; }
-    .card { background: var(--dark-card); border: 1px solid #2a2a2a; border-radius: 20px; padding: 1.6rem 1.4rem; transition: all 0.3s ease; box-shadow: 0 10px 20px -10px rgba(0,0,0,0.8); position: relative; overflow: hidden; }
-    .card::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--orange-main), var(--orange-soft), transparent); opacity: 0; transition: 0.3s; }
-    .card:hover { border-color: var(--orange-main); transform: translateY(-6px); box-shadow: 0 20px 30px -12px rgba(255,140,26,0.3); }
-    .card:hover::after { opacity: 1; }
-    .card i { font-size: 2.2rem; color: var(--orange-main); margin-bottom: 1rem; display: inline-block; text-shadow: 0 0 15px rgba(255,140,26,0.5); }
-    .card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff; }
-    .card p { color: #a0a0a0; margin-bottom: 1.2rem; font-size: 0.95rem; }
-    
+    .pvp-mode-footer {
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      background: #121212;
+    }
+    .pvp-mode-footer span { font-size: 0.8rem; color: #777; }
+    .pvp-mode-footer i { color: #7289DA; font-size: 1.2rem; transition: 0.2s; }
+    .pvp-mode-card:hover .pvp-mode-footer i { transform: scale(1.2); text-shadow: 0 0 10px #7289DA; }
+
+    /* Модалка */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1.5rem; overflow-y: auto; }
+    .modal-overlay.active { display: flex; }
+    .modal { background: #0f0f0f; border: 2px solid var(--orange-main); border-radius: 28px; width: 100%; max-width: 800px; padding: 2.5rem 2rem; position: relative; box-shadow: 0 0 60px rgba(255,140,26,0.25); max-height: 92vh; overflow-y: auto; animation: modalIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(30px) scale(0.95); } to { opacity: 1; transform: none; } }
+    .modal-close { position: absolute; top: 1.2rem; right: 1.4rem; background: none; border: none; color: #777; font-size: 1.8rem; cursor: pointer; transition: 0.2s; }
+    .modal-close:hover { color: var(--orange-main); transform: rotate(90deg); }
+
+    /* Остальные стили (тир-лист, админка и т.д.) */
     .tierlist-wrap { background: #101010; border: 1px solid #262626; border-radius: 24px; padding: 1.8rem; margin-bottom: 3rem; box-shadow: inset 0 0 30px #00000055, 0 10px 30px #00000088; }
     .tierlist-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid #262626; }
     .tierlist-head h3 { font-size: 1.5rem; color: #fff; display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 1px; }
@@ -88,7 +160,7 @@
     .tierlist-count { color: var(--orange-main); font-weight: 600; font-size: 0.9rem; background: #1e1e1e; padding: 0.3rem 0.9rem; border-radius: 30px; border: 1px solid var(--orange-deep); }
 
     .player-card-row { display: flex; align-items: center; gap: 15px; background: #141414; border: 1px solid #262626; border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; transition: 0.2s; position: relative; }
-    .player-card-row:hover { border-color: var(--orange-deep); background: #181818; }
+    .player-card-row:hover { border-color: var(--orange-deep); background: #181818; transform: translateX(4px); }
     .player-card-row.top1 { background: linear-gradient(90deg, rgba(255,184,107,0.1), transparent); border-color: #5c3a00; }
     .player-card-row.top2 { background: linear-gradient(90deg, rgba(200,200,200,0.05), transparent); }
     .player-card-row.top3 { background: linear-gradient(90deg, rgba(205,127,50,0.05), transparent); }
@@ -107,8 +179,8 @@
     .region-EU { background: var(--eu-color); color: #000; }
     .region-ME { background: var(--me-color); color: #000; }
     .region-None { display: none; }
-
     .pc-points-badge { margin-left: auto; font-size: 0.85rem; color: var(--gold); font-weight: 700; display: flex; align-items: center; gap: 6px; background: rgba(255,184,107,0.1); border: 1px solid rgba(255,184,107,0.3); padding: 4px 10px; border-radius: 8px; }
+    
     .pc-modes-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .pc-mode-badge { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 4px; min-width: 40px; transition: 0.2s; }
     .pc-mode-badge:hover { border-color: var(--orange-main); transform: translateY(-2px); }
@@ -118,10 +190,7 @@
     .pc-mode-badge.active span { color: var(--orange-main); }
     .pc-mode-badge.empty { opacity: 0.3; }
     .pc-mode-badge.empty i { color: #555; }
-
-    .tl-empty { text-align: center; padding: 2.5rem 1rem; color: #555; font-size: 0.95rem; border: 1px dashed #2a2a2a; border-radius: 16px; }
-    .tl-empty i { font-size: 2rem; color: #333; display: block; margin-bottom: 0.8rem; }
-
+    
     .request-section { background: #101010; border: 1px solid #262626; border-radius: 28px; padding: 2.5rem; margin-bottom: 3rem; box-shadow: inset 0 0 30px #00000055, 0 10px 30px #00000088; }
     .request-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; max-width: 800px; }
     .request-grid .full { grid-column: 1 / -1; }
@@ -138,6 +207,7 @@
     .btn.small { padding: 0.5rem 0.9rem; font-size: 0.85rem; border-radius: 10px; }
     .btn.success { background: #103a14; border: 1px solid #3a3; color: #9bff9b; }
     .btn.success:hover { background: #144d19; box-shadow: 0 0 15px rgba(50,255,50,0.3); }
+    
     footer { background: #080808; border-top: 2px solid var(--orange-deep); padding: 2.5rem 2rem 1.5rem; text-align: center; margin-top: auto; }
     .footer-content { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; }
     .footer-logo { font-size: 1.8rem; font-weight: 800; letter-spacing: 3px; }
@@ -147,29 +217,7 @@
     .footer-links a:hover { color: var(--orange-main); }
     .copyright { color: #555; font-size: 0.9rem; margin-top: 2rem; border-top: 1px solid #1e1e1e; padding-top: 1.5rem; }
     
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1.5rem; overflow-y: auto; }
-    .modal-overlay.active { display: flex; }
-    .modal { background: #0f0f0f; border: 2px solid var(--orange-main); border-radius: 28px; width: 100%; max-width: 1000px; padding: 2.5rem 2rem; position: relative; box-shadow: 0 0 60px rgba(255,140,26,0.25); max-height: 92vh; overflow-y: auto; animation: modalIn 0.3s ease; }
-    @keyframes modalIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: none; } }
-    .modal-close { position: absolute; top: 1.2rem; right: 1.4rem; background: none; border: none; color: #777; font-size: 1.8rem; cursor: pointer; transition: 0.2s; }
-    .modal-close:hover { color: var(--orange-main); transform: rotate(90deg); }
-    .modal h2 { font-size: 2rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.3rem; color: #fff; display: flex; align-items: center; gap: 12px; }
-    .modal h2 i { color: var(--orange-main); }
-    .modal .subtitle { color: #777; margin-bottom: 2rem; font-size: 0.95rem; }
-    
-    /* Стили для модалки режима PvP */
-    .pvp-mode-modal { max-width: 800px; }
-    .pvp-mode-modal .inv-preview { background: #1a1a1a; border: 2px solid #333; border-radius: 8px; padding: 1rem; margin: 1.5rem 0; display: flex; gap: 1rem; align-items: flex-start; }
-    .pvp-mode-modal .inv-preview .inv-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; flex: 1; }
-    .pvp-mode-modal .inv-slot { width: 100%; aspect-ratio: 1; background: #2a2a2a; border: 1px solid #444; border-radius: 3px; }
-    .pvp-mode-modal .inv-slot.filled { background: #444; }
-    .pvp-mode-modal .inv-actions { display: flex; flex-direction: column; gap: 0.5rem; }
-    .pvp-mode-modal .inv-actions .btn { width: 100%; }
-
-    .login-box { display: flex; flex-direction: column; gap: 1.2rem; max-width: 460px; margin: 0 auto; padding: 2rem 0; }
-    .login-box input { background: #1a1a1a; border: 1px solid #333; border-radius: 14px; padding: 1rem 1.2rem; color: #fff; font-size: 1rem; outline: none; transition: 0.2s; font-family: inherit; }
-    .login-box input:focus { border-color: var(--orange-main); box-shadow: 0 0 0 3px rgba(255,140,26,0.15); }
-    .error-msg { color: #ff6b6b; font-size: 0.95rem; min-height: 1.2rem; text-align: center; }
+    /* Остальное... */
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
     .admin-tabs { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.8rem; border-bottom: 1px solid #262626; padding-bottom: 1rem; }
@@ -205,34 +253,14 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast i { color: var(--orange-main); margin-right: 8px; }
     .page { display: none; }
-    .page.active { display: block; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .page.active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
     .status-line { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: #888; margin-bottom: 1rem; }
     .status-line .pill { padding: 0.2rem 0.7rem; border-radius: 20px; font-weight: 700; }
     .status-line .pill.ok { background: #103a14; color: #9bff9b; border: 1px solid #2a662a; }
     .status-line .pill.warn { background: #3a2e00; color: #ffd966; border: 1px solid #665200; }
     .status-line .pill.err { background: #3a1010; color: #ff9b9b; border: 1px solid #662a2a; }
     
-    .tg-ad-widget { position: fixed; bottom: 25px; right: 25px; width: 320px; background: #101010; border: 2px solid var(--orange-main); border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255,140,26,0.2); z-index: 999; overflow: hidden; transition: all 0.3s ease; animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-    @keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    .tg-ad-widget.hidden { display: none; }
-    .tg-ad-header { background: linear-gradient(135deg, var(--orange-main), var(--orange-bright)); padding: 0.8rem 1rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
-    .tg-ad-header .tg-title { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #0a0a0a; font-size: 1rem; text-transform: uppercase; }
-    .tg-ad-header .tg-title i { font-size: 1.2rem; }
-    .tg-ad-close { background: rgba(0,0,0,0.2); border: none; color: #0a0a0a; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; transition: 0.2s; }
-    .tg-ad-close:hover { background: rgba(0,0,0,0.4); transform: scale(1.1); }
-    .tg-ad-body { padding: 1rem; max-height: 250px; overflow-y: auto; }
-    .tg-ad-body::-webkit-scrollbar { width: 4px; }
-    .tg-ad-body::-webkit-scrollbar-thumb { background: var(--orange-deep); border-radius: 2px; }
-    .tg-news-item { display: flex; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #222; font-size: 0.85rem; }
-    .tg-news-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .tg-news-item i { color: var(--orange-main); margin-top: 3px; }
-    .tg-news-text strong { color: #fff; }
-    .tg-news-text span { color: #999; }
-    .tg-ad-footer { padding: 0.8rem 1rem; background: #0a0a0a; border-top: 1px solid #222; text-align: center; }
-    .tg-ad-footer a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--orange-main); color: #000; text-decoration: none; padding: 0.6rem 1.2rem; border-radius: 12px; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; width: 100%; transition: 0.2s; }
-    .tg-ad-footer a:hover { background: var(--orange-bright); box-shadow: 0 0 15px rgba(255,140,26,0.4); }
-
     .rules-content { background: #101010; border: 1px solid #262626; border-radius: 24px; padding: 2.5rem; box-shadow: inset 0 0 30px #00000055, 0 10px 30px #00000088; max-width: 900px; }
     .rules-content h3 { color: var(--orange-main); font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #333; padding-bottom: 10px; }
     .rules-content h3:first-child { margin-top: 0; }
@@ -249,6 +277,14 @@
     .staff-member:hover { color: var(--orange-main); transform: translateX(5px); }
     .staff-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid var(--orange-deep); background: #1a1a1a; }
     .staff-name { font-weight: 600; font-size: 0.9rem; }
+
+    /* FAQ */
+    .faq-section { max-width: 900px; margin: 0 auto 4rem; padding: 0 1rem; text-align: left; }
+    .faq-section h2 { color: #fff; font-size: 2rem; margin-bottom: 2rem; border-left: 6px solid var(--orange-main); padding-left: 15px; }
+    .faq-item { background: #101010; border: 1px solid #262626; border-radius: 12px; margin-bottom: 1rem; padding: 1.2rem 1.5rem; transition: 0.2s; }
+    .faq-item:hover { border-color: var(--orange-deep); }
+    .faq-item h4 { color: var(--orange-main); font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .faq-item p { color: #a0a0a0; font-size: 0.95rem; margin: 0; }
 
     @media (max-width: 900px) {
       .add-form { grid-template-columns: 1fr 1fr; } 
@@ -268,7 +304,6 @@
       .footer-staff { flex-direction: column; align-items: center; text-align: center; }
       .staff-column { width: 100%; }
       .staff-member { justify-content: center; }
-      .mode-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 560px) {
       .hero h1 { font-size: 2rem; } 
@@ -281,14 +316,17 @@
       .request-section { padding: 1.5rem; }
       .rules-content { padding: 1.5rem; }
       .toast { bottom: 12px; width: calc(100% - 24px); }
-      .tg-ad-widget { bottom: 0; right: 0; width: 100%; border-radius: 20px 20px 0 0; border-bottom: none; }
-      .tg-ad-body { max-height: 180px; }
-      .mode-grid { grid-template-columns: 1fr; }
-      .pvp-mode-modal .inv-preview { flex-direction: column; }
     }
   </style>
 </head>
 <body>
+
+  <!-- АНИМАЦИЯ ВСТУПЛЕНИЯ -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="intro-logo">RX <span>TIER</span></div>
+    <div class="intro-text">PvP & SPEEDRUN</div>
+  </div>
+
   <header>
     <div class="logo" onclick="navigate('home')" role="button" tabindex="0" title="На главную"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('home');}">
@@ -306,27 +344,16 @@
     </nav>
   </header>
 
-  <!-- ОБНОВЛЕННЫЙ HERO-БЛОК -->
   <section class="hero" id="heroSection">
-    <h1>RX TIER</h1>
-    <p class="lead">Твой путь к вершине PvP и скоростного прохождения Minecraft. Оранжевый драйв, максимум скорости.</p>
+    <h1 class="fade-in-up">RX TIER</h1>
+    <p class="lead fade-in-up">Твой путь к вершине PvP и скоростного прохождения Minecraft. Оранжевый драйв, максимум скорости.</p>
     
-    <div class="badge-container">
+    <div class="badge-container fade-in-up">
       <a href="#request" onclick="navigate('request')" class="badge"><i class="fas fa-paper-plane"></i> Оставить заявку</a>
       <a href="#rules" onclick="navigate('rules')" class="badge outline"><i class="fas fa-scroll"></i> Читать правила</a>
     </div>
 
-    <!-- БЛОК ВЫБОРА РЕЖИМА PVP -->
-    <div class="mode-picker">
-      <h2><i class="fas fa-gamepad"></i> Выбери свой гейммод</h2>
-      <p>Выбери режим(ы), в которых хочешь пройти проверку. При клике на карточку откроется подробная информация и Discord.</p>
-      <div class="mode-grid" id="modePickerGrid">
-        <!-- Карточки рендерятся через JS -->
-      </div>
-    </div>
-
-    <!-- БЛОК FAQ (Вопрос-Ответ) -->
-    <div class="faq-section">
+    <div class="faq-section fade-in-up">
       <h2><i class="fas fa-question-circle" style="color:var(--orange-main); margin-right:10px;"></i> Часто задаваемые вопросы</h2>
       
       <div class="faq-item">
@@ -348,24 +375,30 @@
 
   <div class="container">
     <div class="page" id="page-pvp">
-      <h2 class="section-title"><i class="fas fa-swords"></i> PvP Арена — тир-лист</h2>
-      <div class="grid" id="pvpModesGrid"></div>
-      <div id="pvpListBlock"></div>
+      <h2 class="section-title fade-in-up"><i class="fas fa-swords"></i> Выбери свой гейммод</h2>
+      <p class="fade-in-up" style="color:#999; margin-bottom: 2rem; font-size: 1.1rem;">Выбери режим(ы), в которых хочешь пройти проверку. При клике на карточку откроется подробная информация и Discord.</p>
+      
+      <div class="pvp-modes-grid fade-in-up" id="pvpModesGrid">
+        <!-- Сетка генерируется через JS -->
+      </div>
+
+      <h2 class="section-title fade-in-up" style="margin-top: 4rem;"><i class="fas fa-trophy"></i> PvP Арена — тир-лист</h2>
+      <div id="pvpListBlock" class="fade-in-up"></div>
     </div>
 
     <div class="page" id="page-speedrun">
-      <h2 class="section-title"><i class="fas fa-bolt"></i> Спидран — тир-лист</h2>
-      <div class="grid">
+      <h2 class="section-title fade-in-up"><i class="fas fa-bolt"></i> Спидран — тир-лист</h2>
+      <div class="grid fade-in-up">
         <div class="card"><i class="fas fa-stopwatch"></i><h3>Any%</h3><p>Классический спидран до дракона. Любые баги, глитчи и сиды разрешены.</p><span class="range"><i class="fas fa-stopwatch"></i> SUB 20 → <i class="fas fa-trophy"></i> WR</span></div>
         <div class="card"><i class="fas fa-dragon"></i><h3>Random Seed</h3><p>Случайный сид, без рестартов. Испытание адаптивности и знаний механик.</p><span class="range"><i class="fas fa-star"></i> S-TIER → <i class="fas fa-star-of-life"></i> B-TIER</span></div>
         <div class="card"><i class="fas fa-gem"></i><h3>Glitchless</h3><p>Чистое прохождение без эксплойтов. Только мастерство и удача.</p><span class="range"><i class="fas fa-gem"></i> PURE → <i class="fas fa-medal"></i> MASTER</span></div>
       </div>
-      <div id="speedrunListBlock"></div>
+      <div id="speedrunListBlock" class="fade-in-up"></div>
     </div>
 
     <div class="page" id="page-pillars">
-      <h2 class="section-title"><i class="fas fa-chess-rook"></i> PvP Столбы — тир-лист</h2>
-      <div class="grid">
+      <h2 class="section-title fade-in-up"><i class="fas fa-chess-rook"></i> PvP Столбы — тир-лист</h2>
+      <div class="grid fade-in-up">
         <div class="card">
           <i class="fas fa-chess-rook"></i>
           <h3>Pillar PvP</h3>
@@ -373,78 +406,69 @@
           <span class="range"><i class="fas fa-fire"></i> HT1 → <i class="fas fa-leaf"></i> LT3</span>
         </div>
       </div>
-      <div id="pillarsListBlock"></div>
+      <div id="pillarsListBlock" class="fade-in-up"></div>
     </div>
 
-    <!-- ========== СТРАНИЦА ПРАВИЛ ========== -->
     <div class="page" id="page-rules">
-      <h2 class="section-title"><i class="fas fa-scroll"></i> Правила и регламент</h2>
+      <h2 class="section-title fade-in-up"><i class="fas fa-scroll"></i> Правила и регламент</h2>
       
-      <div class="rules-content">
+      <div class="rules-content fade-in-up">
         <h3><i class="fas fa-gavel"></i> 1. Формат боёв (3 раунда) и условия</h3>
         <p>Все официальные дуэли на платформе <strong>RX TIER</strong> проходят <strong>строго под присмотром судьи</strong>. Матчи проводятся в два этапа:</p>
         <ul>
-          <li><strong>Discord:</strong> Оба игрока обязаны находиться в голосовом канале судьи и включить <strong>демонстрацию экрана</strong> (Screen Share) на всё время матча. Это необходимо для фиксации читов и спорных моментов.</li>
-          <li><strong>Minecraft:</strong> Бой проходит на официальном сервере RX TIER или на приватном сервере, предоставленном судьёй. Использование сторонних серверов запрещено.</li>
+          <li><strong>Discord:</strong> Оба игрока обязаны находиться в голосовом канале судьи и включить <strong>демонстрацию экрана</strong> (Screen Share) на всё время матча.</li>
+          <li><strong>Minecraft:</strong> Бой проходит на официальном сервере RX TIER или на приватном сервере, предоставленном судьёй.</li>
         </ul>
         <p>Сам бой проходит в формате <strong>Best of 3 (Bo3)</strong> — до двух побед одного из игроков:</p>
         <ul>
           <li><strong>Раунд 1:</strong> Стандартные условия (карта и кит определяются выбранным режимом).</li>
-          <li><strong>Раунд 2:</strong> Проигравший в первом раунде получает право сменить сторону или выбрать карту (если это предусмотрено режимом).</li>
-          <li><strong>Раунд 3 (если 1:1):</strong> Решающий раунд. Кит и карта выбираются судьёй или случайным образом. <strong>Смена кита в решающем раунде запрещена.</strong></li>
+          <li><strong>Раунд 2:</strong> Проигравший в первом раунде получает право сменить сторону или выбрать карту (если предусмотрено).</li>
+          <li><strong>Раунд 3 (если 1:1):</strong> Решающий раунд. Кит и карта выбираются судьёй. <strong>Смена кита запрещена.</strong></li>
         </ul>
-        <p><span class="highlight">Победа в раунде</span> присуждается игроку, который убил соперника или выбил его с арены (в зависимости от режима). Если игрок вылетает из игры (дисконнект), судья может присудить техническое поражение в раунде.</p>
+        <p><span class="highlight">Победа в раунде</span> присуждается игроку, который убил соперника или выбил его с арены.</p>
 
         <h3><i class="fas fa-star"></i> 2. Как оцениваются бои и начисляются баллы</h3>
-        <p>За каждый официальный матч начисляются баллы, которые влияют на твой общий ранг и место в тир-листе. <strong>Очки начисляет только судья</strong> после окончания матча.</p>
+        <p>За каждый официальный матч начисляются баллы, которые влияют на твой общий ранг. <strong>Очки начисляет только судья</strong> после окончания матча.</p>
         <ul>
-          <li><strong>Победа в матче (2:0):</strong> <span class="highlight">+15 баллов</span> к рейтингу.</li>
-          <li><strong>Победа в матче (2:1):</strong> <span class="highlight">+10 баллов</span> к рейтингу.</li>
-          <li><strong>Поражение (1:2):</strong> <span class="highlight">+2 балла</span> (утешительные за упорную борьбу).</li>
+          <li><strong>Победа в матче (2:0):</strong> <span class="highlight">+15 баллов</span>.</li>
+          <li><strong>Победа в матче (2:1):</strong> <span class="highlight">+10 баллов</span>.</li>
+          <li><strong>Поражение (1:2):</strong> <span class="highlight">+2 балла</span>.</li>
           <li><strong>Поражение (0:2):</strong> 0 баллов.</li>
-          <li><strong>Техническая победа:</strong> <span class="highlight">+15 баллов</span> (если соперник не явился или был дисквалифицирован).</li>
-          <li><strong>Неявка на матч:</strong> <span class="highlight" style="color:#ff4b4b;">-10 баллов</span> от текущего рейтинга.</li>
+          <li><strong>Техническая победа:</strong> <span class="highlight">+15 баллов</span>.</li>
+          <li><strong>Неявка на матч:</strong> <span class="highlight" style="color:#ff4b4b;">-10 баллов</span>.</li>
         </ul>
-        <p>Баллы суммируются с баллами за отдельные режимы (Duels, Crystal PvP и т.д.), формируя итоговый <strong>Total Score</strong>. Оспорить начисление баллов можно в течение 24 часов после матча, прикрепив запись.</p>
 
-        <h3><i class="fas fa-skull-crossbones"></i> 3. Запрещённое ПО и читы (Строгий бан)</h3>
-        <p>Использование любых сторонних программ, дающих нечестное преимущество, строго карается <strong>баном навсегда</strong> и удалением из тир-листа без права восстановления.</p>
+        <h3><i class="fas fa-skull-crossbones"></i> 3. Запрещённое ПО и читы</h3>
+        <p>Использование любых сторонних программ, дающих нечестное преимущество, строго карается <strong>баном навсегда</strong>.</p>
         <ul>
-          <li><strong>KillAura / Aimbot</strong> — любые формы автоприцеливания и автоударов.</li>
-          <li><strong>Fly / Speed / NoFall</strong> — любые модификации движения, полёта или урона от падения.</li>
-          <li><strong>X-Ray / ESP</strong> — просвечивание блоков и отображение сущностей через стены.</li>
-          <li><strong>AutoClicker / Macros</strong> — автоматизация кликов или комбо-связок (разрешён только обычный клик).</li>
-          <li><strong>Читы на реген / Anti-Knockback</strong> — любые изменения физики отбрасывания или здоровья.</li>
-          <li><strong>Смена версии клиента</strong> во время матча (разрешена только заранее оговорённая версия).</li>
+          <li><strong>KillAura / Aimbot</strong> — автоприцеливание и автоудары.</li>
+          <li><strong>Fly / Speed / NoFall</strong> — модификации движения.</li>
+          <li><strong>X-Ray / ESP</strong> — просвечивание блоков.</li>
+          <li><strong>AutoClicker / Macros</strong> — автоматизация кликов.</li>
+          <li><strong>Anti-Knockback</strong> — изменения физики.</li>
         </ul>
-        <p>Разрешённые модификации: OptiFine, Sodium, Lunar Client, Badlion Client (без встроенных читов), а также стандартные настройки управления. Использование макросов на мыши/клавиатуре приравнивается к читерству.</p>
 
         <h3><i class="fas fa-handshake"></i> 4. Поведение и уважение</h3>
         <ul>
-          <li>Оскорбления, токсичность и унижение соперника запрещены. За нарушение — предупреждение, при повторе — временный бан (от 3 дней).</li>
-          <li>Запрещено намеренно затягивать бой (кемпить на краю карты более 2 минут без атаки). Судья вправе выдать предупреждение и снизить баллы.</li>
-          <li>Любые спорные ситуации решаются судьёй. <strong>Решение судьи окончательное и обжалованию не подлежит.</strong></li>
-          <li>Запрещено перебивать судью во время объявления результатов или инструкций.</li>
+          <li>Оскорбления и токсичность запрещены.</li>
+          <li>Запрещено намеренно затягивать бой (кемпить более 2 минут).</li>
+          <li>Любые спорные ситуации решаются судьёй. <strong>Решение окончательное.</strong></li>
         </ul>
 
-        <h3><i class="fas fa-clipboard-check"></i> 5. Подача заявки и судейство</h3>
-        <p>Чтобы вызвать соперника на официальный матч:</p>
+        <h3><i class="fas fa-clipboard-check"></i> 5. Подача заявки</h3>
         <ul>
           <li>Заполни форму во вкладке <strong>«Заявки»</strong>.</li>
-          <li>После отправки заявки с тобой свяжется судья для подтверждения времени и выбора режима. <strong>Заявки без указания Discord-тега рассматриваться не будут.</strong></li>
-          <li>Перед началом боя оба игрока обязаны записать экран (запись боя). Это защита от читов и спорных моментов. <strong>Отсутствие записи = техническое поражение.</strong></li>
-          <li>Результат боя вносится судьёй в общий рейтинг (data.json) в течение 24 часов.</li>
-          <li><strong>Тайм-аут:</strong> Игрок может взять паузу до 5 минут между раундами (по уважительной причине). Превышение паузы — техническое поражение в раунде.</li>
+          <li>Судья свяжется для подтверждения времени. <strong>Заявки без Discord не принимаются.</strong></li>
+          <li>Оба игрока обязаны записывать экран. <strong>Отсутствие записи = техническое поражение.</strong></li>
+          <li><strong>Тайм-аут:</strong> до 5 минут между раундами.</li>
         </ul>
       </div>
     </div>
 
     <div class="page" id="page-rankcalc">
-      <h2 class="section-title"><i class="fas fa-calculator"></i> Ранг по баллам</h2>
-      <div class="request-section" style="max-width:700px;">
-        <p style="color:#999; margin-bottom:1.8rem;">
-          Введи сумму баллов — узнаешь свой ранг. Чем выше баллы, тем выше тир.
-        </p>
+      <h2 class="section-title fade-in-up"><i class="fas fa-calculator"></i> Ранг по баллам</h2>
+      <div class="request-section fade-in-up" style="max-width:700px;">
+        <p style="color:#999; margin-bottom:1.8rem;">Введи сумму баллов — узнаешь свой ранг.</p>
         <div class="request-grid" style="grid-template-columns:1fr;">
           <div>
             <label class="field-label" for="calcScore">Баллы</label>
@@ -466,27 +490,23 @@
     </div>
 
     <div class="page" id="page-players">
-      <h2 class="section-title"><i class="fas fa-trophy"></i> Сводный список игроков</h2>
+      <h2 class="section-title fade-in-up"><i class="fas fa-trophy"></i> Сводный список игроков</h2>
       <div class="status-line" id="dataStatus"></div>
-      <div id="publicLists"></div>
+      <div id="publicLists" class="fade-in-up"></div>
     </div>
 
     <div class="page" id="page-request">
-      <h2 class="section-title"><i class="fas fa-paper-plane"></i> Заявка на PvP-дуэль</h2>
-      <div class="request-section">
-        <p style="color:#999; margin-bottom:1.8rem; max-width:700px;">
-          Заполни форму и нажми «Отправить заявку». Данные уйдут напрямую организаторам.
-        </p>
+      <h2 class="section-title fade-in-up"><i class="fas fa-paper-plane"></i> Заявка на PvP-дуэль</h2>
+      <div class="request-section fade-in-up">
+        <p style="color:#999; margin-bottom:1.8rem; max-width:700px;">Заполни форму и нажми «Отправить заявку».</p>
         
         <form action="https://formtango.com/f/zqr2c87yjp" method="POST" class="request-grid" id="pvpRequestForm">
           <div><label class="field-label" for="reqName">Твой никнейм *</label><input type="text" id="reqName" name="name" placeholder="Например: xFlame" maxlength="32" required></div>
           <div><label class="field-label" for="reqContact">Discord / контакт *</label><input type="text" id="reqContact" name="contact" placeholder="например: user#1234" maxlength="64" required></div>
           <div><label class="field-label" for="reqOpponent">С кем хочешь PvP *</label><input type="text" id="reqOpponent" name="opponent" placeholder="Ник соперника или 'любой'" maxlength="32" required></div>
           <div><label class="field-label" for="reqMode">Режим</label><select id="reqMode" name="mode"></select></div>
-          <div class="full"><label class="field-label" for="reqMessage">Сообщение (опыт, тир, пожелания)</label><textarea id="reqMessage" name="message" placeholder="Расскажи о себе..." maxlength="500"></textarea></div>
-          
+          <div class="full"><label class="field-label" for="reqMessage">Сообщение</label><textarea id="reqMessage" name="message" placeholder="Расскажи о себе..." maxlength="500"></textarea></div>
           <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-          
           <div class="full" style="display:flex; gap:1rem; flex-wrap:wrap;">
             <button type="submit" class="btn" id="submitReqBtn"><i class="fas fa-paper-plane"></i> Отправить заявку</button>
           </div>
@@ -497,16 +517,13 @@
 
   <!-- Модалка для выбора режима -->
   <div class="modal-overlay" id="modeModal">
-    <div class="modal pvp-mode-modal" id="modeModalContent">
+    <div class="modal" id="modeModalContent">
       <!-- Сюда рендерится контент через JS -->
     </div>
   </div>
 
-  <!-- ========== ФУТЕР С КОМАНДОЙ ========== -->
   <footer>
-    <div class="footer-staff" id="footerStaff">
-      <!-- Блок рендерится через JS -->
-    </div>
+    <div class="footer-staff" id="footerStaff"></div>
     <div class="footer-content">
       <div class="footer-logo"><span class="orange">RX</span> <span style="color:#fff;">TIER</span></div>
       <div class="footer-links">
@@ -523,24 +540,21 @@
       <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
       <div id="loginScreen">
         <h2><i class="fas fa-lock"></i> Админ-доступ</h2>
-        <p class="subtitle">Пароль + GitHub токен (fine-grained, Contents: Read/Write) + owner/repo.</p>
+        <p class="subtitle">Пароль + GitHub токен + owner/repo.</p>
         <div class="login-box">
           <input type="password" id="adminPassword" placeholder="Пароль" autocomplete="off">
           <input type="password" id="githubToken" placeholder="GitHub Personal Access Token" autocomplete="off">
-          <input type="text" id="githubRepo" placeholder="owner/repo (например: user/rxtier)">
+          <input type="text" id="githubRepo" placeholder="owner/repo">
           <div class="error-msg" id="loginError"></div>
           <button class="btn" id="loginBtn"><i class="fas fa-key"></i> Войти</button>
         </div>
       </div>
       <div class="admin-panel" id="adminPanel">
         <h2><i class="fas fa-tools"></i> Панель управления</h2>
-        <p class="subtitle">Игроки — в data.json. Заявки — в GitHub Issues.</p>
-        
         <div class="admin-tabs" id="adminTabs">
           <button class="admin-tab active" data-tab="players"><i class="fas fa-users"></i> Игроки</button>
           <button class="admin-tab" data-tab="staff"><i class="fas fa-user-shield"></i> Команда</button>
         </div>
-
         <div id="tabPlayers">
           <div class="admin-tabs" style="border-bottom:none; margin-bottom:1rem; padding-bottom:0;">
             <button class="admin-tab active" data-scope="pvp"><i class="fas fa-swords"></i> PvP</button>
@@ -565,8 +579,8 @@
               <option>HT1</option><option>HT2</option><option>HT3</option><option>HT4</option><option>HT5</option>
               <option>LT1</option><option>LT2</option><option>LT3</option><option>LT4</option><option>LT5</option>
             </select>
-            <input type="number" id="newPoints" placeholder="Баллы (напр. 450)" min="0">
-            <input type="text" id="newSkin" placeholder="Скин (URL, опц.)">
+            <input type="number" id="newPoints" placeholder="Баллы" min="0">
+            <input type="text" id="newSkin" placeholder="Скин (URL)">
             <button class="btn" id="addPlayerBtn"><i class="fas fa-plus"></i> Добавить</button>
           </div>
           <div class="mode-scores-box" id="modeScoresBox">
@@ -574,7 +588,6 @@
           </div>
           <div class="player-list" id="playerList"></div>
         </div>
-
         <div id="tabStaff" style="display:none;">
           <div class="scope-header">
             <h3><i class="fas fa-user-shield"></i> Управление командой</h3>
@@ -585,13 +598,12 @@
               <option value="admins">Администратор</option>
               <option value="moderators">Модератор</option>
             </select>
-            <input type="text" id="staffAvatar" placeholder="Ссылка на аватар (URL)">
-            <input type="text" id="staffLink" placeholder="Ссылка на профиль (TG/Discord)">
+            <input type="text" id="staffAvatar" placeholder="Ссылка на аватар">
+            <input type="text" id="staffLink" placeholder="Ссылка на профиль">
             <button class="btn" id="addStaffBtn"><i class="fas fa-plus"></i> Добавить</button>
           </div>
           <div class="player-list" id="staffList"></div>
         </div>
-
         <div style="margin-top: 1.5rem; display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: flex-end;">
           <a class="btn ghost small" id="openIssuesBtn" href="#" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Открыть Issues</a>
           <button class="btn ghost small" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
@@ -602,57 +614,79 @@
 
   <div class="toast" id="toast"></div>
 
-  <div class="tg-ad-widget" id="tgAdWidget">
-    <div class="tg-ad-header">
-      <div class="tg-title"><i class="fab fa-telegram"></i> RX TIER NEWS</div>
-      <button class="tg-ad-close" onclick="document.getElementById('tgAdWidget').classList.add('hidden')" title="Закрыть">
-        <i class="fas fa-times"></i>
-      </button>
+  <!-- Реклама ТГК -->
+  <div class="tg-ad-widget" id="tgAdWidget" style="position:fixed; bottom:25px; right:25px; width:320px; background:#101010; border:2px solid var(--orange-main); border-radius:20px; z-index:999; display:none;">
+    <div class="tg-ad-header" style="background:linear-gradient(135deg, var(--orange-main), var(--orange-bright)); padding:0.8rem 1rem; display:flex; justify-content:space-between;">
+      <div class="tg-title" style="font-weight:800; color:#0a0a0a; font-size:1rem; text-transform:uppercase;"><i class="fab fa-telegram"></i> RX TIER NEWS</div>
+      <button class="tg-ad-close" onclick="document.getElementById('tgAdWidget').style.display='none'" style="background:none; border:none; color:#0a0a0a; cursor:pointer;"><i class="fas fa-times"></i></button>
     </div>
-    <div class="tg-ad-body">
-      <div class="tg-news-item">
-        <i class="fas fa-swords"></i>
-        <div class="tg-news-text">
-          <strong>Дуэль:</strong> KURATH67 <span>вызвал на бой</span> xFlame <span>в режиме Crystal PvP!</span>
-        </div>
-      </div>
-      <div class="tg-news-item">
-        <i class="fas fa-bolt"></i>
-        <div class="tg-news-text">
-          <strong>Спидран:</strong> <span>Обновлён мировой рекорд в категории</span> Any% <span>— SUB 15!</span>
-        </div>
-      </div>
-      <div class="tg-news-item">
-        <i class="fas fa-info-circle"></i>
-        <div class="tg-news-text">
-          <strong>Сайт:</strong> <span>Добавлена страница с правилами и регламентом.</span>
-        </div>
+    <div class="tg-ad-body" style="padding:1rem;">
+      <div class="tg-news-item" style="margin-bottom:12px; font-size:0.85rem;">
+        <i class="fas fa-swords" style="color:var(--orange-main);"></i> <strong>Дуэль:</strong> KURATH67 <span>вызвал на бой</span> xFlame!
       </div>
     </div>
-    <div class="tg-ad-footer">
-      <a href="https://t.me/rxtier" target="_blank" rel="noopener">
-        <i class="fab fa-telegram"></i> Подписаться на ТГК
-      </a>
+    <div class="tg-ad-footer" style="padding:0.8rem 1rem; background:#0a0a0a; border-top:1px solid #222; text-align:center;">
+      <a href="https://t.me/rxtier" target="_blank" rel="noopener" style="display:inline-block; background:var(--orange-main); color:#000; text-decoration:none; padding:0.6rem 1.2rem; border-radius:12px; font-weight:800; font-size:0.9rem; text-transform:uppercase; width:100%;"><i class="fab fa-telegram"></i> Подписаться на ТГК</a>
     </div>
   </div>
 
   <script>
+    // --- АНИМАЦИЯ ВСТУПЛЕНИЯ ---
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('introOverlay').classList.add('hidden');
+        // Запускаем появление контента
+        const faders = document.querySelectorAll('.fade-in-up');
+        faders.forEach((el, index) => {
+          setTimeout(() => el.classList.add('visible'), index * 100);
+        });
+      }, 2500); // 2.5 секунды на анимацию
+    });
+
     const ADMIN_PASSWORD = "RX_Admin_2025!x9#Kp7";
     const MAX_PLAYERS = 100;
     const DATA_FILE = "data.json";
     const REPO = "ТВОЙ_ЛОГИН/ТВОЙ_РЕПО"; // ЗАМЕНИ ДЛЯ АДМИНКИ
     const DISCORD_LINK = "https://discord.gg/твой_инвайт"; // ЗАМЕНИ
 
+    // Обновленные режимы с реальными иконками предметов
     const PVP_MODES = [
-      { id: "duels",    name: "Duels",       icon: "fa-swords", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
-      { id: "crystal",  name: "Crystal PvP", icon: "fa-gem", inv: [1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,0,1,0,1,1] },
-      { id: "sword",    name: "Sword",       icon: "fa-sword", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
-      { id: "axe",      name: "Axe",         icon: "fa-hammer", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
-      { id: "uhc",      name: "UHC",         icon: "fa-heart", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
-      { id: "sumo",     name: "Sumo",        icon: "fa-users", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
-      { id: "nodebuff", name: "NoDebuff",    icon: "fa-ban", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
-      { id: "builduhc", name: "BuildUHC",    icon: "fa-cubes", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
-      { id: "pillars",  name: "Столбы",      icon: "fa-chess-rook", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] }
+      { 
+        id: "duels", name: "Duels", icon: "fa-swords", 
+        kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "golden_apple", null, null, null] 
+      },
+      { 
+        id: "crystal", name: "Crystal PvP", icon: "fa-gem", 
+        kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_sword", "end_crystal", "obsidian", "golden_apple", "totem_of_undying"] 
+      },
+      { 
+        id: "sword", name: "Sword", icon: "fa-sword", 
+        kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_sword", "golden_apple", null, null, null] 
+      },
+      { 
+        id: "axe", name: "Axe", icon: "fa-hammer", 
+        kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_axe", "shield", "golden_apple", null, null] 
+      },
+      { 
+        id: "uhc", name: "UHC", icon: "fa-heart", 
+        kit: ["iron_helmet", "iron_chestplate", "iron_leggings", "iron_boots", "iron_sword", "bow", "arrow", "golden_apple", "lava_bucket"] 
+      },
+      { 
+        id: "sumo", name: "Sumo", icon: "fa-users", 
+        kit: [null, null, null, null, null, "stick", null, null, null] 
+      },
+      { 
+        id: "nodebuff", name: "NoDebuff", icon: "fa-ban", 
+        kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "potion", null, null, null] 
+      },
+      { 
+        id: "builduhc", name: "BuildUHC", icon: "fa-cubes", 
+        kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "bow", "arrow", "golden_apple", "lava_bucket", "water_bucket"] 
+      },
+      { 
+        id: "pillars", name: "Столбы", icon: "fa-chess-rook", 
+        kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", null, null, null, null] 
+      }
     ];
 
     const SCOPES = {
@@ -745,29 +779,29 @@
 
     const $ = id => document.getElementById(id);
 
+    // Рендер карточек режимов с реальными предметами
     function renderModePicker() {
-      const grid = $("modePickerGrid"); if (!grid) return;
+      const grid = $("pvpModesGrid"); if (!grid) return;
       
       grid.innerHTML = PVP_MODES.map(m => {
-        // Генерируем превью инвентаря (например, 36 слотов)
         let invHtml = '';
-        for(let i=0; i<36; i++) {
-          const filled = m.inv[i] ? 'filled' : '';
-          invHtml += `<div class="mode-slot ${filled}"></div>`;
+        for(let i=0; i<18; i++) { // 2 ряда по 9
+          const item = m.kit[i];
+          const imgTag = item ? `<img src="https://mc-heads.net/head/${item}/64" onerror="this.src='https://mc-heads.net/head/stone/64'">` : '';
+          invHtml += `<div class="inv-slot">${imgTag}</div>`;
         }
         
         return `
-          <div class="mode-card" onclick="openModeModal('${m.id}')">
-            <div class="mode-card-header">
-              <div class="mode-card-title"><i class="fas ${m.icon}"></i> ${escapeHtml(m.name)}</div>
-              <img src="https://mc-heads.net/head/${encodeURIComponent('MHF_Alex')}/64" alt="skin" style="opacity:0.5;">
+          <div class="pvp-mode-card" onclick="openModeModal('${m.id}')">
+            <div class="pvp-mode-header">
+              <div class="pvp-mode-title"><i class="fas ${m.icon}"></i> ${escapeHtml(m.name)}</div>
             </div>
-            <div class="mode-card-preview">
+            <div class="inventory-preview">
               ${invHtml}
             </div>
-            <div class="mode-card-footer">
-              <span style="font-size:0.8rem; color:#888;">Нажми для деталей</span>
-              <i class="fab fa-discord discord-icon"></i>
+            <div class="pvp-mode-footer">
+              <span>Нажми для деталей</span>
+              <i class="fab fa-discord"></i>
             </div>
           </div>
         `;
@@ -783,28 +817,25 @@
       
       let invHtml = '';
       for(let i=0; i<36; i++) {
-        const filled = mode.inv[i] ? 'filled' : '';
-        invHtml += `<div class="inv-slot ${filled}"></div>`;
+        const item = mode.kit[i];
+        const imgTag = item ? `<img src="https://mc-heads.net/head/${item}/64" onerror="this.src='https://mc-heads.net/head/stone/64'">` : '';
+        invHtml += `<div class="inv-slot" style="background:#1a1a1a; border:1px solid #333; aspect-ratio:1; display:flex; align-items:center; justify-content:center;">${imgTag}</div>`;
       }
 
       modalContent.innerHTML = `
         <button class="modal-close" onclick="document.getElementById('modeModal').classList.remove('active')"><i class="fas fa-times"></i></button>
-        <h2><i class="fas ${mode.icon}"></i> ${escapeHtml(mode.name)}</h2>
-        <p class="subtitle">Информация о режиме и текущем ките.</p>
+        <h2 style="color:#fff; font-size:2rem; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;"><i class="fas ${mode.icon}" style="color:var(--orange-main);"></i> ${escapeHtml(mode.name)}</h2>
+        <p style="color:#777; margin-bottom:2rem;">Информация о режиме и текущем ките.</p>
         
-        <div class="inv-preview">
-          <div class="inv-grid">
+        <div style="background:#101010; padding:1.5rem; border-radius:12px; border:1px solid #262626;">
+          <div style="display:grid; grid-template-columns: repeat(9, 1fr); gap:6px; margin-bottom: 1.5rem;">
             ${invHtml}
           </div>
-          <div class="inv-actions">
-            <a href="${DISCORD_LINK}" target="_blank" class="btn" style="background:#7289DA;"><i class="fab fa-discord"></i> Discord</a>
-            <button class="btn outline" onclick="applyForMode('${mode.name}')">Подать заявку</button>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <a href="${DISCORD_LINK}" target="_blank" class="btn" style="background:#7289DA; color:#fff;"><i class="fab fa-discord"></i> Перейти в Discord</a>
+            <button class="btn outline" style="background:transparent; border:2px solid var(--orange-main); color:var(--orange-main);" onclick="applyForMode('${mode.name}')">Подать заявку</button>
           </div>
         </div>
-        
-        <p style="color:#999; font-size:0.9rem; margin-top:1rem;">
-          Примечание: инвентарь является демонстрационным. Окончательный кит определяется правилами режима и решением судьи.
-        </p>
       `;
       
       modeModal.classList.add("active");
@@ -915,6 +946,14 @@
       if (pageName === "home") history.replaceState(null, "", location.pathname + location.search);
       else history.replaceState(null, "", "#" + pageName);
       window.scrollTo({ top: 0, behavior: "smooth" });
+      
+      // Запуск анимаций для новой страницы
+      setTimeout(() => {
+        document.querySelectorAll('.page.active .fade-in-up').forEach((el, index) => {
+          el.classList.remove('visible');
+          setTimeout(() => el.classList.add('visible'), index * 100);
+        });
+      }, 50);
     }
     navLinks.forEach(a => a.addEventListener("click", e => { e.preventDefault(); navigate(a.dataset.page); }));
 
@@ -942,24 +981,6 @@
       }
       if (player.name) return `https://mc-heads.net/head/${encodeURIComponent(player.name)}/64`;
       return "";
-    }
-
-    function renderPvpModes() {
-      const grid = $("pvpModesGrid"); if (!grid) return;
-      grid.innerHTML = `
-        <div class="card" style="grid-column: 1 / -1;">
-          <i class="fas fa-swords"></i>
-          <h3>PvP Режимы</h3>
-          <p>Общий тир и ранги по каждому режиму.</p>
-          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1rem;">
-            ${PVP_MODES.map(m => `
-              <span class="tl-mode-rank" style="font-size:0.85rem; padding:0.3rem 0.9rem;">
-                <i class="fas ${m.icon}"></i> ${escapeHtml(m.name)}
-              </span>
-            `).join("")}
-          </div>
-        </div>
-      `;
     }
 
     function fillModeScoresBox() {
@@ -1394,7 +1415,6 @@
       }
     }
 
-    renderPvpModes();
     renderModePicker();
     fillRequestModes();
     fillModeScoresBox();
