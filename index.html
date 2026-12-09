@@ -35,21 +35,41 @@
     .hero::before { content: ""; position: absolute; top: -50%; left: -20%; width: 140%; height: 140%; background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,140,26,0.02) 40px, rgba(255,140,26,0.02) 80px); pointer-events: none; }
     .hero h1 { font-size: 4rem; font-weight: 900; text-transform: uppercase; letter-spacing: 6px; background: linear-gradient(135deg, #ffb86b, #ff8c1a, #cc5500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 30px rgba(255,140,26,0.5); margin-bottom: 1rem; }
     .hero p.lead { font-size: 1.3rem; color: #e0e0e0; max-width: 800px; margin: 0 auto 1.5rem; font-weight: 500; }
-    .hero p.instructions { font-size: 1.05rem; color: #b0b0b0; max-width: 850px; margin: 0 auto 2.5rem; text-align: left; background: rgba(20,20,20,0.6); backdrop-filter: blur(4px); padding: 1.5rem 2rem; border-radius: 12px; border-left: 4px solid var(--orange-main); }
-    .hero p.instructions strong { color: #fff; }
-    .hero p.instructions i { color: var(--orange-main); margin-right: 8px; }
+    
+    /* Сетка режимов PvP */
+    .mode-picker { max-width: 1200px; margin: 2rem auto 3rem; padding: 0 1rem; }
+    .mode-picker h2 { text-align: left; color: #fff; margin-bottom: 1.5rem; font-size: 1.8rem; display: flex; align-items: center; gap: 10px; }
+    .mode-picker h2 i { color: var(--orange-main); }
+    .mode-picker p { color: #999; margin-bottom: 2rem; text-align: left; }
+    .mode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
+    
+    .mode-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 12px; padding: 1rem; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; text-align: left; }
+    .mode-card:hover { border-color: var(--orange-main); transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.5); background: #181818; }
+    .mode-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.8rem; }
+    .mode-card-header img { width: 32px; height: 32px; border-radius: 6px; border: 1px solid #333; }
+    .mode-card-title { font-weight: 700; color: #fff; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+    .mode-card-title i { color: var(--orange-main); font-size: 1.2rem; }
+    .mode-card-preview { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; margin: 0.5rem 0 1rem; opacity: 0.8; }
+    .mode-slot { width: 100%; aspect-ratio: 1; background: #222; border: 1px solid #333; border-radius: 2px; }
+    .mode-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; border-top: 1px solid #333; padding-top: 0.8rem; }
+    .mode-card-footer .discord-icon { color: #7289DA; font-size: 1.2rem; }
+
     .hero .badge-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
-    .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--orange-main); color: #0a0a0a; font-weight: 800; padding: 0.6rem 2rem; border-radius: 40px; font-size: 1rem; letter-spacing: 1px; box-shadow: 0 0 30px rgba(255,140,26,0.4); text-transform: uppercase; text-decoration: none; transition: 0.2s; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--orange-main); color: #0a0a0a; font-weight: 800; padding: 0.6rem 2rem; border-radius: 40px; font-size: 1rem; letter-spacing: 1px; box-shadow: 0 0 30px rgba(255,140,26,0.4); text-transform: uppercase; text-decoration: none; transition: 0.2s; cursor: pointer; border: none;}
     .badge:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(255,140,26,0.7); }
     .badge.outline { background: transparent; border: 2px solid var(--orange-main); color: var(--orange-main); box-shadow: none; }
     .badge.outline:hover { background: var(--orange-main); color: #000; }
-    
+
+    /* FAQ */
+    .faq-section { max-width: 900px; margin: 0 auto 4rem; padding: 0 1rem; text-align: left; }
+    .faq-section h2 { color: #fff; font-size: 2rem; margin-bottom: 2rem; border-left: 6px solid var(--orange-main); padding-left: 15px; }
+    .faq-item { background: #101010; border: 1px solid #262626; border-radius: 12px; margin-bottom: 1rem; padding: 1.2rem 1.5rem; }
+    .faq-item h4 { color: var(--orange-main); font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .faq-item p { color: #a0a0a0; font-size: 0.95rem; margin: 0; }
+
     .container { max-width: 1400px; margin: 0 auto; padding: 3rem 2rem; flex: 1; width: 100%; }
     
-    .section-title { 
-      font-size: 2.2rem; font-weight: 700; margin-bottom: 2.5rem; display: flex; align-items: center; gap: 15px; color: #fff; 
-      border-right: 8px solid var(--orange-main); padding-right: 25px; text-transform: uppercase; letter-spacing: 2px; justify-content: flex-start;
-    }
+    .section-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 2.5rem; display: flex; align-items: center; gap: 15px; color: #fff; border-right: 8px solid var(--orange-main); padding-right: 25px; text-transform: uppercase; letter-spacing: 2px; justify-content: flex-start; }
     .section-title i { color: var(--orange-main); font-size: 2rem; order: -1; }
     
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.6rem; margin-bottom: 3rem; }
@@ -60,8 +80,6 @@
     .card i { font-size: 2.2rem; color: var(--orange-main); margin-bottom: 1rem; display: inline-block; text-shadow: 0 0 15px rgba(255,140,26,0.5); }
     .card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff; }
     .card p { color: #a0a0a0; margin-bottom: 1.2rem; font-size: 0.95rem; }
-    .card .range { display: inline-block; background: #1e1e1e; border: 1px solid var(--orange-deep); color: var(--orange-main); font-weight: 700; padding: 0.25rem 0.8rem; border-radius: 20px; font-size: 0.8rem; letter-spacing: 0.5px; }
-    .card .range i { font-size: 0.8rem; margin: 0 2px; text-shadow: none; }
     
     .tierlist-wrap { background: #101010; border: 1px solid #262626; border-radius: 24px; padding: 1.8rem; margin-bottom: 3rem; box-shadow: inset 0 0 30px #00000055, 0 10px 30px #00000088; }
     .tierlist-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid #262626; }
@@ -69,96 +87,35 @@
     .tierlist-head h3 i { color: var(--orange-main); }
     .tierlist-count { color: var(--orange-main); font-weight: 600; font-size: 0.9rem; background: #1e1e1e; padding: 0.3rem 0.9rem; border-radius: 30px; border: 1px solid var(--orange-deep); }
 
-    .player-card-row {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      background: #141414;
-      border: 1px solid #262626;
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 10px;
-      transition: 0.2s;
-      position: relative;
-    }
+    .player-card-row { display: flex; align-items: center; gap: 15px; background: #141414; border: 1px solid #262626; border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; transition: 0.2s; position: relative; }
     .player-card-row:hover { border-color: var(--orange-deep); background: #181818; }
     .player-card-row.top1 { background: linear-gradient(90deg, rgba(255,184,107,0.1), transparent); border-color: #5c3a00; }
     .player-card-row.top2 { background: linear-gradient(90deg, rgba(200,200,200,0.05), transparent); }
     .player-card-row.top3 { background: linear-gradient(90deg, rgba(205,127,50,0.05), transparent); }
 
-    .pc-place {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: var(--orange-main);
-      min-width: 30px;
-      text-align: center;
-      text-shadow: 0 0 10px rgba(255,140,26,0.3);
-    }
+    .pc-place { font-size: 1.5rem; font-weight: 900; color: var(--orange-main); min-width: 30px; text-align: center; text-shadow: 0 0 10px rgba(255,140,26,0.3); }
     .pc-place.gold { color: var(--gold); }
     .pc-place.silver { color: #ddd; }
     .pc-place.bronze { color: #e0a060; }
 
-    .pc-avatar {
-      width: 46px; height: 46px; border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--orange-deep);
-      background: #1a1a1a;
-      image-rendering: pixelated;
-    }
-
-    .pc-info {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    
-    .pc-name-row {
-      display: flex; align-items: center; gap: 10px;
-    }
-    
-    .pc-name {
-      font-size: 1.15rem; font-weight: 800; color: #fff;
-      display: flex; align-items: center; gap: 8px;
-    }
-    
-    .pc-region {
-      font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 6px;
-      text-transform: uppercase; letter-spacing: 1px;
-    }
+    .pc-avatar { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; border: 1px solid var(--orange-deep); background: #1a1a1a; image-rendering: pixelated; }
+    .pc-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .pc-name-row { display: flex; align-items: center; gap: 10px; }
+    .pc-name { font-size: 1.15rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .pc-region { font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; letter-spacing: 1px; }
     .region-NA { background: var(--na-color); color: #fff; }
     .region-EU { background: var(--eu-color); color: #000; }
     .region-ME { background: var(--me-color); color: #000; }
     .region-None { display: none; }
 
-    .pc-points-badge {
-      margin-left: auto;
-      font-size: 0.85rem; color: var(--gold); font-weight: 700;
-      display: flex; align-items: center; gap: 6px;
-      background: rgba(255,184,107,0.1); border: 1px solid rgba(255,184,107,0.3);
-      padding: 4px 10px; border-radius: 8px;
-    }
-
-    .pc-modes-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .pc-mode-badge {
-      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-      background: #1a1a1a; border: 1px solid #333; border-radius: 8px;
-      padding: 4px;
-      min-width: 40px;
-      transition: 0.2s;
-    }
+    .pc-points-badge { margin-left: auto; font-size: 0.85rem; color: var(--gold); font-weight: 700; display: flex; align-items: center; gap: 6px; background: rgba(255,184,107,0.1); border: 1px solid rgba(255,184,107,0.3); padding: 4px 10px; border-radius: 8px; }
+    .pc-modes-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .pc-mode-badge { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 4px; min-width: 40px; transition: 0.2s; }
     .pc-mode-badge:hover { border-color: var(--orange-main); transform: translateY(-2px); }
     .pc-mode-badge i { font-size: 0.9rem; color: #ccc; margin-bottom: 2px; }
     .pc-mode-badge.active i { color: var(--orange-main); text-shadow: 0 0 5px rgba(255,140,26,0.4); }
     .pc-mode-badge span { font-size: 0.6rem; font-weight: 800; color: #888; }
     .pc-mode-badge.active span { color: var(--orange-main); }
-    
     .pc-mode-badge.empty { opacity: 0.3; }
     .pc-mode-badge.empty i { color: #555; }
 
@@ -174,7 +131,6 @@
     .request-grid textarea { resize: vertical; min-height: 90px; }
     .btn { background: var(--orange-main); color: #0a0a0a; border: none; border-radius: 14px; padding: 1rem 1.6rem; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: 0.2s; text-transform: uppercase; letter-spacing: 1px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     .btn:hover { background: var(--orange-bright); box-shadow: 0 0 25px rgba(255,140,26,0.5); transform: translateY(-2px); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
     .btn.ghost { background: transparent; border: 1px solid #444; color: #ccc; }
     .btn.ghost:hover { border-color: var(--orange-main); color: var(--orange-main); box-shadow: none; }
     .btn.danger { background: #3a1010; border: 1px solid #a33; color: #ff9b9b; }
@@ -200,6 +156,16 @@
     .modal h2 { font-size: 2rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.3rem; color: #fff; display: flex; align-items: center; gap: 12px; }
     .modal h2 i { color: var(--orange-main); }
     .modal .subtitle { color: #777; margin-bottom: 2rem; font-size: 0.95rem; }
+    
+    /* Стили для модалки режима PvP */
+    .pvp-mode-modal { max-width: 800px; }
+    .pvp-mode-modal .inv-preview { background: #1a1a1a; border: 2px solid #333; border-radius: 8px; padding: 1rem; margin: 1.5rem 0; display: flex; gap: 1rem; align-items: flex-start; }
+    .pvp-mode-modal .inv-preview .inv-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; flex: 1; }
+    .pvp-mode-modal .inv-slot { width: 100%; aspect-ratio: 1; background: #2a2a2a; border: 1px solid #444; border-radius: 3px; }
+    .pvp-mode-modal .inv-slot.filled { background: #444; }
+    .pvp-mode-modal .inv-actions { display: flex; flex-direction: column; gap: 0.5rem; }
+    .pvp-mode-modal .inv-actions .btn { width: 100%; }
+
     .login-box { display: flex; flex-direction: column; gap: 1.2rem; max-width: 460px; margin: 0 auto; padding: 2rem 0; }
     .login-box input { background: #1a1a1a; border: 1px solid #333; border-radius: 14px; padding: 1rem 1.2rem; color: #fff; font-size: 1rem; outline: none; transition: 0.2s; font-family: inherit; }
     .login-box input:focus { border-color: var(--orange-main); box-shadow: 0 0 0 3px rgba(255,140,26,0.15); }
@@ -267,24 +233,8 @@
     .tg-ad-footer a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--orange-main); color: #000; text-decoration: none; padding: 0.6rem 1.2rem; border-radius: 12px; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; width: 100%; transition: 0.2s; }
     .tg-ad-footer a:hover { background: var(--orange-bright); box-shadow: 0 0 15px rgba(255,140,26,0.4); }
 
-    /* ========== СТИЛИ ДЛЯ СТРАНИЦЫ ПРАВИЛ ========== */
-    .rules-content {
-      background: #101010;
-      border: 1px solid #262626;
-      border-radius: 24px;
-      padding: 2.5rem;
-      box-shadow: inset 0 0 30px #00000055, 0 10px 30px #00000088;
-      max-width: 900px;
-    }
-    .rules-content h3 {
-      color: var(--orange-main);
-      font-size: 1.4rem;
-      margin-top: 2rem;
-      margin-bottom: 1rem;
-      display: flex; align-items: center; gap: 10px;
-      border-bottom: 1px solid #333;
-      padding-bottom: 10px;
-    }
+    .rules-content { background: #101010; border: 1px solid #262626; border-radius: 24px; padding: 2.5rem; box-shadow: inset 0 0 30px #00000055, 0 10px 30px #00000088; max-width: 900px; }
+    .rules-content h3 { color: var(--orange-main); font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #333; padding-bottom: 10px; }
     .rules-content h3:first-child { margin-top: 0; }
     .rules-content p { margin-bottom: 1rem; color: #b0b0b0; }
     .rules-content ul { margin-left: 1.5rem; margin-bottom: 1.5rem; color: #b0b0b0; }
@@ -292,46 +242,12 @@
     .rules-content strong { color: #fff; }
     .rules-content .highlight { color: var(--gold); font-weight: 700; }
 
-    /* ========== СТИЛИ ДЛЯ КОМАНДЫ В ФУТЕРЕ ========== */
-    .footer-staff {
-      max-width: 1200px;
-      margin: 0 auto 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 2rem;
-    }
-    .staff-column {
-      text-align: left;
-      min-width: 200px;
-    }
-    .staff-column h4 {
-      color: var(--orange-main);
-      font-size: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid #333;
-      padding-bottom: 5px;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .staff-member {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      text-decoration: none;
-      color: #ccc;
-      transition: 0.2s;
-    }
+    .footer-staff { max-width: 1200px; margin: 0 auto 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
+    .staff-column { text-align: left; min-width: 200px; }
+    .staff-column h4 { color: var(--orange-main); font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; border-bottom: 1px solid #333; padding-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+    .staff-member { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; text-decoration: none; color: #ccc; transition: 0.2s; }
     .staff-member:hover { color: var(--orange-main); transform: translateX(5px); }
-    .staff-avatar {
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--orange-deep);
-      background: #1a1a1a;
-    }
+    .staff-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid var(--orange-deep); background: #1a1a1a; }
     .staff-name { font-weight: 600; font-size: 0.9rem; }
 
     @media (max-width: 900px) {
@@ -347,12 +263,12 @@
       nav a { font-size: 0.9rem; }
       .hero h1 { font-size: 2.8rem; letter-spacing: 3px; } 
       .hero p.lead { font-size: 1.1rem; }
-      .hero p.instructions { font-size: 1rem; padding: 1.2rem 1.5rem; }
       .section-title { font-size: 1.8rem; } 
       .footer-content { flex-direction: column; }
       .footer-staff { flex-direction: column; align-items: center; text-align: center; }
       .staff-column { width: 100%; }
       .staff-member { justify-content: center; }
+      .mode-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 560px) {
       .hero h1 { font-size: 2rem; } 
@@ -367,12 +283,8 @@
       .toast { bottom: 12px; width: calc(100% - 24px); }
       .tg-ad-widget { bottom: 0; right: 0; width: 100%; border-radius: 20px 20px 0 0; border-bottom: none; }
       .tg-ad-body { max-height: 180px; }
-      
-      .player-card-row { flex-wrap: wrap; gap: 10px; }
-      .pc-avatar { width: 40px; height: 40px; }
-      .pc-place { font-size: 1.2rem; min-width: 25px; }
-      .pc-info { width: 100%; margin-top: 5px; }
-      .pc-modes-grid { justify-content: flex-start; }
+      .mode-grid { grid-template-columns: 1fr; }
+      .pvp-mode-modal .inv-preview { flex-direction: column; }
     }
   </style>
 </head>
@@ -399,17 +311,39 @@
     <h1>RX TIER</h1>
     <p class="lead">Твой путь к вершине PvP и скоростного прохождения Minecraft. Оранжевый драйв, максимум скорости.</p>
     
-    <p class="instructions">
-      <i class="fas fa-info-circle"></i> <strong>Что это такое?</strong> RX TIER — это независимая площадка для проведения официальных дуэлей по Minecraft (PvP) и соревнований по спидрану. Мы ведём прозрачный рейтинг игроков, присваиваем тиры (HT1, LT2 и т.д.) и фиксируем результаты в общем тир-листе.<br><br>
-      <i class="fas fa-play-circle"></i> <strong>Как принять участие?</strong> Заполни форму на вкладке <strong>«Заявки»</strong>, выбрав режим и соперника. С тобой свяжется судья для согласования времени. Бой проходит <strong>только под присмотром</strong> в Discord (демонстрация экрана) и в Minecraft на официальном сервере.<br><br>
-      <i class="fas fa-star"></i> <strong>Почему это круто?</strong> Победа в матче приносит баллы, которые повышают твой ранг. Докажи, что ты лучший, и попади в топ сводного списка игроков!
-    </p>
-    
     <div class="badge-container">
       <a href="#request" onclick="navigate('request')" class="badge"><i class="fas fa-paper-plane"></i> Оставить заявку</a>
       <a href="#rules" onclick="navigate('rules')" class="badge outline"><i class="fas fa-scroll"></i> Читать правила</a>
     </div>
-    <div class="badge"><i class="fas fa-skull"></i> PvP & SPEEDRUN <i class="fas fa-bolt"></i></div>
+
+    <!-- БЛОК ВЫБОРА РЕЖИМА PVP -->
+    <div class="mode-picker">
+      <h2><i class="fas fa-gamepad"></i> Выбери свой гейммод</h2>
+      <p>Выбери режим(ы), в которых хочешь пройти проверку. При клике на карточку откроется подробная информация и Discord.</p>
+      <div class="mode-grid" id="modePickerGrid">
+        <!-- Карточки рендерятся через JS -->
+      </div>
+    </div>
+
+    <!-- БЛОК FAQ (Вопрос-Ответ) -->
+    <div class="faq-section">
+      <h2><i class="fas fa-question-circle" style="color:var(--orange-main); margin-right:10px;"></i> Часто задаваемые вопросы</h2>
+      
+      <div class="faq-item">
+        <h4>— Как попасть в тир-лист?</h4>
+        <p>Нужно подать заявку (вкладка «Заявки»), указав свой ник и Discord. Судья свяжется с тобой и назначит время проверки.</p>
+      </div>
+      
+      <div class="faq-item">
+        <h4>— Какие читы запрещены?</h4>
+        <p>Любые: KillAura, Fly, X-Ray, Autoclicker, Anti-KB и т.д. Использование читов = вечный бан без права восстановления.</p>
+      </div>
+      
+      <div class="faq-item">
+        <h4>— Как проходит оценка боя?</h4>
+        <p>Матч проходит в формате Bo3 (до 2 побед). За победу с сухим счётом (2:0) дают 15 баллов, при счёте 2:1 — 10 баллов.</p>
+      </div>
+    </div>
   </section>
 
   <div class="container">
@@ -561,6 +495,13 @@
     </div>
   </div>
 
+  <!-- Модалка для выбора режима -->
+  <div class="modal-overlay" id="modeModal">
+    <div class="modal pvp-mode-modal" id="modeModalContent">
+      <!-- Сюда рендерится контент через JS -->
+    </div>
+  </div>
+
   <!-- ========== ФУТЕР С КОМАНДОЙ ========== -->
   <footer>
     <div class="footer-staff" id="footerStaff">
@@ -576,6 +517,7 @@
     <div class="copyright"><i class="fas fa-copyright"></i> 2026 RX TIER · PvP & Speedrun Community</div>
   </footer>
 
+  <!-- Админка (модалка) -->
   <div class="modal-overlay" id="adminModal">
     <div class="modal">
       <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
@@ -599,7 +541,6 @@
           <button class="admin-tab" data-tab="staff"><i class="fas fa-user-shield"></i> Команда</button>
         </div>
 
-        <!-- Вкладка игроков -->
         <div id="tabPlayers">
           <div class="admin-tabs" style="border-bottom:none; margin-bottom:1rem; padding-bottom:0;">
             <button class="admin-tab active" data-scope="pvp"><i class="fas fa-swords"></i> PvP</button>
@@ -634,7 +575,6 @@
           <div class="player-list" id="playerList"></div>
         </div>
 
-        <!-- Вкладка команды -->
         <div id="tabStaff" style="display:none;">
           <div class="scope-header">
             <h3><i class="fas fa-user-shield"></i> Управление командой</h3>
@@ -701,17 +641,18 @@
     const MAX_PLAYERS = 100;
     const DATA_FILE = "data.json";
     const REPO = "ТВОЙ_ЛОГИН/ТВОЙ_РЕПО"; // ЗАМЕНИ ДЛЯ АДМИНКИ
+    const DISCORD_LINK = "https://discord.gg/твой_инвайт"; // ЗАМЕНИ
 
     const PVP_MODES = [
-      { id: "duels",    name: "Duels",       icon: "fa-swords" },
-      { id: "crystal",  name: "Crystal PvP", icon: "fa-gem" },
-      { id: "sword",    name: "Sword",       icon: "fa-sword" },
-      { id: "axe",      name: "Axe",         icon: "fa-hammer" },
-      { id: "uhc",      name: "UHC",         icon: "fa-heart" },
-      { id: "sumo",     name: "Sumo",        icon: "fa-users" },
-      { id: "nodebuff", name: "NoDebuff",    icon: "fa-ban" },
-      { id: "builduhc", name: "BuildUHC",    icon: "fa-cubes" },
-      { id: "pillars",  name: "Столбы",      icon: "fa-chess-rook" }
+      { id: "duels",    name: "Duels",       icon: "fa-swords", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
+      { id: "crystal",  name: "Crystal PvP", icon: "fa-gem", inv: [1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,0,1,0,1,1] },
+      { id: "sword",    name: "Sword",       icon: "fa-sword", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
+      { id: "axe",      name: "Axe",         icon: "fa-hammer", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
+      { id: "uhc",      name: "UHC",         icon: "fa-heart", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
+      { id: "sumo",     name: "Sumo",        icon: "fa-users", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
+      { id: "nodebuff", name: "NoDebuff",    icon: "fa-ban", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
+      { id: "builduhc", name: "BuildUHC",    icon: "fa-cubes", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
+      { id: "pillars",  name: "Столбы",      icon: "fa-chess-rook", inv: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] }
     ];
 
     const SCOPES = {
@@ -803,6 +744,87 @@
     let ghToken = "", ghRepo = "", dataSha = null;
 
     const $ = id => document.getElementById(id);
+
+    function renderModePicker() {
+      const grid = $("modePickerGrid"); if (!grid) return;
+      
+      grid.innerHTML = PVP_MODES.map(m => {
+        // Генерируем превью инвентаря (например, 36 слотов)
+        let invHtml = '';
+        for(let i=0; i<36; i++) {
+          const filled = m.inv[i] ? 'filled' : '';
+          invHtml += `<div class="mode-slot ${filled}"></div>`;
+        }
+        
+        return `
+          <div class="mode-card" onclick="openModeModal('${m.id}')">
+            <div class="mode-card-header">
+              <div class="mode-card-title"><i class="fas ${m.icon}"></i> ${escapeHtml(m.name)}</div>
+              <img src="https://mc-heads.net/head/${encodeURIComponent('MHF_Alex')}/64" alt="skin" style="opacity:0.5;">
+            </div>
+            <div class="mode-card-preview">
+              ${invHtml}
+            </div>
+            <div class="mode-card-footer">
+              <span style="font-size:0.8rem; color:#888;">Нажми для деталей</span>
+              <i class="fab fa-discord discord-icon"></i>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openModeModal = function(modeId) {
+      const mode = PVP_MODES.find(m => m.id === modeId);
+      if (!mode) return;
+
+      const modalContent = $("modeModalContent");
+      const modeModal = $("modeModal");
+      
+      let invHtml = '';
+      for(let i=0; i<36; i++) {
+        const filled = mode.inv[i] ? 'filled' : '';
+        invHtml += `<div class="inv-slot ${filled}"></div>`;
+      }
+
+      modalContent.innerHTML = `
+        <button class="modal-close" onclick="document.getElementById('modeModal').classList.remove('active')"><i class="fas fa-times"></i></button>
+        <h2><i class="fas ${mode.icon}"></i> ${escapeHtml(mode.name)}</h2>
+        <p class="subtitle">Информация о режиме и текущем ките.</p>
+        
+        <div class="inv-preview">
+          <div class="inv-grid">
+            ${invHtml}
+          </div>
+          <div class="inv-actions">
+            <a href="${DISCORD_LINK}" target="_blank" class="btn" style="background:#7289DA;"><i class="fab fa-discord"></i> Discord</a>
+            <button class="btn outline" onclick="applyForMode('${mode.name}')">Подать заявку</button>
+          </div>
+        </div>
+        
+        <p style="color:#999; font-size:0.9rem; margin-top:1rem;">
+          Примечание: инвентарь является демонстрационным. Окончательный кит определяется правилами режима и решением судьи.
+        </p>
+      `;
+      
+      modeModal.classList.add("active");
+    };
+
+    window.applyForMode = function(modeName) {
+      $("modeModal").classList.remove("active");
+      navigate("request");
+      setTimeout(() => {
+        const reqModeSelect = $("reqMode");
+        if(reqModeSelect) {
+          for(let i=0; i<reqModeSelect.options.length; i++) {
+            if(reqModeSelect.options[i].value === modeName) {
+              reqModeSelect.selectedIndex = i;
+              break;
+            }
+          }
+        }
+      }, 100);
+    };
 
     async function ghGetFile() {
       const res = await fetch(`https://api.github.com/repos/${ghRepo}/contents/${DATA_FILE}`, {
@@ -1373,6 +1395,7 @@
     }
 
     renderPvpModes();
+    renderModePicker();
     fillRequestModes();
     fillModeScoresBox();
     renderRankTable();
