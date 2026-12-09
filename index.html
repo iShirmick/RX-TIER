@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RX TIER · PvP & Speedrun</title>
+  <!-- Подключаем Minecraft-шрифты -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -17,7 +19,10 @@
     ::-webkit-scrollbar-track { background: #1a1a1a; }
     ::-webkit-scrollbar-thumb { background: var(--orange-main); border-radius: 8px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--orange-bright); }
-    body { background-color: #0b0b0b; font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif; color: #e0e0e0; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+    
+    /* Применяем шрифты */
+    body { background-color: #0b0b0b; font-family: 'VT323', monospace; color: #e0e0e0; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; font-size: 1.2rem; }
+    h1, h2, h3, h4, .logo, .section-title, .mode-title, .btn { font-family: 'Press Start 2P', cursive; text-transform: uppercase; }
     
     /* --- АНИМАЦИЯ ВСТУПЛЕНИЯ --- */
     .intro-overlay {
@@ -27,295 +32,149 @@
     }
     .intro-overlay.hidden { opacity: 0; visibility: hidden; }
     .intro-logo {
-      font-size: 5rem; font-weight: 900; text-transform: uppercase; letter-spacing: 10px;
-      color: #fff; opacity: 0; transform: translateY(30px);
+      font-size: 4rem; font-weight: 900; letter-spacing: 10px; color: #fff;
+      opacity: 0; transform: translateY(30px);
       animation: introLogoAnim 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards 0.2s;
     }
     .intro-logo span { color: var(--orange-main); text-shadow: 0 0 30px rgba(255,140,26,0.8); }
     .intro-text {
-      color: #888; font-size: 1.2rem; margin-top: 10px; letter-spacing: 5px; text-transform: uppercase;
+      color: #888; font-size: 1.2rem; margin-top: 10px; letter-spacing: 5px;
       opacity: 0; animation: introTextAnim 1s ease forwards 1s;
     }
     @keyframes introLogoAnim { to { opacity: 1; transform: translateY(0); } }
     @keyframes introTextAnim { to { opacity: 1; } }
-    
-    /* --- АНИМАЦИИ ПОЯВЛЕНИЯ КОНТЕНТА --- */
+
     .fade-in-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
     .fade-in-up.visible { opacity: 1; transform: translateY(0); }
-    
-    header { background: linear-gradient(145deg, #0f0f0f, #080808); border-bottom: 2px solid var(--orange-main); box-shadow: 0 0 25px rgba(255,140,26,0.2); padding: 1.2rem 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
-    .logo { display: flex; align-items: center; gap: 10px; font-size: 2.2rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
-    .logo:hover { transform: translateY(-2px); transition: 0.2s; }
+
+    header { background: linear-gradient(145deg, #0f0f0f, #080808); border-bottom: 2px solid var(--orange-main); box-shadow: 0 0 25px rgba(255,140,26,0.2); padding: 1rem 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 1.8rem; font-weight: 800; letter-spacing: 2px; cursor: pointer; color: #fff; }
     .logo span:first-child { color: var(--orange-main); text-shadow: 0 0 10px rgba(255,140,26,0.6); }
     .logo span:last-child { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,0.3); }
-    .logo i { color: var(--orange-main); font-size: 2rem; }
-    nav { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; }
-    nav a { color: #e0e0e0; text-decoration: none; font-weight: 600; font-size: 1rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; display: flex; align-items: center; gap: 6px; cursor: pointer; }
-    nav a i { color: var(--orange-main); font-size: 1rem; }
+    .logo i { color: var(--orange-main); font-size: 1.8rem; }
+    nav { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+    nav a { color: #e0e0e0; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; display: flex; align-items: center; gap: 6px; cursor: pointer; font-family: 'Press Start 2P', cursive; }
+    nav a i { color: var(--orange-main); font-size: 0.9rem; }
     nav a:hover { color: var(--orange-main); border-bottom-color: var(--orange-main); transform: translateY(-2px); }
     nav a.active { color: var(--orange-main); border-bottom-color: var(--orange-main); }
+
+    .hero { background: radial-gradient(circle at 30% 30%, #1f1a14, #030303); padding: 4rem 2rem; text-align: center; border-bottom: 1px solid #2b1f0f; position: relative; overflow: hidden; }
+    .hero h1 { font-size: 3rem; font-weight: 900; letter-spacing: 4px; background: linear-gradient(135deg, #ffb86b, #ff8c1a, #cc5500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 30px rgba(255,140,26,0.5); margin-bottom: 1rem; }
+    .hero p.lead { font-size: 1.3rem; color: #e0e0e0; max-width: 800px; margin: 0 auto 1.5rem; font-weight: 500; font-family: 'VT323', monospace; text-transform: none; letter-spacing: 0; }
     
-    /* Hero */
-    .hero { background: radial-gradient(circle at 30% 30%, #1f1a14, #030303); padding: 5rem 2rem 4rem; text-align: center; border-bottom: 1px solid #2b1f0f; position: relative; overflow: hidden; }
-    .hero::before { content: ""; position: absolute; top: -50%; left: -20%; width: 140%; height: 140%; background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,140,26,0.02) 40px, rgba(255,140,26,0.02) 80px); pointer-events: none; }
-    .hero h1 { font-size: 4rem; font-weight: 900; text-transform: uppercase; letter-spacing: 6px; background: linear-gradient(135deg, #ffb86b, #ff8c1a, #cc5500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 30px rgba(255,140,26,0.5); margin-bottom: 1rem; }
-    .hero p.lead { font-size: 1.3rem; color: #e0e0e0; max-width: 800px; margin: 0 auto 1.5rem; font-weight: 500; }
-    .hero .badge-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
-    .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--orange-main); color: #0a0a0a; font-weight: 800; padding: 0.6rem 2rem; border-radius: 40px; font-size: 1rem; letter-spacing: 1px; box-shadow: 0 0 30px rgba(255,140,26,0.4); text-transform: uppercase; text-decoration: none; transition: 0.2s; cursor: pointer; border: none;}
-    .badge:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(255,140,26,0.7); }
-    .badge.outline { background: transparent; border: 2px solid var(--orange-main); color: var(--orange-main); box-shadow: none; }
-    .badge.outline:hover { background: var(--orange-main); color: #000; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 2rem 2rem; flex: 1; width: 100%; }
+    .section-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem; display: flex; align-items: center; gap: 15px; color: #fff; border-right: 6px solid var(--orange-main); padding-right: 20px; justify-content: flex-start; }
+    .section-title i { color: var(--orange-main); font-size: 1.5rem; order: -1; }
 
-    .container { max-width: 1400px; margin: 0 auto; padding: 3rem 2rem; flex: 1; width: 100%; }
-    .section-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 2.5rem; display: flex; align-items: center; gap: 15px; color: #fff; border-right: 8px solid var(--orange-main); padding-right: 25px; text-transform: uppercase; letter-spacing: 2px; justify-content: flex-start; }
-    .section-title i { color: var(--orange-main); font-size: 2rem; order: -1; }
-
-    /* Стили для карточек режимов PvP */
-    .pvp-modes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
-    .pvp-mode-card {
-      background: #141414;
-      border: 1px solid #2a2a2a;
-      border-radius: 16px;
-      overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-      cursor: pointer;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-    }
-    .pvp-mode-card:hover {
-      border-color: var(--orange-main);
-      transform: translateY(-8px) scale(1.02);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 20px rgba(255,140,26,0.15);
-    }
-    .pvp-mode-header {
-      padding: 1rem 1.2rem;
-      background: linear-gradient(90deg, rgba(255,140,26,0.1), transparent);
-      border-bottom: 1px solid #2a2a2a;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .pvp-mode-title {
-      font-weight: 800;
-      color: #fff;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    /* --- КАРТОЧКИ КИТОВ --- */
+    .pvp-modes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+    .pvp-mode-card { background: #121212; border: 1px solid #2a2a2a; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; cursor: pointer; display: flex; flex-direction: column; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+    .pvp-mode-card:hover { border-color: var(--orange-main); transform: translateY(-5px); box-shadow: 0 10px 25px rgba(255,140,26,0.2); }
+    .pvp-mode-header { padding: 1rem; background: #181818; border-bottom: 1px solid #2a2a2a; display: flex; align-items: center; justify-content: space-between; }
+    .pvp-mode-title { font-size: 1rem; color: #fff; display: flex; align-items: center; gap: 10px; font-family: 'Press Start 2P', cursive; }
     .pvp-mode-title i { color: var(--orange-main); }
 
-    /* Сетка инвентаря */
-    .inventory-preview {
-      padding: 1rem;
-      display: grid;
-      grid-template-columns: repeat(9, 1fr);
-      gap: 4px;
-      background: #101010;
-      border-bottom: 1px solid #2a2a2a;
-    }
-    .inv-slot {
-      aspect-ratio: 1;
-      background: #1a1a1a;
-      border: 1px solid #333;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
+    .inventory-preview { padding: 10px; display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; background: #101010; border-bottom: 1px solid #2a2a2a; }
+    .inv-slot { aspect-ratio: 1; background: #1a1a1a; border: 1px solid #333; border-radius: 4px; display: flex; align-items: center; justify-content: center; position: relative; }
     .inv-slot img { width: 80%; height: 80%; object-fit: contain; image-rendering: pixelated; }
-    
-    .pvp-mode-footer {
-      padding: 0.8rem 1.2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: auto;
-      background: #121212;
-    }
-    .pvp-mode-footer span { font-size: 0.8rem; color: #777; }
+
+    .pvp-mode-footer { padding: 0.8rem 1rem; display: flex; justify-content: space-between; align-items: center; margin-top: auto; background: #0d0d0d; }
+    .pvp-mode-footer span { font-size: 0.9rem; color: #777; font-family: 'VT323', monospace; text-transform: none; letter-spacing: 0; }
     .pvp-mode-footer i { color: #7289DA; font-size: 1.2rem; transition: 0.2s; }
     .pvp-mode-card:hover .pvp-mode-footer i { transform: scale(1.2); text-shadow: 0 0 10px #7289DA; }
 
-    /* Модалка */
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1.5rem; overflow-y: auto; }
+    /* Модальное окно */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1.5rem; overflow-y: auto; }
     .modal-overlay.active { display: flex; }
-    .modal { background: #0f0f0f; border: 2px solid var(--orange-main); border-radius: 28px; width: 100%; max-width: 800px; padding: 2.5rem 2rem; position: relative; box-shadow: 0 0 60px rgba(255,140,26,0.25); max-height: 92vh; overflow-y: auto; animation: modalIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .modal { background: #0f0f0f; border: 2px solid var(--orange-main); border-radius: 16px; width: 100%; max-width: 800px; padding: 2.5rem 2rem; position: relative; box-shadow: 0 0 50px rgba(255,140,26,0.2); max-height: 92vh; overflow-y: auto; animation: modalIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
     @keyframes modalIn { from { opacity: 0; transform: translateY(30px) scale(0.95); } to { opacity: 1; transform: none; } }
-    .modal-close { position: absolute; top: 1.2rem; right: 1.4rem; background: none; border: none; color: #777; font-size: 1.8rem; cursor: pointer; transition: 0.2s; }
+    .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: #777; font-size: 1.5rem; cursor: pointer; transition: 0.2s; }
     .modal-close:hover { color: var(--orange-main); transform: rotate(90deg); }
 
-    /* Остальные стили (тир-лист, админка и т.д.) */
-    .tierlist-wrap { background: #101010; border: 1px solid #262626; border-radius: 24px; padding: 1.8rem; margin-bottom: 3rem; box-shadow: inset 0 0 30px #00000055, 0 10px 30px #00000088; }
-    .tierlist-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid #262626; }
-    .tierlist-head h3 { font-size: 1.5rem; color: #fff; display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 1px; }
+    /* Остальное (тир-лист, админка и т.д.) */
+    .tierlist-wrap { background: #101010; border: 1px solid #262626; border-radius: 16px; padding: 1.5rem; margin-bottom: 3rem; }
+    .tierlist-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #262626; }
+    .tierlist-head h3 { font-size: 1.2rem; color: #fff; display: flex; align-items: center; gap: 10px; font-family: 'Press Start 2P', cursive; }
     .tierlist-head h3 i { color: var(--orange-main); }
-    .tierlist-count { color: var(--orange-main); font-weight: 600; font-size: 0.9rem; background: #1e1e1e; padding: 0.3rem 0.9rem; border-radius: 30px; border: 1px solid var(--orange-deep); }
+    .tierlist-count { color: var(--orange-main); font-weight: 600; font-size: 0.9rem; background: #1e1e1e; padding: 0.3rem 0.9rem; border-radius: 20px; border: 1px solid var(--orange-deep); font-family: 'VT323', monospace; text-transform: none; }
 
-    .player-card-row { display: flex; align-items: center; gap: 15px; background: #141414; border: 1px solid #262626; border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; transition: 0.2s; position: relative; }
-    .player-card-row:hover { border-color: var(--orange-deep); background: #181818; transform: translateX(4px); }
+    .player-card-row { display: flex; align-items: center; gap: 15px; background: #141414; border: 1px solid #262626; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; transition: 0.2s; position: relative; }
+    .player-card-row:hover { border-color: var(--orange-deep); background: #181818; }
     .player-card-row.top1 { background: linear-gradient(90deg, rgba(255,184,107,0.1), transparent); border-color: #5c3a00; }
     .player-card-row.top2 { background: linear-gradient(90deg, rgba(200,200,200,0.05), transparent); }
     .player-card-row.top3 { background: linear-gradient(90deg, rgba(205,127,50,0.05), transparent); }
 
-    .pc-place { font-size: 1.5rem; font-weight: 900; color: var(--orange-main); min-width: 30px; text-align: center; text-shadow: 0 0 10px rgba(255,140,26,0.3); }
+    .pc-place { font-size: 1.5rem; font-weight: 900; color: var(--orange-main); min-width: 30px; text-align: center; font-family: 'Press Start 2P', cursive; }
     .pc-place.gold { color: var(--gold); }
     .pc-place.silver { color: #ddd; }
     .pc-place.bronze { color: #e0a060; }
 
-    .pc-avatar { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; border: 1px solid var(--orange-deep); background: #1a1a1a; image-rendering: pixelated; }
+    .pc-avatar { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; border: 1px solid var(--orange-deep); background: #1a1a1a; image-rendering: pixelated; }
     .pc-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
     .pc-name-row { display: flex; align-items: center; gap: 10px; }
-    .pc-name { font-size: 1.15rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
-    .pc-region { font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; letter-spacing: 1px; }
+    .pc-name { font-size: 1.1rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; font-family: 'Press Start 2P', cursive; }
+    .pc-region { font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px; font-family: 'Press Start 2P', cursive; }
     .region-NA { background: var(--na-color); color: #fff; }
     .region-EU { background: var(--eu-color); color: #000; }
     .region-ME { background: var(--me-color); color: #000; }
     .region-None { display: none; }
-    .pc-points-badge { margin-left: auto; font-size: 0.85rem; color: var(--gold); font-weight: 700; display: flex; align-items: center; gap: 6px; background: rgba(255,184,107,0.1); border: 1px solid rgba(255,184,107,0.3); padding: 4px 10px; border-radius: 8px; }
+    .pc-points-badge { margin-left: auto; font-size: 0.9rem; color: var(--gold); font-weight: 700; display: flex; align-items: center; gap: 6px; background: rgba(255,184,107,0.1); border: 1px solid rgba(255,184,107,0.3); padding: 4px 10px; border-radius: 6px; font-family: 'VT323', monospace; text-transform: none; }
     
     .pc-modes-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .pc-mode-badge { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 4px; min-width: 40px; transition: 0.2s; }
+    .pc-mode-badge { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: #1a1a1a; border: 1px solid #333; border-radius: 6px; padding: 4px; min-width: 40px; transition: 0.2s; }
     .pc-mode-badge:hover { border-color: var(--orange-main); transform: translateY(-2px); }
     .pc-mode-badge i { font-size: 0.9rem; color: #ccc; margin-bottom: 2px; }
     .pc-mode-badge.active i { color: var(--orange-main); text-shadow: 0 0 5px rgba(255,140,26,0.4); }
-    .pc-mode-badge span { font-size: 0.6rem; font-weight: 800; color: #888; }
+    .pc-mode-badge span { font-size: 0.7rem; font-weight: 800; color: #888; font-family: 'VT323', monospace; text-transform: none; }
     .pc-mode-badge.active span { color: var(--orange-main); }
     .pc-mode-badge.empty { opacity: 0.3; }
     .pc-mode-badge.empty i { color: #555; }
     
-    .request-section { background: #101010; border: 1px solid #262626; border-radius: 28px; padding: 2.5rem; margin-bottom: 3rem; box-shadow: inset 0 0 30px #00000055, 0 10px 30px #00000088; }
+    .request-section { background: #101010; border: 1px solid #262626; border-radius: 20px; padding: 2rem; margin-bottom: 3rem; }
     .request-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; max-width: 800px; }
     .request-grid .full { grid-column: 1 / -1; }
-    .field-label { display: block; color: #bbb; font-size: 0.9rem; margin-bottom: 0.4rem; font-weight: 600; }
-    .request-grid input, .request-grid select, .request-grid textarea { background: #0d0d0d; border: 1px solid #333; border-radius: 12px; padding: 0.85rem 1rem; color: #fff; font-size: 1rem; outline: none; transition: 0.2s; width: 100%; font-family: inherit; }
-    .request-grid input:focus, .request-grid select:focus, .request-grid textarea:focus { border-color: var(--orange-main); box-shadow: 0 0 0 3px rgba(255,140,26,0.12); }
+    .field-label { display: block; color: #bbb; font-size: 0.9rem; margin-bottom: 0.4rem; font-weight: 600; font-family: 'Press Start 2P', cursive; text-transform: uppercase; }
+    .request-grid input, .request-grid select, .request-grid textarea { background: #0d0d0d; border: 1px solid #333; border-radius: 8px; padding: 0.85rem 1rem; color: #fff; font-size: 1rem; outline: none; transition: 0.2s; width: 100%; font-family: 'VT323', monospace; }
+    .request-grid input:focus, .request-grid select:focus, .request-grid textarea:focus { border-color: var(--orange-main); box-shadow: 0 0 0 2px rgba(255,140,26,0.2); }
     .request-grid textarea { resize: vertical; min-height: 90px; }
-    .btn { background: var(--orange-main); color: #0a0a0a; border: none; border-radius: 14px; padding: 1rem 1.6rem; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: 0.2s; text-transform: uppercase; letter-spacing: 1px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-    .btn:hover { background: var(--orange-bright); box-shadow: 0 0 25px rgba(255,140,26,0.5); transform: translateY(-2px); }
+    .btn { background: var(--orange-main); color: #0a0a0a; border: none; border-radius: 8px; padding: 1rem 1.5rem; font-size: 0.9rem; font-weight: 800; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn:hover { background: var(--orange-bright); box-shadow: 0 0 20px rgba(255,140,26,0.4); transform: translateY(-2px); }
     .btn.ghost { background: transparent; border: 1px solid #444; color: #ccc; }
     .btn.ghost:hover { border-color: var(--orange-main); color: var(--orange-main); box-shadow: none; }
-    .btn.danger { background: #3a1010; border: 1px solid #a33; color: #ff9b9b; }
-    .btn.danger:hover { background: #4d1414; box-shadow: 0 0 15px rgba(255,50,50,0.3); }
-    .btn.small { padding: 0.5rem 0.9rem; font-size: 0.85rem; border-radius: 10px; }
-    .btn.success { background: #103a14; border: 1px solid #3a3; color: #9bff9b; }
-    .btn.success:hover { background: #144d19; box-shadow: 0 0 15px rgba(50,255,50,0.3); }
     
-    footer { background: #080808; border-top: 2px solid var(--orange-deep); padding: 2.5rem 2rem 1.5rem; text-align: center; margin-top: auto; }
+    footer { background: #080808; border-top: 2px solid var(--orange-deep); padding: 2rem; text-align: center; margin-top: auto; }
     .footer-content { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; }
-    .footer-logo { font-size: 1.8rem; font-weight: 800; letter-spacing: 3px; }
+    .footer-logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; font-family: 'Press Start 2P', cursive; }
     .footer-logo .orange { color: var(--orange-main); }
-    .footer-links { display: flex; gap: 2rem; }
-    .footer-links a { color: #9a9a9a; text-decoration: none; transition: 0.2s; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: #9a9a9a; text-decoration: none; transition: 0.2s; font-weight: 500; display: flex; align-items: center; gap: 6px; font-family: 'VT323', monospace; text-transform: none; font-size: 1.1rem; }
     .footer-links a:hover { color: var(--orange-main); }
-    .copyright { color: #555; font-size: 0.9rem; margin-top: 2rem; border-top: 1px solid #1e1e1e; padding-top: 1.5rem; }
-    
-    /* Остальное... */
-    .admin-panel { display: none; }
-    .admin-panel.active { display: block; }
-    .admin-tabs { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.8rem; border-bottom: 1px solid #262626; padding-bottom: 1rem; }
-    .admin-tab { background: #1a1a1a; border: 1px solid #2c2c2c; color: #bbb; padding: 0.6rem 1.3rem; border-radius: 40px; cursor: pointer; font-weight: 600; font-size: 0.95rem; transition: 0.2s; display: flex; align-items: center; gap: 7px; position: relative; }
-    .admin-tab i { font-size: 0.9rem; }
-    .admin-tab:hover { border-color: var(--orange-deep); color: #fff; }
-    .admin-tab.active { background: var(--orange-main); color: #0a0a0a; border-color: var(--orange-main); }
-    .admin-tab.active i { color: #0a0a0a; }
-    .scope-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.2rem; }
-    .scope-header h3 { font-size: 1.4rem; color: #fff; display: flex; align-items: center; gap: 10px; }
-    .scope-header h3 i { color: var(--orange-main); }
-    .scope-count { color: #777; font-size: 0.9rem; }
-    .add-form { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr auto; gap: 0.8rem; margin-bottom: 1.8rem; background: #141414; padding: 1.2rem; border-radius: 16px; border: 1px solid #262626; }
-    .add-form input, .add-form select { background: #0d0d0d; border: 1px solid #333; border-radius: 10px; padding: 0.75rem 0.9rem; color: #fff; font-size: 0.95rem; outline: none; transition: 0.2s; width: 100%; font-family: inherit; }
-    .add-form input:focus, .add-form select:focus { border-color: var(--orange-main); }
-    .add-form input::placeholder { color: #666; }
-    .mode-scores-box { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.2rem; background: #141414; padding: 1rem; border-radius: 16px; border: 1px solid #262626; }
-    .mode-scores-box .mode-row { display: flex; align-items: center; gap: 8px; }
-    .mode-scores-box .mode-row i { color: var(--orange-main); width: 18px; text-align: center; }
-    .mode-scores-box .mode-row span { width: 130px; font-size: 0.9rem; color: #ccc; }
-    .mode-scores-box .mode-row select { flex: 1; background: #0d0d0d; border: 1px solid #333; border-radius: 8px; padding: 0.4rem 0.6rem; color: #fff; font-family: inherit; }
-    .player-list { display: flex; flex-direction: column; gap: 0.7rem; }
-    .player-row { display: grid; grid-template-columns: 44px 1fr 88px 44px; gap: 0.8rem; align-items: center; background: #121212; border: 1px solid #242424; border-radius: 14px; padding: 0.8rem 1rem; transition: 0.2s; }
-    .player-row:hover { border-color: var(--orange-deep); background: #161616; }
-    .player-row .avatar { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, #2a1a00, #3d2500); display: flex; align-items: center; justify-content: center; color: var(--orange-main); font-weight: 800; font-size: 1.1rem; border: 1px solid var(--orange-deep); overflow: hidden; }
-    .player-row .avatar img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
-    .player-row .p-name { font-weight: 700; color: #fff; font-size: 1rem; display: flex; flex-direction: column; gap: 6px; }
-    .player-row .p-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .player-row .p-edit { display: flex; gap: 0.3rem; justify-self: end; }
-    .empty-state { text-align: center; padding: 3rem 1rem; color: #555; border: 1px dashed #2a2a2a; border-radius: 16px; font-size: 1rem; }
-    .empty-state i { font-size: 2.5rem; color: #333; display: block; margin-bottom: 1rem; }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background: #1a1a1a; border: 2px solid var(--orange-main); color: #fff; padding: 0.8rem 1.2rem; border-radius: 14px; font-weight: 600; z-index: 2000; opacity: 0; transition: 0.4s; box-shadow: 0 0 30px rgba(255,140,26,0.4); max-width: 90vw; text-align: center; font-size: 0.9rem; }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .toast i { color: var(--orange-main); margin-right: 8px; }
+    .copyright { color: #555; font-size: 0.9rem; margin-top: 1.5rem; border-top: 1px solid #1e1e1e; padding-top: 1rem; font-family: 'VT323', monospace; text-transform: none; }
+
     .page { display: none; }
     .page.active { display: block; animation: fadeIn 0.4s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    .status-line { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: #888; margin-bottom: 1rem; }
-    .status-line .pill { padding: 0.2rem 0.7rem; border-radius: 20px; font-weight: 700; }
-    .status-line .pill.ok { background: #103a14; color: #9bff9b; border: 1px solid #2a662a; }
-    .status-line .pill.warn { background: #3a2e00; color: #ffd966; border: 1px solid #665200; }
-    .status-line .pill.err { background: #3a1010; color: #ff9b9b; border: 1px solid #662a2a; }
     
-    .rules-content { background: #101010; border: 1px solid #262626; border-radius: 24px; padding: 2.5rem; box-shadow: inset 0 0 30px #00000055, 0 10px 30px #00000088; max-width: 900px; }
-    .rules-content h3 { color: var(--orange-main); font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #333; padding-bottom: 10px; }
-    .rules-content h3:first-child { margin-top: 0; }
-    .rules-content p { margin-bottom: 1rem; color: #b0b0b0; }
-    .rules-content ul { margin-left: 1.5rem; margin-bottom: 1.5rem; color: #b0b0b0; }
-    .rules-content li { margin-bottom: 0.5rem; }
-    .rules-content strong { color: #fff; }
-    .rules-content .highlight { color: var(--gold); font-weight: 700; }
-
-    .footer-staff { max-width: 1200px; margin: 0 auto 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
-    .staff-column { text-align: left; min-width: 200px; }
-    .staff-column h4 { color: var(--orange-main); font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; border-bottom: 1px solid #333; padding-bottom: 5px; display: flex; align-items: center; gap: 8px; }
-    .staff-member { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; text-decoration: none; color: #ccc; transition: 0.2s; }
-    .staff-member:hover { color: var(--orange-main); transform: translateX(5px); }
-    .staff-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid var(--orange-deep); background: #1a1a1a; }
-    .staff-name { font-weight: 600; font-size: 0.9rem; }
-
-    /* FAQ */
-    .faq-section { max-width: 900px; margin: 0 auto 4rem; padding: 0 1rem; text-align: left; }
-    .faq-section h2 { color: #fff; font-size: 2rem; margin-bottom: 2rem; border-left: 6px solid var(--orange-main); padding-left: 15px; }
-    .faq-item { background: #101010; border: 1px solid #262626; border-radius: 12px; margin-bottom: 1rem; padding: 1.2rem 1.5rem; transition: 0.2s; }
-    .faq-item:hover { border-color: var(--orange-deep); }
-    .faq-item h4 { color: var(--orange-main); font-size: 1.1rem; margin-bottom: 0.5rem; }
-    .faq-item p { color: #a0a0a0; font-size: 0.95rem; margin: 0; }
-
+    /* Адаптивность */
     @media (max-width: 900px) {
-      .add-form { grid-template-columns: 1fr 1fr; } 
-      .add-form .btn { grid-column: span 2; }
       .request-grid { grid-template-columns: 1fr; }
-      .player-row { grid-template-columns: 40px 1fr 40px; }
-      .player-row .p-score { display: none; }
     }
     @media (max-width: 800px) {
       header { flex-direction: column; gap: 1rem; padding: 1rem; }
       nav { justify-content: center; gap: 1rem; }
-      nav a { font-size: 0.9rem; }
-      .hero h1 { font-size: 2.8rem; letter-spacing: 3px; } 
-      .hero p.lead { font-size: 1.1rem; }
-      .section-title { font-size: 1.8rem; } 
+      nav a { font-size: 0.8rem; }
+      .hero h1 { font-size: 2rem; letter-spacing: 2px; } 
+      .section-title { font-size: 1.2rem; } 
       .footer-content { flex-direction: column; }
-      .footer-staff { flex-direction: column; align-items: center; text-align: center; }
-      .staff-column { width: 100%; }
-      .staff-member { justify-content: center; }
     }
     @media (max-width: 560px) {
-      .hero h1 { font-size: 2rem; } 
-      .grid { grid-template-columns: 1fr; }
-      .player-row { grid-template-columns: 1fr 40px; gap: 0.5rem; }
-      .player-row .avatar { display: none; }
-      .add-form { grid-template-columns: 1fr; } 
-      .add-form .btn { grid-column: span 1; }
-      .modal { padding: 1.8rem 1.2rem; } 
-      .request-section { padding: 1.5rem; }
-      .rules-content { padding: 1.5rem; }
-      .toast { bottom: 12px; width: calc(100% - 24px); }
+      .hero h1 { font-size: 1.5rem; } 
+      .player-card-row { flex-wrap: wrap; gap: 10px; }
+      .pc-avatar { width: 40px; height: 40px; }
+      .pc-place { font-size: 1.2rem; min-width: 25px; }
+      .pc-info { width: 100%; margin-top: 5px; }
+      .pc-modes-grid { justify-content: flex-start; }
+      .btn { font-size: 0.8rem; padding: 0.8rem 1rem; }
     }
   </style>
 </head>
@@ -348,35 +207,36 @@
     <h1 class="fade-in-up">RX TIER</h1>
     <p class="lead fade-in-up">Твой путь к вершине PvP и скоростного прохождения Minecraft. Оранжевый драйв, максимум скорости.</p>
     
-    <div class="badge-container fade-in-up">
-      <a href="#request" onclick="navigate('request')" class="badge"><i class="fas fa-paper-plane"></i> Оставить заявку</a>
-      <a href="#rules" onclick="navigate('rules')" class="badge outline"><i class="fas fa-scroll"></i> Читать правила</a>
+    <div class="badge-container fade-in-up" style="display:flex; justify-content:center; gap:1rem; margin-bottom:2rem;">
+      <a href="#request" onclick="navigate('request')" class="btn"><i class="fas fa-paper-plane"></i> Оставить заявку</a>
+      <a href="#rules" onclick="navigate('rules')" class="btn ghost"><i class="fas fa-scroll"></i> Читать правила</a>
     </div>
 
-    <div class="faq-section fade-in-up">
-      <h2><i class="fas fa-question-circle" style="color:var(--orange-main); margin-right:10px;"></i> Часто задаваемые вопросы</h2>
+    <div class="faq-section fade-in-up" style="max-width:900px; margin: 0 auto; text-align:left;">
+      <h2 style="color:#fff; font-size:1.2rem; margin-bottom:1rem; border-left:4px solid var(--orange-main); padding-left:10px; font-family:'Press Start 2P', cursive;">FAQ</h2>
       
-      <div class="faq-item">
-        <h4>— Как попасть в тир-лист?</h4>
-        <p>Нужно подать заявку (вкладка «Заявки»), указав свой ник и Discord. Судья свяжется с тобой и назначит время проверки.</p>
+      <div class="faq-item" style="background:#101010; border:1px solid #262626; border-radius:8px; margin-bottom:10px; padding:15px;">
+        <h4 style="color:var(--orange-main); font-size:0.9rem; margin-bottom:5px; font-family:'Press Start 2P', cursive;">— Как попасть в тир-лист?</h4>
+        <p style="color:#a0a0a0; font-size:1.1rem; margin:0; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Нужно подать заявку (вкладка «Заявки»), указав свой ник и Discord. Судья свяжется с тобой и назначит время проверки.</p>
       </div>
       
-      <div class="faq-item">
-        <h4>— Какие читы запрещены?</h4>
-        <p>Любые: KillAura, Fly, X-Ray, Autoclicker, Anti-KB и т.д. Использование читов = вечный бан без права восстановления.</p>
+      <div class="faq-item" style="background:#101010; border:1px solid #262626; border-radius:8px; margin-bottom:10px; padding:15px;">
+        <h4 style="color:var(--orange-main); font-size:0.9rem; margin-bottom:5px; font-family:'Press Start 2P', cursive;">— Какие читы запрещены?</h4>
+        <p style="color:#a0a0a0; font-size:1.1rem; margin:0; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Любые: KillAura, Fly, X-Ray, Autoclicker, Anti-KB и т.д. Использование читов = вечный бан без права восстановления.</p>
       </div>
       
-      <div class="faq-item">
-        <h4>— Как проходит оценка боя?</h4>
-        <p>Матч проходит в формате Bo3 (до 2 побед). За победу с сухим счётом (2:0) дают 15 баллов, при счёте 2:1 — 10 баллов.</p>
+      <div class="faq-item" style="background:#101010; border:1px solid #262626; border-radius:8px; margin-bottom:10px; padding:15px;">
+        <h4 style="color:var(--orange-main); font-size:0.9rem; margin-bottom:5px; font-family:'Press Start 2P', cursive;">— Как проходит оценка боя?</h4>
+        <p style="color:#a0a0a0; font-size:1.1rem; margin:0; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Матч проходит в формате Bo3 (до 2 побед). За победу с сухим счётом (2:0) дают 15 баллов, при счёте 2:1 — 10 баллов.</p>
       </div>
     </div>
   </section>
 
   <div class="container">
+    <!-- СТРАНИЦА PVP -->
     <div class="page" id="page-pvp">
       <h2 class="section-title fade-in-up"><i class="fas fa-swords"></i> Выбери свой гейммод</h2>
-      <p class="fade-in-up" style="color:#999; margin-bottom: 2rem; font-size: 1.1rem;">Выбери режим(ы), в которых хочешь пройти проверку. При клике на карточку откроется подробная информация и Discord.</p>
+      <p class="fade-in-up" style="color:#999; margin-bottom: 2rem; font-size: 1.1rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Выбери режим(ы), в которых хочешь пройти проверку. При клике на карточку откроется подробная информация и Discord.</p>
       
       <div class="pvp-modes-grid fade-in-up" id="pvpModesGrid">
         <!-- Сетка генерируется через JS -->
@@ -386,89 +246,35 @@
       <div id="pvpListBlock" class="fade-in-up"></div>
     </div>
 
+    <!-- ОСТАЛЬНЫЕ СТРАНИЦЫ -->
     <div class="page" id="page-speedrun">
       <h2 class="section-title fade-in-up"><i class="fas fa-bolt"></i> Спидран — тир-лист</h2>
-      <div class="grid fade-in-up">
-        <div class="card"><i class="fas fa-stopwatch"></i><h3>Any%</h3><p>Классический спидран до дракона. Любые баги, глитчи и сиды разрешены.</p><span class="range"><i class="fas fa-stopwatch"></i> SUB 20 → <i class="fas fa-trophy"></i> WR</span></div>
-        <div class="card"><i class="fas fa-dragon"></i><h3>Random Seed</h3><p>Случайный сид, без рестартов. Испытание адаптивности и знаний механик.</p><span class="range"><i class="fas fa-star"></i> S-TIER → <i class="fas fa-star-of-life"></i> B-TIER</span></div>
-        <div class="card"><i class="fas fa-gem"></i><h3>Glitchless</h3><p>Чистое прохождение без эксплойтов. Только мастерство и удача.</p><span class="range"><i class="fas fa-gem"></i> PURE → <i class="fas fa-medal"></i> MASTER</span></div>
-      </div>
       <div id="speedrunListBlock" class="fade-in-up"></div>
     </div>
 
     <div class="page" id="page-pillars">
       <h2 class="section-title fade-in-up"><i class="fas fa-chess-rook"></i> PvP Столбы — тир-лист</h2>
-      <div class="grid fade-in-up">
-        <div class="card">
-          <i class="fas fa-chess-rook"></i>
-          <h3>Pillar PvP</h3>
-          <p>Классические столбы: поднимайся вверх, сбивай соперника, не упади сам.</p>
-          <span class="range"><i class="fas fa-fire"></i> HT1 → <i class="fas fa-leaf"></i> LT3</span>
-        </div>
-      </div>
       <div id="pillarsListBlock" class="fade-in-up"></div>
     </div>
 
     <div class="page" id="page-rules">
       <h2 class="section-title fade-in-up"><i class="fas fa-scroll"></i> Правила и регламент</h2>
-      
-      <div class="rules-content fade-in-up">
-        <h3><i class="fas fa-gavel"></i> 1. Формат боёв (3 раунда) и условия</h3>
-        <p>Все официальные дуэли на платформе <strong>RX TIER</strong> проходят <strong>строго под присмотром судьи</strong>. Матчи проводятся в два этапа:</p>
-        <ul>
-          <li><strong>Discord:</strong> Оба игрока обязаны находиться в голосовом канале судьи и включить <strong>демонстрацию экрана</strong> (Screen Share) на всё время матча.</li>
-          <li><strong>Minecraft:</strong> Бой проходит на официальном сервере RX TIER или на приватном сервере, предоставленном судьёй.</li>
-        </ul>
-        <p>Сам бой проходит в формате <strong>Best of 3 (Bo3)</strong> — до двух побед одного из игроков:</p>
-        <ul>
-          <li><strong>Раунд 1:</strong> Стандартные условия (карта и кит определяются выбранным режимом).</li>
-          <li><strong>Раунд 2:</strong> Проигравший в первом раунде получает право сменить сторону или выбрать карту (если предусмотрено).</li>
-          <li><strong>Раунд 3 (если 1:1):</strong> Решающий раунд. Кит и карта выбираются судьёй. <strong>Смена кита запрещена.</strong></li>
-        </ul>
-        <p><span class="highlight">Победа в раунде</span> присуждается игроку, который убил соперника или выбил его с арены.</p>
-
-        <h3><i class="fas fa-star"></i> 2. Как оцениваются бои и начисляются баллы</h3>
-        <p>За каждый официальный матч начисляются баллы, которые влияют на твой общий ранг. <strong>Очки начисляет только судья</strong> после окончания матча.</p>
-        <ul>
-          <li><strong>Победа в матче (2:0):</strong> <span class="highlight">+15 баллов</span>.</li>
-          <li><strong>Победа в матче (2:1):</strong> <span class="highlight">+10 баллов</span>.</li>
-          <li><strong>Поражение (1:2):</strong> <span class="highlight">+2 балла</span>.</li>
-          <li><strong>Поражение (0:2):</strong> 0 баллов.</li>
-          <li><strong>Техническая победа:</strong> <span class="highlight">+15 баллов</span>.</li>
-          <li><strong>Неявка на матч:</strong> <span class="highlight" style="color:#ff4b4b;">-10 баллов</span>.</li>
-        </ul>
-
-        <h3><i class="fas fa-skull-crossbones"></i> 3. Запрещённое ПО и читы</h3>
-        <p>Использование любых сторонних программ, дающих нечестное преимущество, строго карается <strong>баном навсегда</strong>.</p>
-        <ul>
-          <li><strong>KillAura / Aimbot</strong> — автоприцеливание и автоудары.</li>
-          <li><strong>Fly / Speed / NoFall</strong> — модификации движения.</li>
-          <li><strong>X-Ray / ESP</strong> — просвечивание блоков.</li>
-          <li><strong>AutoClicker / Macros</strong> — автоматизация кликов.</li>
-          <li><strong>Anti-Knockback</strong> — изменения физики.</li>
-        </ul>
-
-        <h3><i class="fas fa-handshake"></i> 4. Поведение и уважение</h3>
-        <ul>
-          <li>Оскорбления и токсичность запрещены.</li>
-          <li>Запрещено намеренно затягивать бой (кемпить более 2 минут).</li>
-          <li>Любые спорные ситуации решаются судьёй. <strong>Решение окончательное.</strong></li>
-        </ul>
-
-        <h3><i class="fas fa-clipboard-check"></i> 5. Подача заявки</h3>
-        <ul>
-          <li>Заполни форму во вкладке <strong>«Заявки»</strong>.</li>
-          <li>Судья свяжется для подтверждения времени. <strong>Заявки без Discord не принимаются.</strong></li>
-          <li>Оба игрока обязаны записывать экран. <strong>Отсутствие записи = техническое поражение.</strong></li>
-          <li><strong>Тайм-аут:</strong> до 5 минут между раундами.</li>
-        </ul>
+      <div class="rules-content fade-in-up" style="background:#101010; border:1px solid #262626; border-radius:16px; padding:2rem; max-width:900px;">
+        <h3 style="color:var(--orange-main); font-size:1rem; margin-top:1.5rem; margin-bottom:1rem; font-family:'Press Start 2P', cursive;">1. Формат боёв</h3>
+        <p style="margin-bottom:1rem; color:#b0b0b0; font-size:1.1rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Все официальные дуэли проходят строго под присмотром судьи в Discord и Minecraft. Формат Bo3 (до 2 побед).</p>
+        
+        <h3 style="color:var(--orange-main); font-size:1rem; margin-top:1.5rem; margin-bottom:1rem; font-family:'Press Start 2P', cursive;">2. Запрещённое ПО</h3>
+        <p style="margin-bottom:1rem; color:#b0b0b0; font-size:1.1rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">KillAura, Fly, X-Ray, AutoClicker, Anti-KB. Бан навсегда.</p>
+        
+        <h3 style="color:var(--orange-main); font-size:1rem; margin-top:1.5rem; margin-bottom:1rem; font-family:'Press Start 2P', cursive;">3. Оценка</h3>
+        <p style="margin-bottom:1rem; color:#b0b0b0; font-size:1.1rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">2:0 = +15, 2:1 = +10, 1:2 = +2, 0:2 = 0.</p>
       </div>
     </div>
 
     <div class="page" id="page-rankcalc">
       <h2 class="section-title fade-in-up"><i class="fas fa-calculator"></i> Ранг по баллам</h2>
       <div class="request-section fade-in-up" style="max-width:700px;">
-        <p style="color:#999; margin-bottom:1.8rem;">Введи сумму баллов — узнаешь свой ранг.</p>
+        <p style="color:#999; margin-bottom:1.5rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Введи сумму баллов — узнаешь свой ранг.</p>
         <div class="request-grid" style="grid-template-columns:1fr;">
           <div>
             <label class="field-label" for="calcScore">Баллы</label>
@@ -478,13 +284,6 @@
             <button class="btn" id="calcRankBtn"><i class="fas fa-calculator"></i> Узнать ранг</button>
           </div>
           <div class="full" id="calcResult"></div>
-        </div>
-        <div style="margin-top:2rem;">
-          <h3 style="color:#fff; margin-bottom:1rem; font-size:1.2rem;"><i class="fas fa-list" style="color:var(--orange-main);"></i> Таблица рангов</h3>
-          <table class="tierlist-table">
-            <thead><tr><th>TIER</th><th>NAME</th><th style="text-align:right;">POINTS</th></tr></thead>
-            <tbody id="rankTableBody"></tbody>
-          </table>
         </div>
       </div>
     </div>
@@ -498,12 +297,12 @@
     <div class="page" id="page-request">
       <h2 class="section-title fade-in-up"><i class="fas fa-paper-plane"></i> Заявка на PvP-дуэль</h2>
       <div class="request-section fade-in-up">
-        <p style="color:#999; margin-bottom:1.8rem; max-width:700px;">Заполни форму и нажми «Отправить заявку».</p>
+        <p style="color:#999; margin-bottom:1.5rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Заполни форму и нажми «Отправить заявку».</p>
         
         <form action="https://formtango.com/f/zqr2c87yjp" method="POST" class="request-grid" id="pvpRequestForm">
           <div><label class="field-label" for="reqName">Твой никнейм *</label><input type="text" id="reqName" name="name" placeholder="Например: xFlame" maxlength="32" required></div>
-          <div><label class="field-label" for="reqContact">Discord / контакт *</label><input type="text" id="reqContact" name="contact" placeholder="например: user#1234" maxlength="64" required></div>
-          <div><label class="field-label" for="reqOpponent">С кем хочешь PvP *</label><input type="text" id="reqOpponent" name="opponent" placeholder="Ник соперника или 'любой'" maxlength="32" required></div>
+          <div><label class="field-label" for="reqContact">Discord *</label><input type="text" id="reqContact" name="contact" placeholder="user#1234" maxlength="64" required></div>
+          <div><label class="field-label" for="reqOpponent">С кем PvP *</label><input type="text" id="reqOpponent" name="opponent" placeholder="Ник или 'любой'" maxlength="32" required></div>
           <div><label class="field-label" for="reqMode">Режим</label><select id="reqMode" name="mode"></select></div>
           <div class="full"><label class="field-label" for="reqMessage">Сообщение</label><textarea id="reqMessage" name="message" placeholder="Расскажи о себе..." maxlength="500"></textarea></div>
           <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
@@ -523,7 +322,7 @@
   </div>
 
   <footer>
-    <div class="footer-staff" id="footerStaff"></div>
+    <div class="footer-staff" id="footerStaff" style="margin-bottom: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;"></div>
     <div class="footer-content">
       <div class="footer-logo"><span class="orange">RX</span> <span style="color:#fff;">TIER</span></div>
       <div class="footer-links">
@@ -534,130 +333,32 @@
     <div class="copyright"><i class="fas fa-copyright"></i> 2026 RX TIER · PvP & Speedrun Community</div>
   </footer>
 
-  <!-- Админка (модалка) -->
-  <div class="modal-overlay" id="adminModal">
-    <div class="modal">
-      <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
-      <div id="loginScreen">
-        <h2><i class="fas fa-lock"></i> Админ-доступ</h2>
-        <p class="subtitle">Пароль + GitHub токен + owner/repo.</p>
-        <div class="login-box">
-          <input type="password" id="adminPassword" placeholder="Пароль" autocomplete="off">
-          <input type="password" id="githubToken" placeholder="GitHub Personal Access Token" autocomplete="off">
-          <input type="text" id="githubRepo" placeholder="owner/repo">
-          <div class="error-msg" id="loginError"></div>
-          <button class="btn" id="loginBtn"><i class="fas fa-key"></i> Войти</button>
-        </div>
-      </div>
-      <div class="admin-panel" id="adminPanel">
-        <h2><i class="fas fa-tools"></i> Панель управления</h2>
-        <div class="admin-tabs" id="adminTabs">
-          <button class="admin-tab active" data-tab="players"><i class="fas fa-users"></i> Игроки</button>
-          <button class="admin-tab" data-tab="staff"><i class="fas fa-user-shield"></i> Команда</button>
-        </div>
-        <div id="tabPlayers">
-          <div class="admin-tabs" style="border-bottom:none; margin-bottom:1rem; padding-bottom:0;">
-            <button class="admin-tab active" data-scope="pvp"><i class="fas fa-swords"></i> PvP</button>
-            <button class="admin-tab" data-scope="speedrun"><i class="fas fa-bolt"></i> Спидран</button>
-            <button class="admin-tab" data-scope="pillars"><i class="fas fa-chess-rook"></i> Столбы</button>
-          </div>
-          <div class="scope-header">
-            <h3 id="scopeTitle"><i class="fas fa-list"></i> PvP — игроки</h3>
-            <span class="scope-count" id="scopeCount">0 / 100</span>
-          </div>
-          <div class="add-form">
-            <input type="text" id="newName" placeholder="Ник в Minecraft" maxlength="32">
-            <select id="newRegion">
-              <option value="">Регион</option>
-              <option value="NA">NA</option>
-              <option value="EU">EU</option>
-              <option value="ME">ME</option>
-            </select>
-            <select id="newTotalRank">
-              <option value="">Общий ранг</option>
-              <option>RX+</option><option>RX</option>
-              <option>HT1</option><option>HT2</option><option>HT3</option><option>HT4</option><option>HT5</option>
-              <option>LT1</option><option>LT2</option><option>LT3</option><option>LT4</option><option>LT5</option>
-            </select>
-            <input type="number" id="newPoints" placeholder="Баллы" min="0">
-            <input type="text" id="newSkin" placeholder="Скин (URL)">
-            <button class="btn" id="addPlayerBtn"><i class="fas fa-plus"></i> Добавить</button>
-          </div>
-          <div class="mode-scores-box" id="modeScoresBox">
-            <span style="color:#888; font-size:0.85rem;">Ранги по режимам:</span>
-          </div>
-          <div class="player-list" id="playerList"></div>
-        </div>
-        <div id="tabStaff" style="display:none;">
-          <div class="scope-header">
-            <h3><i class="fas fa-user-shield"></i> Управление командой</h3>
-          </div>
-          <div class="add-form" style="grid-template-columns: 1fr 1fr 1.5fr 1fr auto;">
-            <input type="text" id="staffName" placeholder="Ник" maxlength="32">
-            <select id="staffRole">
-              <option value="admins">Администратор</option>
-              <option value="moderators">Модератор</option>
-            </select>
-            <input type="text" id="staffAvatar" placeholder="Ссылка на аватар">
-            <input type="text" id="staffLink" placeholder="Ссылка на профиль">
-            <button class="btn" id="addStaffBtn"><i class="fas fa-plus"></i> Добавить</button>
-          </div>
-          <div class="player-list" id="staffList"></div>
-        </div>
-        <div style="margin-top: 1.5rem; display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: flex-end;">
-          <a class="btn ghost small" id="openIssuesBtn" href="#" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Открыть Issues</a>
-          <button class="btn ghost small" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <!-- Реклама ТГК -->
-  <div class="tg-ad-widget" id="tgAdWidget" style="position:fixed; bottom:25px; right:25px; width:320px; background:#101010; border:2px solid var(--orange-main); border-radius:20px; z-index:999; display:none;">
-    <div class="tg-ad-header" style="background:linear-gradient(135deg, var(--orange-main), var(--orange-bright)); padding:0.8rem 1rem; display:flex; justify-content:space-between;">
-      <div class="tg-title" style="font-weight:800; color:#0a0a0a; font-size:1rem; text-transform:uppercase;"><i class="fab fa-telegram"></i> RX TIER NEWS</div>
-      <button class="tg-ad-close" onclick="document.getElementById('tgAdWidget').style.display='none'" style="background:none; border:none; color:#0a0a0a; cursor:pointer;"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="tg-ad-body" style="padding:1rem;">
-      <div class="tg-news-item" style="margin-bottom:12px; font-size:0.85rem;">
-        <i class="fas fa-swords" style="color:var(--orange-main);"></i> <strong>Дуэль:</strong> KURATH67 <span>вызвал на бой</span> xFlame!
-      </div>
-    </div>
-    <div class="tg-ad-footer" style="padding:0.8rem 1rem; background:#0a0a0a; border-top:1px solid #222; text-align:center;">
-      <a href="https://t.me/rxtier" target="_blank" rel="noopener" style="display:inline-block; background:var(--orange-main); color:#000; text-decoration:none; padding:0.6rem 1.2rem; border-radius:12px; font-weight:800; font-size:0.9rem; text-transform:uppercase; width:100%;"><i class="fab fa-telegram"></i> Подписаться на ТГК</a>
-    </div>
-  </div>
-
   <script>
     // --- АНИМАЦИЯ ВСТУПЛЕНИЯ ---
     window.addEventListener('load', () => {
       setTimeout(() => {
         document.getElementById('introOverlay').classList.add('hidden');
-        // Запускаем появление контента
         const faders = document.querySelectorAll('.fade-in-up');
         faders.forEach((el, index) => {
           setTimeout(() => el.classList.add('visible'), index * 100);
         });
-      }, 2500); // 2.5 секунды на анимацию
+      }, 2500);
     });
 
     const ADMIN_PASSWORD = "RX_Admin_2025!x9#Kp7";
     const MAX_PLAYERS = 100;
     const DATA_FILE = "data.json";
-    const REPO = "ТВОЙ_ЛОГИН/ТВОЙ_РЕПО"; // ЗАМЕНИ ДЛЯ АДМИНКИ
     const DISCORD_LINK = "https://discord.gg/твой_инвайт"; // ЗАМЕНИ
 
-    // Обновленные режимы с реальными иконками предметов
+    // КИТЫ С ПРАВИЛЬНЫМИ ПРЕДМЕТАМИ
     const PVP_MODES = [
       { 
         id: "duels", name: "Duels", icon: "fa-swords", 
-        kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "golden_apple", null, null, null] 
+        kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "golden_apple", "golden_apple", null, null] 
       },
       { 
         id: "crystal", name: "Crystal PvP", icon: "fa-gem", 
-        kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_sword", "end_crystal", "obsidian", "golden_apple", "totem_of_undying"] 
+        kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_sword", "end_crystal", "obsidian", "totem_of_undying", "golden_apple"] 
       },
       { 
         id: "sword", name: "Sword", icon: "fa-sword", 
@@ -673,7 +374,7 @@
       },
       { 
         id: "sumo", name: "Sumo", icon: "fa-users", 
-        kit: [null, null, null, null, null, "stick", null, null, null] 
+        kit: [null, null, null, null, "stick", null, null, null, null] 
       },
       { 
         id: "nodebuff", name: "NoDebuff", icon: "fa-ban", 
@@ -720,12 +421,6 @@
 
     function tierIcon(tier) { return TIER_ICONS[tier] || "fa-tag"; }
 
-    function rankByScore(score) {
-      let s = Number(score) || 0;
-      const row = RANK_THRESHOLDS.find(r => s >= r.min && s <= r.max);
-      return row ? row.rank : "—";
-    }
-
     function renderRankTable() {
       const tbody = $("rankTableBody"); if (!tbody) return;
       tbody.innerHTML = RANK_THRESHOLDS.map(r => {
@@ -746,12 +441,12 @@
       let s = Number(score) || 0;
       const rankObj = RANK_THRESHOLDS.find(r => s >= r.min && s <= r.max) || { rank: "—", name: "Нет ранга" };
       $("calcResult").innerHTML = `
-        <div style="background:#141414; border:1px solid var(--orange-deep); border-radius:16px; padding:1.5rem; text-align:center;">
+        <div style="background:#141414; border:1px solid var(--orange-deep); border-radius:8px; padding:1.5rem; text-align:center;">
           <div style="color:#888; font-size:0.9rem; margin-bottom:0.5rem;">Твой ранг за ${escapeHtml(String(s))} баллов:</div>
-          <span class="tl-mode-rank" style="font-size:1.5rem; padding:0.5rem 1.5rem;">
+          <span class="tl-mode-rank" style="font-size:1.2rem; padding:0.5rem 1.5rem; font-family:'Press Start 2P', cursive;">
             <i class="fas ${tierIcon(rankObj.rank)}"></i> ${escapeHtml(rankObj.rank)}
           </span>
-          <div style="color:#aaa; margin-top:0.6rem; font-size:0.9rem;">${escapeHtml(rankObj.name)}</div>
+          <div style="color:#aaa; margin-top:0.6rem; font-size:1rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">${escapeHtml(rankObj.name)}</div>
         </div>
       `;
     }
@@ -779,7 +474,7 @@
 
     const $ = id => document.getElementById(id);
 
-    // Рендер карточек режимов с реальными предметами
+    // Рендер карточек режимов
     function renderModePicker() {
       const grid = $("pvpModesGrid"); if (!grid) return;
       
@@ -818,22 +513,22 @@
       let invHtml = '';
       for(let i=0; i<36; i++) {
         const item = mode.kit[i];
-        const imgTag = item ? `<img src="https://mc-heads.net/head/${item}/64" onerror="this.src='https://mc-heads.net/head/stone/64'">` : '';
-        invHtml += `<div class="inv-slot" style="background:#1a1a1a; border:1px solid #333; aspect-ratio:1; display:flex; align-items:center; justify-content:center;">${imgTag}</div>`;
+        const imgTag = item ? `<img src="https://mc-heads.net/head/${item}/64" onerror="this.src='https://mc-heads.net/head/stone/64'" style="width:80%; height:80%; object-fit:contain; image-rendering:pixelated;">` : '';
+        invHtml += `<div class="inv-slot" style="background:#1a1a1a; border:1px solid #333; aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:4px;">${imgTag}</div>`;
       }
 
       modalContent.innerHTML = `
         <button class="modal-close" onclick="document.getElementById('modeModal').classList.remove('active')"><i class="fas fa-times"></i></button>
-        <h2 style="color:#fff; font-size:2rem; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;"><i class="fas ${mode.icon}" style="color:var(--orange-main);"></i> ${escapeHtml(mode.name)}</h2>
-        <p style="color:#777; margin-bottom:2rem;">Информация о режиме и текущем ките.</p>
+        <h2 style="color:#fff; font-size:1.5rem; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px; font-family:'Press Start 2P', cursive;"><i class="fas ${mode.icon}" style="color:var(--orange-main);"></i> ${escapeHtml(mode.name)}</h2>
+        <p style="color:#777; margin-bottom:2rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0; font-size:1.1rem;">Информация о режиме и текущем ките.</p>
         
         <div style="background:#101010; padding:1.5rem; border-radius:12px; border:1px solid #262626;">
           <div style="display:grid; grid-template-columns: repeat(9, 1fr); gap:6px; margin-bottom: 1.5rem;">
             ${invHtml}
           </div>
           <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-            <a href="${DISCORD_LINK}" target="_blank" class="btn" style="background:#7289DA; color:#fff;"><i class="fab fa-discord"></i> Перейти в Discord</a>
-            <button class="btn outline" style="background:transparent; border:2px solid var(--orange-main); color:var(--orange-main);" onclick="applyForMode('${mode.name}')">Подать заявку</button>
+            <a href="${DISCORD_LINK}" target="_blank" class="btn" style="background:#7289DA; color:#fff;"><i class="fab fa-discord"></i> Discord</a>
+            <button class="btn ghost" style="background:transparent; border:2px solid var(--orange-main); color:var(--orange-main);" onclick="applyForMode('${mode.name}')">Подать заявку</button>
           </div>
         </div>
       `;
@@ -947,7 +642,6 @@
       else history.replaceState(null, "", "#" + pageName);
       window.scrollTo({ top: 0, behavior: "smooth" });
       
-      // Запуск анимаций для новой страницы
       setTimeout(() => {
         document.querySelectorAll('.page.active .fade-in-up').forEach((el, index) => {
           el.classList.remove('visible');
@@ -1020,8 +714,8 @@
       const skin = skinUrl(p);
       
       const avatarHtml = skin
-        ? `<img class="pc-avatar" src="${escapeAttr(skin)}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="tl-avatar-ph" style="display:none; width:46px; height:46px; border-radius:10px;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</div>`
-        : `<div class="tl-avatar-ph" style="width:46px; height:46px; border-radius:10px;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</div>`;
+        ? `<img class="pc-avatar" src="${escapeAttr(skin)}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="tl-avatar-ph" style="display:none; width:46px; height:46px; border-radius:8px;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</div>`
+        : `<div class="tl-avatar-ph" style="width:46px; height:46px; border-radius:8px;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</div>`;
 
       const regionClass = p.region ? `region-${p.region}` : "region-None";
       const regionHtml = p.region ? `<span class="pc-region ${regionClass}">${escapeHtml(p.region)}</span>` : "";
@@ -1075,7 +769,7 @@
           <span class="tierlist-count">${list.length} / ${MAX_PLAYERS}</span>
         </div>`;
       if (list.length === 0) {
-        html += `<div class="tl-empty"><i class="fas fa-user-slash"></i>Пока никого нет.</div></div>`;
+        html += `<div class="tl-empty" style="text-align:center; padding:2rem; color:#555; font-size:1.1rem;"><i class="fas fa-user-slash" style="display:block; font-size:2rem; margin-bottom:10px;"></i>Пока никого нет.</div></div>`;
         container.innerHTML = html; return;
       }
       
@@ -1103,7 +797,7 @@
             <span class="tierlist-count">${list.length} / ${MAX_PLAYERS}</span>
           </div>`;
         if (list.length === 0) {
-          html += `<div class="tl-empty"><i class="fas fa-user-slash"></i>Пока никого нет в этой сфере.</div>`;
+          html += `<div class="tl-empty" style="text-align:center; padding:2rem; color:#555; font-size:1.1rem;"><i class="fas fa-user-slash" style="display:block; font-size:2rem; margin-bottom:10px;"></i>Пока никого нет.</div>`;
         } else {
           html += `<div class="player-list" style="gap:0;">`;
           list.forEach((p, i) => { html += playerCardHtml(p, i); });
@@ -1121,12 +815,12 @@
       const renderList = (title, icon, members) => {
         if (!members || members.length === 0) return "";
         return `
-          <div class="staff-column">
-            <h4><i class="fas ${icon}"></i> ${title}</h4>
+          <div class="staff-column" style="text-align:left; min-width:200px;">
+            <h4 style="color:var(--orange-main); font-size:0.9rem; margin-bottom:10px; border-bottom:1px solid #333; padding-bottom:5px; display:flex; align-items:center; gap:8px; font-family:'Press Start 2P', cursive;"><i class="fas ${icon}"></i> ${title}</h4>
             ${members.map(m => `
-              <a href="${escapeAttr(m.link || '#')}" target="_blank" class="staff-member">
-                <img src="${escapeAttr(m.avatar || 'https://mc-heads.net/head/' + encodeURIComponent(m.name) + '/64')}" class="staff-avatar" alt="${escapeAttr(m.name)}">
-                <span class="staff-name">${escapeHtml(m.name)}</span>
+              <a href="${escapeAttr(m.link || '#')}" target="_blank" class="staff-member" style="display:flex; align-items:center; gap:10px; margin-bottom:10px; text-decoration:none; color:#ccc; transition:0.2s;">
+                <img src="${escapeAttr(m.avatar || 'https://mc-heads.net/head/' + encodeURIComponent(m.name) + '/64')}" style="width:30px; height:30px; border-radius:4px; object-fit:cover; border:1px solid var(--orange-deep); background:#1a1a1a;" alt="${escapeAttr(m.name)}">
+                <span style="font-weight:600; font-size:1.1rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">${escapeHtml(m.name)}</span>
               </a>
             `).join("")}
           </div>
@@ -1145,14 +839,14 @@
       
       const renderAdminList = (list, roleKey) => {
         return list.map((m, idx) => `
-          <div class="player-row" data-role="${roleKey}" data-index="${idx}" style="grid-template-columns: 44px 1fr 44px;">
-            <div class="avatar"><img src="${escapeAttr(m.avatar || 'https://mc-heads.net/head/' + encodeURIComponent(m.name) + '/64')}" alt=""></div>
+          <div class="player-row" data-role="${roleKey}" data-index="${idx}" style="display:grid; grid-template-columns: 44px 1fr 44px; gap:0.8rem; align-items:center; background:#121212; border:1px solid #242424; border-radius:8px; padding:0.8rem 1rem; margin-bottom:10px;">
+            <div class="avatar" style="width:44px; height:44px; border-radius:6px; overflow:hidden; border:1px solid var(--orange-deep);"><img src="${escapeAttr(m.avatar || 'https://mc-heads.net/head/' + encodeURIComponent(m.name) + '/64')}" alt="" style="width:100%; height:100%; object-fit:cover;"></div>
             <div class="p-name">
-              <div class="p-name-row">${escapeHtml(m.name)} ${roleKey === 'admins' ? '<span class="pc-region region-EU">ADMIN</span>' : '<span class="pc-region region-NA">MOD</span>'}</div>
-              <div class="p-name-row" style="font-size:0.8rem; color:#888;">${escapeHtml(m.link || 'Нет ссылки')}</div>
+              <div class="p-name-row" style="font-family:'Press Start 2P', cursive; font-size:0.8rem; color:#fff;">${escapeHtml(m.name)} ${roleKey === 'admins' ? '<span class="pc-region region-EU" style="font-size:0.6rem;">ADMIN</span>' : '<span class="pc-region region-NA" style="font-size:0.6rem;">MOD</span>'}</div>
+              <div class="p-name-row" style="font-size:1rem; color:#888; font-family:'VT323', monospace; text-transform:none;">${escapeHtml(m.link || 'Нет ссылки')}</div>
             </div>
-            <div class="p-edit">
-              <button class="btn danger small" data-del-staff="${roleKey}-${idx}"><i class="fas fa-trash"></i></button>
+            <div class="p-edit" style="justify-self:end;">
+              <button class="btn danger small" style="padding:0.4rem 0.8rem; font-size:0.8rem;" data-del-staff="${roleKey}-${idx}"><i class="fas fa-trash"></i></button>
             </div>
           </div>
         `).join("");
@@ -1161,7 +855,7 @@
       html += renderAdminList(staff.admins, "admins");
       html += renderAdminList(staff.moderators, "moderators");
       
-      staffList.innerHTML = html || `<div class="empty-state"><i class="fas fa-user-shield"></i>Команда пуста.</div>`;
+      staffList.innerHTML = html || `<div style="text-align:center; padding:2rem; color:#555; font-size:1.1rem; font-family:'VT323', monospace; text-transform:none;"><i class="fas fa-user-shield" style="display:block; font-size:2rem; margin-bottom:10px;"></i>Команда пуста.</div>`;
       
       staffList.querySelectorAll("[data-del-staff]").forEach(btn => {
         btn.addEventListener("click", async () => {
@@ -1195,11 +889,6 @@
       adminPanel.classList.add("active");
       renderAdminList();
       renderStaffList();
-      const btn = $("openIssuesBtn");
-      if (btn) {
-        const r = (ghRepo && ghRepo.includes("/")) ? ghRepo : REPO;
-        btn.href = "https://github.com/" + r + "/issues";
-      }
     }
 
     let seqStep = 0, seqTimer = null;
@@ -1274,20 +963,20 @@
       const list = players[currentScope] || [];
       scopeCount.textContent = `${list.length} / ${MAX_PLAYERS}`;
       if (list.length === 0) {
-        playerList.innerHTML = `<div class="empty-state"><i class="fas fa-user-slash"></i>Пока никого нет.</div>`;
+        playerList.innerHTML = `<div style="text-align:center; padding:2rem; color:#555; font-size:1.1rem; font-family:'VT323', monospace; text-transform:none;"><i class="fas fa-user-slash" style="display:block; font-size:2rem; margin-bottom:10px;"></i>Пока никого нет.</div>`;
         return;
       }
       playerList.innerHTML = list.map((p, idx) => {
         const skin = skinUrl(p);
         const avatarHtml = skin
-          ? `<img src="${escapeAttr(skin)}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span style="display:none;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</span>`
+          ? `<img src="${escapeAttr(skin)}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="width:100%; height:100%; object-fit:cover;"><span style="display:none;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</span>`
           : escapeHtml((p.name||"?").charAt(0).toUpperCase());
         return `<div class="player-row" data-index="${idx}">
           <div class="avatar">${avatarHtml}</div>
           <div class="p-name">
-            <div class="p-name-row">${escapeHtml(p.name)} ${p.region ? `<span class="pc-region region-${p.region}">${p.region}</span>` : ''}</div>
+            <div class="p-name-row" style="font-family:'Press Start 2P', cursive; font-size:0.8rem;">${escapeHtml(p.name)} ${p.region ? `<span class="pc-region region-${p.region}">${p.region}</span>` : ''}</div>
             <div class="p-name-row">${modeIconsHtml(p)}</div>
-            <div class="p-name-row"><span class="tl-mode-rank"><i class="fas ${tierIcon(p.totalRank)}"></i> ${escapeHtml(p.totalRank || "—")}</span></div>
+            <div class="p-name-row"><span class="tl-mode-rank" style="font-family:'VT323', monospace; text-transform:none;"><i class="fas ${tierIcon(p.totalRank)}"></i> ${escapeHtml(p.totalRank || "—")}</span></div>
           </div>
           <div class="p-edit">
             <button class="btn ghost small" data-edit="${idx}"><i class="fas fa-pen"></i></button>
@@ -1399,9 +1088,9 @@
       return PVP_MODES.map(m => {
         const rank = ranks[m.id];
         if (!rank) {
-          return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: нет ранга" style="opacity:0.3;"><i class="fas ${m.icon}"></i></span>`;
+          return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: нет ранга" style="opacity:0.3; font-family:'VT323', monospace; text-transform:none;"><i class="fas ${m.icon}"></i></span>`;
         }
-        return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: ${escapeAttr(rank)}"><i class="fas ${m.icon}"></i> ${escapeHtml(rank)}</span>`;
+        return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: ${escapeAttr(rank)}" style="font-family:'VT323', monospace; text-transform:none;"><i class="fas ${m.icon}"></i> ${escapeHtml(rank)}</span>`;
       }).join("");
     }
 
@@ -1415,6 +1104,7 @@
       }
     }
 
+    // Инициализация
     renderModePicker();
     fillRequestModes();
     fillModeScoresBox();
