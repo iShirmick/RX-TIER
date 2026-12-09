@@ -52,21 +52,149 @@
     .section-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 2rem; display: flex; align-items: center; gap: 15px; color: #fff; border-right: 6px solid var(--orange-main); padding-right: 20px; justify-content: flex-start; }
     .section-title i { color: var(--orange-main); font-size: 1.8rem; order: -1; }
 
-    .pvp-modes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
-    .pvp-mode-card { background: #121212; border: 1px solid #2a2a2a; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; cursor: pointer; display: flex; flex-direction: column; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
-    .pvp-mode-card:hover { border-color: var(--orange-main); transform: translateY(-5px); box-shadow: 0 10px 25px rgba(255,140,26,0.2); }
-    .pvp-mode-header { padding: 1rem; background: #181818; border-bottom: 1px solid #2a2a2a; display: flex; align-items: center; justify-content: space-between; }
-    .pvp-mode-title { font-size: 1rem; color: #fff; display: flex; align-items: center; gap: 10px; }
-    .pvp-mode-title i { color: var(--orange-main); }
+    /* --- ТОЧНАЯ КОПИЯ КАРТОЧЕК КИТОВ --- */
+    .pvp-modes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+    
+    .pvp-mode-card { 
+      background: #1e1e1e; 
+      border: 1px solid #333; 
+      border-radius: 8px; 
+      overflow: hidden; 
+      transition: all 0.3s ease; 
+      cursor: pointer; 
+      display: flex; 
+      flex-direction: column;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+      padding: 10px;
+    }
+    .pvp-mode-card:hover { 
+      border-color: var(--orange-main); 
+      transform: translateY(-3px); 
+      box-shadow: 0 10px 25px rgba(255,140,26,0.15); 
+    }
 
-    .inventory-preview { padding: 10px; display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; background: #101010; border-bottom: 1px solid #2a2a2a; }
-    .inv-slot { aspect-ratio: 1; background: #1a1a1a; border: 1px solid #333; border-radius: 4px; display: flex; align-items: center; justify-content: center; position: relative; }
-    .inv-slot img { width: 75%; height: 75%; object-fit: contain; image-rendering: pixelated; }
+    /* Верхний блок: Скин + Броня + Крафт */
+    .kit-top-section {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      height: 120px;
+    }
 
-    .pvp-mode-footer { padding: 0.8rem 1rem; display: flex; justify-content: space-between; align-items: center; margin-top: auto; background: #0d0d0d; }
-    .pvp-mode-footer span { font-size: 0.9rem; color: #777; font-family: 'VT323', monospace; text-transform: none; letter-spacing: 0; }
-    .pvp-mode-footer i { color: #7289DA; font-size: 1.2rem; transition: 0.2s; }
-    .pvp-mode-card:hover .pvp-mode-footer i { transform: scale(1.2); text-shadow: 0 0 10px #7289DA; }
+    /* Скин игрока */
+    .kit-skin {
+      width: 80px;
+      height: 120px;
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .kit-skin img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+
+    /* Броня */
+    .kit-armor-column {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      justify-content: space-between;
+    }
+    .kit-slot {
+      width: 26px;
+      height: 26px;
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kit-slot img { width: 80%; height: 80%; object-fit: contain; image-rendering: pixelated; }
+
+    /* Крафт */
+    .kit-crafting-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 4px;
+      position: relative;
+      padding: 10px;
+    }
+    .kit-crafting-title {
+      position: absolute;
+      top: 5px;
+      font-size: 0.7rem;
+      color: #888;
+      font-family: 'VT323', monospace;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .kit-crafting-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      margin-top: 15px;
+    }
+    .kit-crafting-slot {
+      width: 32px; height: 32px;
+      background: #1a1a1a;
+      border: 1px solid #444;
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .kit-crafting-arrow {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      color: #555;
+      font-size: 1.2rem;
+    }
+
+    /* Инвентарь (3x9) */
+    .kit-inventory {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 4px;
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 4px;
+      padding: 4px;
+    }
+    .kit-inv-slot {
+      width: 100%;
+      aspect-ratio: 1;
+      background: #1a1a1a;
+      border: 1px solid #444;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kit-inv-slot img { width: 80%; height: 80%; object-fit: contain; image-rendering: pixelated; }
+
+    /* Нижняя часть (кнопка) */
+    .kit-bottom-bar {
+      margin-top: 10px;
+      background: #181818;
+      border: 1px solid #2a2a2a;
+      border-radius: 4px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kit-bottom-bar span {
+      font-size: 0.9rem; color: #fff; font-family: 'Press Start 2P', cursive;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .kit-bottom-bar i { color: var(--orange-main); font-size: 1.2rem; }
 
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1.5rem; overflow-y: auto; }
     .modal-overlay.active { display: flex; }
@@ -75,6 +203,7 @@
     .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: #777; font-size: 1.5rem; cursor: pointer; transition: 0.2s; }
     .modal-close:hover { color: var(--orange-main); transform: rotate(90deg); }
 
+    /* Остальные стили */
     .tierlist-wrap { background: #101010; border: 1px solid #262626; border-radius: 16px; padding: 1.5rem; margin-bottom: 3rem; }
     .tierlist-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #262626; }
     .tierlist-head h3 { font-size: 1.2rem; color: #fff; display: flex; align-items: center; gap: 10px; }
@@ -338,7 +467,6 @@
       </div>
     </div>
 
-    <!-- СТРАНИЦА КАЛЬКУЛЯТОРА С ТАБЛИЦЕЙ -->
     <div class="page" id="page-rankcalc">
       <h2 class="section-title fade-in-up"><i class="fas fa-calculator"></i> Ранг по баллам</h2>
       <div class="request-section fade-in-up" style="max-width:800px;">
@@ -505,18 +633,64 @@
     const ADMIN_PASSWORD = "RX_Admin_2025!x9#Kp7";
     const MAX_PLAYERS = 100;
     const DATA_FILE = "data.json";
-    const DISCORD_LINK = "https://discord.gg/твой_инвайт";
 
+    // --- НАСТРОЙКА КИТОВ ---
+    // Верхний ряд (основной инвентарь), Броня, Крафт (2x2)
     const PVP_MODES = [
-      { id: "duels", name: "Duels", icon: "fa-swords", kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "golden_apple", "golden_apple", null, null] },
-      { id: "crystal", name: "Crystal PvP", icon: "fa-gem", kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_sword", "end_crystal", "obsidian", "totem_of_undying", "golden_apple"] },
-      { id: "sword", name: "Sword", icon: "fa-sword", kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_sword", "golden_apple", null, null, null] },
-      { id: "axe", name: "Axe", icon: "fa-hammer", kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_axe", "shield", "golden_apple", null, null] },
-      { id: "uhc", name: "UHC", icon: "fa-heart", kit: ["iron_helmet", "iron_chestplate", "iron_leggings", "iron_boots", "iron_sword", "bow", "arrow", "golden_apple", "lava_bucket"] },
-      { id: "sumo", name: "Sumo", icon: "fa-users", kit: [null, null, null, null, "stick", null, null, null, null] },
-      { id: "nodebuff", name: "NoDebuff", icon: "fa-ban", kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "potion", null, null, null] },
-      { id: "builduhc", name: "BuildUHC", icon: "fa-cubes", kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "bow", "arrow", "golden_apple", "lava_bucket", "water_bucket"] },
-      { id: "pillars", name: "Столбы", icon: "fa-chess-rook", kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", null, null, null, null] }
+      { 
+        id: "duels", name: "Duels", icon: "fa-swords", 
+        armor: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots"],
+        craft: ["diamond", "diamond", "diamond", "diamond"],
+        inv: ["diamond_sword", "golden_apple", "golden_apple", "diamond_block", null, null, null, null, null]
+      },
+      { 
+        id: "crystal", name: "Crystal PvP", icon: "fa-gem", 
+        armor: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots"],
+        craft: ["obsidian", "obsidian", "obsidian", "obsidian"],
+        inv: ["netherite_sword", "end_crystal", "obsidian", "totem_of_undying", "golden_apple", "golden_apple", "ender_pearl", null, null]
+      },
+      { 
+        id: "sword", name: "Sword", icon: "fa-sword", 
+        armor: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots"],
+        craft: ["netherite_ingot", "netherite_ingot", "netherite_ingot", "netherite_ingot"],
+        inv: ["netherite_sword", "golden_apple", "golden_apple", "golden_apple", null, null, null, null, null]
+      },
+      { 
+        id: "axe", name: "Axe", icon: "fa-hammer", 
+        armor: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots"],
+        craft: ["stick", "netherite_ingot", "stick", "netherite_ingot"],
+        inv: ["netherite_axe", "shield", "golden_apple", "golden_apple", null, null, null, null, null]
+      },
+      { 
+        id: "uhc", name: "UHC", icon: "fa-heart", 
+        armor: ["iron_helmet", "iron_chestplate", "iron_leggings", "iron_boots"],
+        craft: ["bow", "arrow", "apple", "gold_ingot"],
+        inv: ["iron_sword", "bow", "arrow", "golden_apple", "lava_bucket", "water_bucket", "cobblestone", "cobblestone", null]
+      },
+      { 
+        id: "sumo", name: "Sumo", icon: "fa-users", 
+        armor: [null, null, null, null],
+        craft: [null, null, null, null],
+        inv: ["stick", null, null, null, null, null, null, null, null]
+      },
+      { 
+        id: "nodebuff", name: "NoDebuff", icon: "fa-ban", 
+        armor: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots"],
+        craft: ["glass_bottle", "glass_bottle", "glass_bottle", "glass_bottle"],
+        inv: ["diamond_sword", "potion", "potion", "potion", "golden_apple", null, null, null, null]
+      },
+      { 
+        id: "builduhc", name: "BuildUHC", icon: "fa-cubes", 
+        armor: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots"],
+        craft: ["bow", "arrow", "cobblestone", "cobblestone"],
+        inv: ["diamond_sword", "bow", "arrow", "golden_apple", "lava_bucket", "water_bucket", "cobblestone", "cobblestone", "cobblestone"]
+      },
+      { 
+        id: "pillars", name: "Столбы", icon: "fa-chess-rook", 
+        armor: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots"],
+        craft: ["diamond", "diamond", "diamond", "diamond"],
+        inv: ["diamond_sword", "golden_apple", "cobblestone", "cobblestone", "cobblestone", null, null, null, null]
+      }
     ];
 
     const SCOPES = {
@@ -591,26 +765,60 @@
 
     const $ = id => document.getElementById(id);
 
+    // --- РЕНДЕР КАРТОЧЕК (ТОЧНАЯ КОПИЯ ИНВЕНТАРЯ) ---
     function renderModePicker() {
       const grid = $("pvpModesGrid"); if (!grid) return;
       
       grid.innerHTML = PVP_MODES.map(m => {
-        let invHtml = '';
-        for(let i=0; i<27; i++) { // 3 ряда по 9 слотов
-          const item = m.kit[i];
+        // Слоты брони
+        let armorHtml = '';
+        for(let i=0; i<4; i++) {
+          const item = m.armor[i];
           const imgTag = item ? `<img src="https://mc-heads.net/head/${item}/64" onerror="this.src='https://mc-heads.net/head/stone/64'">` : '';
-          invHtml += `<div class="inv-slot">${imgTag}</div>`;
+          armorHtml += `<div class="kit-slot">${imgTag}</div>`;
+        }
+
+        // Слоты крафта
+        let craftHtml = '';
+        for(let i=0; i<4; i++) {
+          const item = m.craft[i];
+          const imgTag = item ? `<img src="https://mc-heads.net/head/${item}/64" onerror="this.src='https://mc-heads.net/head/stone/64'">` : '';
+          craftHtml += `<div class="kit-crafting-slot">${imgTag}</div>`;
+        }
+
+        // Слоты инвентаря (3x9)
+        let invHtml = '';
+        for(let i=0; i<27; i++) { // 3 ряда по 9
+          const item = m.inv[i];
+          const imgTag = item ? `<img src="https://mc-heads.net/head/${item}/64" onerror="this.src='https://mc-heads.net/head/stone/64'">` : '';
+          invHtml += `<div class="kit-inv-slot">${imgTag}</div>`;
         }
         
         return `
           <div class="pvp-mode-card" onclick="openModeModal('${m.id}')">
-            <div class="pvp-mode-header">
-              <div class="pvp-mode-title"><i class="fas ${m.icon}"></i> ${escapeHtml(m.name)}</div>
+            <div class="kit-top-section">
+              <div class="kit-skin">
+                <img src="https://mc-heads.net/body/MHF_Steve/128" onerror="this.src='https://mc-heads.net/head/MHF_Steve/64'">
+              </div>
+              <div class="kit-armor-column">
+                ${armorHtml}
+              </div>
+              <div class="kit-crafting-area">
+                <div class="kit-crafting-title">Crafting</div>
+                <div class="kit-crafting-grid">
+                  ${craftHtml}
+                </div>
+                <i class="fas fa-arrow-right kit-crafting-arrow"></i>
+              </div>
             </div>
-            <div class="inventory-preview">${invHtml}</div>
-            <div class="pvp-mode-footer">
-              <span>Нажми для деталей</span>
-              <i class="fab fa-discord"></i>
+            
+            <div class="kit-inventory">
+              ${invHtml}
+            </div>
+
+            <div class="kit-bottom-bar">
+              <span><i class="fas ${m.icon}"></i> ${escapeHtml(m.name)}</span>
+              <i class="fas fa-swords" style="color: #7289DA;"></i>
             </div>
           </div>
         `;
@@ -626,9 +834,9 @@
       
       let invHtml = '';
       for(let i=0; i<36; i++) {
-        const item = mode.kit[i];
+        const item = mode.inv[i];
         const imgTag = item ? `<img src="https://mc-heads.net/head/${item}/64" onerror="this.src='https://mc-heads.net/head/stone/64'" style="width:80%; height:80%; object-fit:contain; image-rendering:pixelated;">` : '';
-        invHtml += `<div class="inv-slot" style="background:#1a1a1a; border:1px solid #333; aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:4px;">${imgTag}</div>`;
+        invHtml += `<div class="kit-inv-slot" style="width:36px; height:36px;">${imgTag}</div>`;
       }
 
       modalContent.innerHTML = `
@@ -641,8 +849,7 @@
             ${invHtml}
           </div>
           <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-            <a href="${DISCORD_LINK}" target="_blank" class="btn" style="background:#7289DA; color:#fff;"><i class="fab fa-discord"></i> Discord</a>
-            <button class="btn ghost" style="border:2px solid var(--orange-main); color:var(--orange-main);" onclick="applyForMode('${mode.name}')">Подать заявку</button>
+            <button class="btn" style="background:var(--orange-main); color:#000;" onclick="applyForMode('${mode.name}')">Подать заявку</button>
           </div>
         </div>
       `;
