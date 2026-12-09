@@ -282,6 +282,48 @@
     .rules-content strong { color: #fff; }
     .rules-content .highlight { color: var(--gold); font-weight: 700; }
 
+    /* ========== СТИЛИ ДЛЯ КОМАНДЫ В ФУТЕРЕ ========== */
+    .footer-staff {
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .staff-column {
+      text-align: left;
+      min-width: 200px;
+    }
+    .staff-column h4 {
+      color: var(--orange-main);
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #333;
+      padding-bottom: 5px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .staff-member {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: #ccc;
+      transition: 0.2s;
+    }
+    .staff-member:hover { color: var(--orange-main); transform: translateX(5px); }
+    .staff-avatar {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--orange-deep);
+      background: #1a1a1a;
+    }
+    .staff-name { font-weight: 600; font-size: 0.9rem; }
+
     @media (max-width: 900px) {
       .add-form { grid-template-columns: 1fr 1fr; } 
       .add-form .btn { grid-column: span 2; }
@@ -297,6 +339,9 @@
       .hero p { font-size: 1.1rem; padding: 0.8rem 1.2rem; }
       .section-title { font-size: 1.8rem; } 
       .footer-content { flex-direction: column; }
+      .footer-staff { flex-direction: column; align-items: center; text-align: center; }
+      .staff-column { width: 100%; }
+      .staff-member { justify-content: center; }
     }
     @media (max-width: 560px) {
       .hero h1 { font-size: 2rem; } 
@@ -375,7 +420,7 @@
       <div id="pillarsListBlock"></div>
     </div>
 
-    <!-- ========== НОВАЯ СТРАНИЦА ПРАВИЛ ========== -->
+    <!-- ========== СТРАНИЦА ПРАВИЛ ========== -->
     <div class="page" id="page-rules">
       <h2 class="section-title"><i class="fas fa-scroll"></i> Правила и регламент</h2>
       
@@ -485,7 +530,11 @@
     </div>
   </div>
 
+  <!-- ========== ФУТЕР С КОМАНДОЙ ========== -->
   <footer>
+    <div class="footer-staff" id="footerStaff">
+      <!-- Блок рендерится через JS -->
+    </div>
     <div class="footer-content">
       <div class="footer-logo"><span class="orange">RX</span> <span style="color:#fff;">TIER</span></div>
       <div class="footer-links">
@@ -513,9 +562,13 @@
       <div class="admin-panel" id="adminPanel">
         <h2><i class="fas fa-tools"></i> Панель управления</h2>
         <p class="subtitle">Игроки — в data.json. Заявки — в GitHub Issues.</p>
+        
         <div class="admin-tabs" id="adminTabs">
           <button class="admin-tab active" data-tab="players"><i class="fas fa-users"></i> Игроки</button>
+          <button class="admin-tab" data-tab="staff"><i class="fas fa-user-shield"></i> Команда</button>
         </div>
+
+        <!-- Вкладка игроков -->
         <div id="tabPlayers">
           <div class="admin-tabs" style="border-bottom:none; margin-bottom:1rem; padding-bottom:0;">
             <button class="admin-tab active" data-scope="pvp"><i class="fas fa-swords"></i> PvP</button>
@@ -549,6 +602,25 @@
           </div>
           <div class="player-list" id="playerList"></div>
         </div>
+
+        <!-- Вкладка команды -->
+        <div id="tabStaff" style="display:none;">
+          <div class="scope-header">
+            <h3><i class="fas fa-user-shield"></i> Управление командой</h3>
+          </div>
+          <div class="add-form" style="grid-template-columns: 1fr 1fr 1.5fr 1fr auto;">
+            <input type="text" id="staffName" placeholder="Ник" maxlength="32">
+            <select id="staffRole">
+              <option value="admins">Администратор</option>
+              <option value="moderators">Модератор</option>
+            </select>
+            <input type="text" id="staffAvatar" placeholder="Ссылка на аватар (URL)">
+            <input type="text" id="staffLink" placeholder="Ссылка на профиль (TG/Discord)">
+            <button class="btn" id="addStaffBtn"><i class="fas fa-plus"></i> Добавить</button>
+          </div>
+          <div class="player-list" id="staffList"></div>
+        </div>
+
         <div style="margin-top: 1.5rem; display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: flex-end;">
           <a class="btn ghost small" id="openIssuesBtn" href="#" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Открыть Issues</a>
           <button class="btn ghost small" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
@@ -689,10 +761,11 @@
       };
     }
 
-    const defaultData = { players: { pvp: [], speedrun: [], pillars: [] } };
+    const defaultData = { players: { pvp: [], speedrun: [], pillars: [] }, staff: { admins: [], moderators: [] } };
 
     let data = JSON.parse(JSON.stringify(defaultData));
     let players = data.players;
+    let staff = data.staff;
     let currentScope = "pvp";
     let isLoggedIn = false;
     let editingIndex = -1;
@@ -733,6 +806,9 @@
       Object.keys(SCOPES).forEach(k => {
         players[k] = (players[k] || []).map(normalizePlayer);
       });
+      if (!staff) staff = { admins: [], moderators: [] };
+      if (!Array.isArray(staff.admins)) staff.admins = [];
+      if (!Array.isArray(staff.moderators)) staff.moderators = [];
     }
 
     async function loadPublicData() {
@@ -740,11 +816,14 @@
         const res = await fetch(DATA_FILE + "?t=" + Date.now());
         if (!res.ok) throw new Error("no file");
         const json = await res.json();
-        data = { players: { pvp: [], speedrun: [], pillars: [] } };
+        data = JSON.parse(JSON.stringify(defaultData));
         if (json.players) Object.keys(SCOPES).forEach(k => {
           data.players[k] = Array.isArray(json.players[k]) ? json.players[k] : [];
         });
+        if (json.staff) data.staff = json.staff;
+        
         players = data.players;
+        staff = data.staff;
         normalizeAll();
         setDataStatus("ok", "data.json загружен");
       } catch (e) {
@@ -759,7 +838,7 @@
     }
 
     async function pushToGitHub() {
-      if (!ghToken || !ghRepo) { showToast("Нет токена — игрок не сохранён", "fa-exclamation-triangle"); return false; }
+      if (!ghToken || !ghRepo) { showToast("Нет токена — данные не сохранены", "fa-exclamation-triangle"); return false; }
       try {
         if (!dataSha) { const f = await ghGetFile(); dataSha = f.sha; }
         dataSha = await ghPutFile(data, dataSha);
@@ -790,11 +869,14 @@
     const loginScreen = $("loginScreen"), adminPanel = $("adminPanel");
     const adminPass = $("adminPassword"), loginBtn = $("loginBtn"), loginError = $("loginError");
     const ghTokenInput = $("githubToken"), ghRepoInput = $("githubRepo");
-    const adminTabs = $("adminTabs"), tabPlayers = $("tabPlayers");
+    const adminTabs = $("adminTabs");
+    const tabPlayers = $("tabPlayers"), tabStaff = $("tabStaff");
     const scopeTitle = $("scopeTitle"), scopeCount = $("scopeCount"), playerList = $("playerList");
     const newName = $("newName"), newRegion = $("newRegion"), newTotalRank = $("newTotalRank"), newPoints = $("newPoints"), newSkin = $("newSkin");
     const addPlayerBtn = $("addPlayerBtn");
-    const logoutBtn = $("logoutBtn"), publicLists = $("publicLists");
+    const staffName = $("staffName"), staffRole = $("staffRole"), staffAvatar = $("staffAvatar"), staffLink = $("staffLink");
+    const addStaffBtn = $("addStaffBtn"), staffList = $("staffList");
+    const logoutBtn = $("logoutBtn"), publicLists = $("publicLists"), footerStaff = $("footerStaff");
     const toast = $("toast");
 
     function skinUrl(player) {
@@ -958,6 +1040,66 @@
       publicLists.innerHTML = html;
     }
 
+    function renderFooterStaff() {
+      if (!footerStaff) return;
+      let html = "";
+      
+      const renderList = (title, icon, members) => {
+        if (!members || members.length === 0) return "";
+        return `
+          <div class="staff-column">
+            <h4><i class="fas ${icon}"></i> ${title}</h4>
+            ${members.map(m => `
+              <a href="${escapeAttr(m.link || '#')}" target="_blank" class="staff-member">
+                <img src="${escapeAttr(m.avatar || 'https://mc-heads.net/head/' + encodeURIComponent(m.name) + '/64')}" class="staff-avatar" alt="${escapeAttr(m.name)}">
+                <span class="staff-name">${escapeHtml(m.name)}</span>
+              </a>
+            `).join("")}
+          </div>
+        `;
+      };
+
+      html += renderList("Администраторы", "fa-user-shield", staff.admins);
+      html += renderList("Модераторы", "fa-shield-alt", staff.moderators);
+      
+      footerStaff.innerHTML = html;
+    }
+
+    function renderStaffList() {
+      if (!staffList) return;
+      let html = "";
+      
+      const renderAdminList = (list, roleKey) => {
+        return list.map((m, idx) => `
+          <div class="player-row" data-role="${roleKey}" data-index="${idx}" style="grid-template-columns: 44px 1fr 44px;">
+            <div class="avatar"><img src="${escapeAttr(m.avatar || 'https://mc-heads.net/head/' + encodeURIComponent(m.name) + '/64')}" alt=""></div>
+            <div class="p-name">
+              <div class="p-name-row">${escapeHtml(m.name)} ${roleKey === 'admins' ? '<span class="pc-region region-EU">ADMIN</span>' : '<span class="pc-region region-NA">MOD</span>'}</div>
+              <div class="p-name-row" style="font-size:0.8rem; color:#888;">${escapeHtml(m.link || 'Нет ссылки')}</div>
+            </div>
+            <div class="p-edit">
+              <button class="btn danger small" data-del-staff="${roleKey}-${idx}"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+        `).join("");
+      };
+
+      html += renderAdminList(staff.admins, "admins");
+      html += renderAdminList(staff.moderators, "moderators");
+      
+      staffList.innerHTML = html || `<div class="empty-state"><i class="fas fa-user-shield"></i>Команда пуста.</div>`;
+      
+      staffList.querySelectorAll("[data-del-staff]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const [role, idxStr] = btn.dataset.delStaff.split("-");
+          const idx = parseInt(idxStr, 10);
+          if (!confirm(`Удалить «${staff[role][idx].name}» из команды?`)) return;
+          staff[role].splice(idx, 1);
+          data.staff = staff; await pushToGitHub(); refreshAll();
+        });
+      });
+    }
+
     function openModal() {
       adminModal.classList.add("active");
       document.body.style.overflow = "hidden";
@@ -978,6 +1120,7 @@
       loginScreen.style.display = "none";
       adminPanel.classList.add("active");
       renderAdminList();
+      renderStaffList();
       const btn = $("openIssuesBtn");
       if (btn) {
         const r = (ghRepo && ghRepo.includes("/")) ? ghRepo : REPO;
@@ -1012,8 +1155,10 @@
         const f = await ghGetFile();
         data = f.content; dataSha = f.sha;
         if (!data.players) data.players = { pvp: [], speedrun: [], pillars: [] };
+        if (!data.staff) data.staff = { admins: [], moderators: [] };
         Object.keys(SCOPES).forEach(k => { if (!Array.isArray(data.players[k])) data.players[k] = []; });
         players = data.players;
+        staff = data.staff;
         normalizeAll();
         isLoggedIn = true; loginError.textContent = ""; adminPass.value = "";
         refreshAll(); showPanel();
@@ -1024,6 +1169,24 @@
     adminPass.addEventListener("keydown", e => { if (e.key === "Enter") tryLogin(); });
     logoutBtn.addEventListener("click", () => { isLoggedIn = false; ghToken = ""; ghRepo = ""; dataSha = null; closeModal(); });
 
+    // Обработчики для вкладок админки
+    document.querySelectorAll("#adminTabs .admin-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+        document.querySelectorAll("#adminTabs .admin-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        
+        if (target === "players") {
+          tabPlayers.style.display = "block";
+          tabStaff.style.display = "none";
+        } else {
+          tabPlayers.style.display = "none";
+          tabStaff.style.display = "block";
+          renderStaffList();
+        }
+      });
+    });
+
     document.querySelectorAll("#tabPlayers .admin-tab").forEach(tab => {
       tab.addEventListener("click", () => {
         currentScope = tab.dataset.scope; editingIndex = -1;
@@ -1032,6 +1195,7 @@
       });
     });
 
+    // Обработчики для игроков
     function renderAdminList() {
       const scope = SCOPES[currentScope];
       scopeTitle.innerHTML = `<i class="fas ${scope.icon}"></i> ${scope.name} — игроки`;
@@ -1122,6 +1286,23 @@
     addPlayerBtn.addEventListener("click", addOrSavePlayer);
     [newName, newRegion, newTotalRank, newPoints, newSkin].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") addOrSavePlayer(); }));
 
+    // Обработчик добавления члена команды
+    async function addStaffMember() {
+      const name = staffName.value.trim();
+      if (!name) { alert("Введите ник."); staffName.focus(); return; }
+      const role = staffRole.value;
+      const avatar = staffAvatar.value.trim() || `https://mc-heads.net/head/${encodeURIComponent(name)}/64`;
+      const link = staffLink.value.trim();
+      
+      staff[role].push({ name, avatar, link });
+      data.staff = staff;
+      await pushToGitHub(); refreshAll();
+      showToast(`«${name}» добавлен в команду`, "fa-user-shield");
+      staffName.value = ""; staffAvatar.value = ""; staffLink.value = "";
+    }
+    addStaffBtn.addEventListener("click", addStaffMember);
+    [staffName, staffAvatar, staffLink].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") addStaffMember(); }));
+
     function fillRequestModes() {
       $("reqMode").innerHTML = PVP_MODES.map(m => `<option value="${escapeAttr(m.name)}">${escapeHtml(m.name)}</option>`).join("") + `<option value="Любой">Любой</option>`;
     }
@@ -1142,10 +1323,25 @@
       return String(str).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
+    function modeIconsHtml(p) {
+      const ranks = p.pvpRanks || {};
+      return PVP_MODES.map(m => {
+        const rank = ranks[m.id];
+        if (!rank) {
+          return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: нет ранга" style="opacity:0.3;"><i class="fas ${m.icon}"></i></span>`;
+        }
+        return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: ${escapeAttr(rank)}"><i class="fas ${m.icon}"></i> ${escapeHtml(rank)}</span>`;
+      }).join("");
+    }
+
     function refreshAll() {
       renderAllScopeLists();
       renderPublicLists();
-      if (isLoggedIn) renderAdminList();
+      renderFooterStaff();
+      if (isLoggedIn) {
+        renderAdminList();
+        renderStaffList();
+      }
     }
 
     renderPvpModes();
