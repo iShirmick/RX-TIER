@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RX TIER · PvP & Speedrun</title>
-  <!-- Подключаем Minecraft-шрифты -->
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -20,70 +19,55 @@
     ::-webkit-scrollbar-thumb { background: var(--orange-main); border-radius: 8px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--orange-bright); }
     
-    /* Применяем шрифты */
     body { background-color: #0b0b0b; font-family: 'VT323', monospace; color: #e0e0e0; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; font-size: 1.2rem; }
-    h1, h2, h3, h4, .logo, .section-title, .mode-title, .btn { font-family: 'Press Start 2P', cursive; text-transform: uppercase; }
+    h1, h2, h3, h4, .logo, .section-title, .mode-title, .btn, .field-label, nav a, .tierlist-head h3, .pc-name, .pc-place { font-family: 'Press Start 2P', cursive; text-transform: uppercase; }
     
-    /* --- АНИМАЦИЯ ВСТУПЛЕНИЯ --- */
-    .intro-overlay {
-      position: fixed; inset: 0; background: #080808; z-index: 9999;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transition: opacity 1s cubic-bezier(0.19, 1, 0.22, 1), visibility 1s;
-    }
+    .intro-overlay { position: fixed; inset: 0; background: #080808; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 1s cubic-bezier(0.19, 1, 0.22, 1), visibility 1s; }
     .intro-overlay.hidden { opacity: 0; visibility: hidden; }
-    .intro-logo {
-      font-size: 4rem; font-weight: 900; letter-spacing: 10px; color: #fff;
-      opacity: 0; transform: translateY(30px);
-      animation: introLogoAnim 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards 0.2s;
-    }
+    .intro-logo { font-size: 4rem; font-weight: 900; letter-spacing: 10px; color: #fff; opacity: 0; transform: translateY(30px); animation: introLogoAnim 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards 0.2s; }
     .intro-logo span { color: var(--orange-main); text-shadow: 0 0 30px rgba(255,140,26,0.8); }
-    .intro-text {
-      color: #888; font-size: 1.2rem; margin-top: 10px; letter-spacing: 5px;
-      opacity: 0; animation: introTextAnim 1s ease forwards 1s;
-    }
+    .intro-text { color: #888; font-size: 1.2rem; margin-top: 10px; letter-spacing: 5px; opacity: 0; animation: introTextAnim 1s ease forwards 1s; }
     @keyframes introLogoAnim { to { opacity: 1; transform: translateY(0); } }
     @keyframes introTextAnim { to { opacity: 1; } }
 
     .fade-in-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
     .fade-in-up.visible { opacity: 1; transform: translateY(0); }
 
-    header { background: linear-gradient(145deg, #0f0f0f, #080808); border-bottom: 2px solid var(--orange-main); box-shadow: 0 0 25px rgba(255,140,26,0.2); padding: 1rem 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+    header { background: linear-gradient(145deg, #0f0f0f, #080808); border-bottom: 2px solid var(--orange-main); box-shadow: 0 0 25px rgba(255,140,26,0.2); padding: 1.2rem 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
     .logo { display: flex; align-items: center; gap: 10px; font-size: 1.8rem; font-weight: 800; letter-spacing: 2px; cursor: pointer; color: #fff; }
     .logo span:first-child { color: var(--orange-main); text-shadow: 0 0 10px rgba(255,140,26,0.6); }
     .logo span:last-child { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,0.3); }
     .logo i { color: var(--orange-main); font-size: 1.8rem; }
     nav { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
-    nav a { color: #e0e0e0; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; display: flex; align-items: center; gap: 6px; cursor: pointer; font-family: 'Press Start 2P', cursive; }
+    nav a { color: #e0e0e0; text-decoration: none; font-weight: 600; font-size: 0.85rem; padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; display: flex; align-items: center; gap: 6px; cursor: pointer; }
     nav a i { color: var(--orange-main); font-size: 0.9rem; }
     nav a:hover { color: var(--orange-main); border-bottom-color: var(--orange-main); transform: translateY(-2px); }
     nav a.active { color: var(--orange-main); border-bottom-color: var(--orange-main); }
 
-    .hero { background: radial-gradient(circle at 30% 30%, #1f1a14, #030303); padding: 4rem 2rem; text-align: center; border-bottom: 1px solid #2b1f0f; position: relative; overflow: hidden; }
-    .hero h1 { font-size: 3rem; font-weight: 900; letter-spacing: 4px; background: linear-gradient(135deg, #ffb86b, #ff8c1a, #cc5500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 30px rgba(255,140,26,0.5); margin-bottom: 1rem; }
+    .hero { background: radial-gradient(circle at 30% 30%, #1f1a14, #030303); padding: 5rem 2rem 4rem; text-align: center; border-bottom: 1px solid #2b1f0f; position: relative; overflow: hidden; }
+    .hero h1 { font-size: 3.5rem; font-weight: 900; letter-spacing: 4px; background: linear-gradient(135deg, #ffb86b, #ff8c1a, #cc5500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 30px rgba(255,140,26,0.5); margin-bottom: 1rem; }
     .hero p.lead { font-size: 1.3rem; color: #e0e0e0; max-width: 800px; margin: 0 auto 1.5rem; font-weight: 500; font-family: 'VT323', monospace; text-transform: none; letter-spacing: 0; }
-    
-    .container { max-width: 1400px; margin: 0 auto; padding: 2rem 2rem; flex: 1; width: 100%; }
-    .section-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem; display: flex; align-items: center; gap: 15px; color: #fff; border-right: 6px solid var(--orange-main); padding-right: 20px; justify-content: flex-start; }
-    .section-title i { color: var(--orange-main); font-size: 1.5rem; order: -1; }
 
-    /* --- КАРТОЧКИ КИТОВ --- */
+    .container { max-width: 1400px; margin: 0 auto; padding: 3rem 2rem; flex: 1; width: 100%; }
+    .section-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 2rem; display: flex; align-items: center; gap: 15px; color: #fff; border-right: 6px solid var(--orange-main); padding-right: 20px; justify-content: flex-start; }
+    .section-title i { color: var(--orange-main); font-size: 1.8rem; order: -1; }
+
     .pvp-modes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
     .pvp-mode-card { background: #121212; border: 1px solid #2a2a2a; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; cursor: pointer; display: flex; flex-direction: column; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
     .pvp-mode-card:hover { border-color: var(--orange-main); transform: translateY(-5px); box-shadow: 0 10px 25px rgba(255,140,26,0.2); }
     .pvp-mode-header { padding: 1rem; background: #181818; border-bottom: 1px solid #2a2a2a; display: flex; align-items: center; justify-content: space-between; }
-    .pvp-mode-title { font-size: 1rem; color: #fff; display: flex; align-items: center; gap: 10px; font-family: 'Press Start 2P', cursive; }
+    .pvp-mode-title { font-size: 1rem; color: #fff; display: flex; align-items: center; gap: 10px; }
     .pvp-mode-title i { color: var(--orange-main); }
 
     .inventory-preview { padding: 10px; display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; background: #101010; border-bottom: 1px solid #2a2a2a; }
     .inv-slot { aspect-ratio: 1; background: #1a1a1a; border: 1px solid #333; border-radius: 4px; display: flex; align-items: center; justify-content: center; position: relative; }
-    .inv-slot img { width: 80%; height: 80%; object-fit: contain; image-rendering: pixelated; }
+    .inv-slot img { width: 75%; height: 75%; object-fit: contain; image-rendering: pixelated; }
 
     .pvp-mode-footer { padding: 0.8rem 1rem; display: flex; justify-content: space-between; align-items: center; margin-top: auto; background: #0d0d0d; }
     .pvp-mode-footer span { font-size: 0.9rem; color: #777; font-family: 'VT323', monospace; text-transform: none; letter-spacing: 0; }
     .pvp-mode-footer i { color: #7289DA; font-size: 1.2rem; transition: 0.2s; }
     .pvp-mode-card:hover .pvp-mode-footer i { transform: scale(1.2); text-shadow: 0 0 10px #7289DA; }
 
-    /* Модальное окно */
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1.5rem; overflow-y: auto; }
     .modal-overlay.active { display: flex; }
     .modal { background: #0f0f0f; border: 2px solid var(--orange-main); border-radius: 16px; width: 100%; max-width: 800px; padding: 2.5rem 2rem; position: relative; box-shadow: 0 0 50px rgba(255,140,26,0.2); max-height: 92vh; overflow-y: auto; animation: modalIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -91,12 +75,11 @@
     .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: #777; font-size: 1.5rem; cursor: pointer; transition: 0.2s; }
     .modal-close:hover { color: var(--orange-main); transform: rotate(90deg); }
 
-    /* Остальное (тир-лист, админка и т.д.) */
     .tierlist-wrap { background: #101010; border: 1px solid #262626; border-radius: 16px; padding: 1.5rem; margin-bottom: 3rem; }
     .tierlist-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #262626; }
-    .tierlist-head h3 { font-size: 1.2rem; color: #fff; display: flex; align-items: center; gap: 10px; font-family: 'Press Start 2P', cursive; }
+    .tierlist-head h3 { font-size: 1.2rem; color: #fff; display: flex; align-items: center; gap: 10px; }
     .tierlist-head h3 i { color: var(--orange-main); }
-    .tierlist-count { color: var(--orange-main); font-weight: 600; font-size: 0.9rem; background: #1e1e1e; padding: 0.3rem 0.9rem; border-radius: 20px; border: 1px solid var(--orange-deep); font-family: 'VT323', monospace; text-transform: none; }
+    .tierlist-count { color: var(--orange-main); font-weight: 600; font-size: 1rem; background: #1e1e1e; padding: 0.3rem 0.9rem; border-radius: 20px; border: 1px solid var(--orange-deep); font-family: 'VT323', monospace; text-transform: none; }
 
     .player-card-row { display: flex; align-items: center; gap: 15px; background: #141414; border: 1px solid #262626; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; transition: 0.2s; position: relative; }
     .player-card-row:hover { border-color: var(--orange-deep); background: #181818; }
@@ -104,7 +87,7 @@
     .player-card-row.top2 { background: linear-gradient(90deg, rgba(200,200,200,0.05), transparent); }
     .player-card-row.top3 { background: linear-gradient(90deg, rgba(205,127,50,0.05), transparent); }
 
-    .pc-place { font-size: 1.5rem; font-weight: 900; color: var(--orange-main); min-width: 30px; text-align: center; font-family: 'Press Start 2P', cursive; }
+    .pc-place { font-size: 1.5rem; font-weight: 900; color: var(--orange-main); min-width: 30px; text-align: center; }
     .pc-place.gold { color: var(--gold); }
     .pc-place.silver { color: #ddd; }
     .pc-place.bronze { color: #e0a060; }
@@ -112,8 +95,8 @@
     .pc-avatar { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; border: 1px solid var(--orange-deep); background: #1a1a1a; image-rendering: pixelated; }
     .pc-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
     .pc-name-row { display: flex; align-items: center; gap: 10px; }
-    .pc-name { font-size: 1.1rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; font-family: 'Press Start 2P', cursive; }
-    .pc-region { font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px; font-family: 'Press Start 2P', cursive; }
+    .pc-name { font-size: 1rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .pc-region { font-size: 0.6rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px; }
     .region-NA { background: var(--na-color); color: #fff; }
     .region-EU { background: var(--eu-color); color: #000; }
     .region-ME { background: var(--me-color); color: #000; }
@@ -133,32 +116,62 @@
     .request-section { background: #101010; border: 1px solid #262626; border-radius: 20px; padding: 2rem; margin-bottom: 3rem; }
     .request-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; max-width: 800px; }
     .request-grid .full { grid-column: 1 / -1; }
-    .field-label { display: block; color: #bbb; font-size: 0.9rem; margin-bottom: 0.4rem; font-weight: 600; font-family: 'Press Start 2P', cursive; text-transform: uppercase; }
-    .request-grid input, .request-grid select, .request-grid textarea { background: #0d0d0d; border: 1px solid #333; border-radius: 8px; padding: 0.85rem 1rem; color: #fff; font-size: 1rem; outline: none; transition: 0.2s; width: 100%; font-family: 'VT323', monospace; }
+    .field-label { display: block; color: #bbb; font-size: 0.8rem; margin-bottom: 0.4rem; font-weight: 600; }
+    .request-grid input, .request-grid select, .request-grid textarea { background: #0d0d0d; border: 1px solid #333; border-radius: 8px; padding: 0.85rem 1rem; color: #fff; font-size: 1.1rem; outline: none; transition: 0.2s; width: 100%; font-family: 'VT323', monospace; }
     .request-grid input:focus, .request-grid select:focus, .request-grid textarea:focus { border-color: var(--orange-main); box-shadow: 0 0 0 2px rgba(255,140,26,0.2); }
     .request-grid textarea { resize: vertical; min-height: 90px; }
-    .btn { background: var(--orange-main); color: #0a0a0a; border: none; border-radius: 8px; padding: 1rem 1.5rem; font-size: 0.9rem; font-weight: 800; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn { background: var(--orange-main); color: #0a0a0a; border: none; border-radius: 8px; padding: 1rem 1.5rem; font-size: 0.85rem; font-weight: 800; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     .btn:hover { background: var(--orange-bright); box-shadow: 0 0 20px rgba(255,140,26,0.4); transform: translateY(-2px); }
     .btn.ghost { background: transparent; border: 1px solid #444; color: #ccc; }
     .btn.ghost:hover { border-color: var(--orange-main); color: var(--orange-main); box-shadow: none; }
     
     footer { background: #080808; border-top: 2px solid var(--orange-deep); padding: 2rem; text-align: center; margin-top: auto; }
     .footer-content { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; }
-    .footer-logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; font-family: 'Press Start 2P', cursive; }
+    .footer-logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; }
     .footer-logo .orange { color: var(--orange-main); }
     .footer-links { display: flex; gap: 1.5rem; }
     .footer-links a { color: #9a9a9a; text-decoration: none; transition: 0.2s; font-weight: 500; display: flex; align-items: center; gap: 6px; font-family: 'VT323', monospace; text-transform: none; font-size: 1.1rem; }
     .footer-links a:hover { color: var(--orange-main); }
-    .copyright { color: #555; font-size: 0.9rem; margin-top: 1.5rem; border-top: 1px solid #1e1e1e; padding-top: 1rem; font-family: 'VT323', monospace; text-transform: none; }
+    .copyright { color: #555; font-size: 1rem; margin-top: 1.5rem; border-top: 1px solid #1e1e1e; padding-top: 1rem; font-family: 'VT323', monospace; text-transform: none; }
+
+    .rules-content { background: #101010; border: 1px solid #262626; border-radius: 16px; padding: 2rem; max-width: 900px; }
+    .rules-content h3 { color: var(--orange-main); font-size: 1rem; margin-top: 1.5rem; margin-bottom: 1rem; }
+    .rules-content p { margin-bottom: 1rem; color: #b0b0b0; font-size: 1.1rem; font-family: 'VT323', monospace; text-transform: none; letter-spacing: 0; }
+    .rules-content ul { margin-left: 1.5rem; margin-bottom: 1.5rem; color: #b0b0b0; font-family: 'VT323', monospace; text-transform: none; letter-spacing: 0; font-size: 1.1rem; }
+    .rules-content li { margin-bottom: 0.5rem; }
+    .rules-content strong { color: #fff; }
+    .rules-content .highlight { color: var(--gold); font-weight: 700; }
+
+    .footer-staff { max-width: 1200px; margin: 0 auto 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
+    .staff-column { text-align: left; min-width: 200px; }
+    .staff-column h4 { color: var(--orange-main); font-size: 0.8rem; margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+    .staff-member { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; text-decoration: none; color: #ccc; transition: 0.2s; }
+    .staff-member:hover { color: var(--orange-main); transform: translateX(5px); }
+    .staff-avatar { width: 30px; height: 30px; border-radius: 4px; object-fit: cover; border: 1px solid var(--orange-deep); background: #1a1a1a; }
+    .staff-name { font-weight: 600; font-size: 1.1rem; font-family: 'VT323', monospace; text-transform: none; letter-spacing: 0; }
+
+    .faq-section { max-width: 900px; margin: 0 auto 4rem; padding: 0 1rem; text-align: left; }
+    .faq-section h2 { color: #fff; font-size: 1.2rem; margin-bottom: 1.5rem; border-left: 4px solid var(--orange-main); padding-left: 10px; }
+    .faq-item { background: #101010; border: 1px solid #262626; border-radius: 8px; margin-bottom: 10px; padding: 15px; transition: 0.2s; }
+    .faq-item:hover { border-color: var(--orange-deep); }
+    .faq-item h4 { color: var(--orange-main); font-size: 0.9rem; margin-bottom: 5px; }
+    .faq-item p { color: #a0a0a0; font-size: 1.1rem; margin: 0; font-family: 'VT323', monospace; text-transform: none; letter-spacing: 0; }
+
+    .tg-ad-widget { position: fixed; bottom: 25px; right: 25px; width: 320px; background: #101010; border: 2px solid var(--orange-main); border-radius: 16px; z-index: 999; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+    .tg-ad-header { background: linear-gradient(135deg, var(--orange-main), var(--orange-bright)); padding: 0.8rem 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .tg-ad-header .tg-title { font-weight: 800; color: #0a0a0a; font-size: 0.8rem; display: flex; align-items: center; gap: 8px; }
+    .tg-ad-close { background: rgba(0,0,0,0.2); border: none; color: #0a0a0a; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .tg-ad-body { padding: 1rem; max-height: 200px; overflow-y: auto; }
+    .tg-news-item { display: flex; gap: 10px; margin-bottom: 12px; font-size: 1.1rem; font-family: 'VT323', monospace; text-transform: none; letter-spacing: 0; }
+    .tg-news-item i { color: var(--orange-main); margin-top: 3px; }
+    .tg-ad-footer { padding: 0.8rem 1rem; background: #0a0a0a; border-top: 1px solid #222; text-align: center; }
+    .tg-ad-footer a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--orange-main); color: #000; text-decoration: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; width: 100%; font-family: 'Press Start 2P', cursive; }
 
     .page { display: none; }
     .page.active { display: block; animation: fadeIn 0.4s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    
-    /* Адаптивность */
-    @media (max-width: 900px) {
-      .request-grid { grid-template-columns: 1fr; }
-    }
+
+    @media (max-width: 900px) { .request-grid { grid-template-columns: 1fr; } }
     @media (max-width: 800px) {
       header { flex-direction: column; gap: 1rem; padding: 1rem; }
       nav { justify-content: center; gap: 1rem; }
@@ -180,15 +193,13 @@
 </head>
 <body>
 
-  <!-- АНИМАЦИЯ ВСТУПЛЕНИЯ -->
   <div class="intro-overlay" id="introOverlay">
     <div class="intro-logo">RX <span>TIER</span></div>
     <div class="intro-text">PvP & SPEEDRUN</div>
   </div>
 
   <header>
-    <div class="logo" onclick="navigate('home')" role="button" tabindex="0" title="На главную"
-         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('home');}">
+    <div class="logo" onclick="navigate('home')" role="button" tabindex="0" title="На главную">
       <i class="fas fa-cube"></i><span>RX</span><span>TIER</span>
     </div>
     <nav>
@@ -207,36 +218,35 @@
     <h1 class="fade-in-up">RX TIER</h1>
     <p class="lead fade-in-up">Твой путь к вершине PvP и скоростного прохождения Minecraft. Оранжевый драйв, максимум скорости.</p>
     
-    <div class="badge-container fade-in-up" style="display:flex; justify-content:center; gap:1rem; margin-bottom:2rem;">
+    <div class="badge-container fade-in-up" style="display:flex; justify-content:center; gap:1rem; margin-bottom:2rem; flex-wrap:wrap;">
       <a href="#request" onclick="navigate('request')" class="btn"><i class="fas fa-paper-plane"></i> Оставить заявку</a>
       <a href="#rules" onclick="navigate('rules')" class="btn ghost"><i class="fas fa-scroll"></i> Читать правила</a>
     </div>
 
-    <div class="faq-section fade-in-up" style="max-width:900px; margin: 0 auto; text-align:left;">
-      <h2 style="color:#fff; font-size:1.2rem; margin-bottom:1rem; border-left:4px solid var(--orange-main); padding-left:10px; font-family:'Press Start 2P', cursive;">FAQ</h2>
+    <div class="faq-section fade-in-up">
+      <h2><i class="fas fa-question-circle" style="color:var(--orange-main); margin-right:10px;"></i> FAQ</h2>
       
-      <div class="faq-item" style="background:#101010; border:1px solid #262626; border-radius:8px; margin-bottom:10px; padding:15px;">
-        <h4 style="color:var(--orange-main); font-size:0.9rem; margin-bottom:5px; font-family:'Press Start 2P', cursive;">— Как попасть в тир-лист?</h4>
-        <p style="color:#a0a0a0; font-size:1.1rem; margin:0; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Нужно подать заявку (вкладка «Заявки»), указав свой ник и Discord. Судья свяжется с тобой и назначит время проверки.</p>
+      <div class="faq-item">
+        <h4>— Как попасть в тир-лист?</h4>
+        <p>Нужно подать заявку (вкладка «Заявки»), указав свой ник и Discord. Судья свяжется с тобой и назначит время проверки.</p>
       </div>
       
-      <div class="faq-item" style="background:#101010; border:1px solid #262626; border-radius:8px; margin-bottom:10px; padding:15px;">
-        <h4 style="color:var(--orange-main); font-size:0.9rem; margin-bottom:5px; font-family:'Press Start 2P', cursive;">— Какие читы запрещены?</h4>
-        <p style="color:#a0a0a0; font-size:1.1rem; margin:0; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Любые: KillAura, Fly, X-Ray, Autoclicker, Anti-KB и т.д. Использование читов = вечный бан без права восстановления.</p>
+      <div class="faq-item">
+        <h4>— Какие читы запрещены?</h4>
+        <p>Любые: KillAura, Fly, X-Ray, Autoclicker, Anti-KB и т.д. Использование читов = вечный бан без права восстановления.</p>
       </div>
       
-      <div class="faq-item" style="background:#101010; border:1px solid #262626; border-radius:8px; margin-bottom:10px; padding:15px;">
-        <h4 style="color:var(--orange-main); font-size:0.9rem; margin-bottom:5px; font-family:'Press Start 2P', cursive;">— Как проходит оценка боя?</h4>
-        <p style="color:#a0a0a0; font-size:1.1rem; margin:0; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Матч проходит в формате Bo3 (до 2 побед). За победу с сухим счётом (2:0) дают 15 баллов, при счёте 2:1 — 10 баллов.</p>
+      <div class="faq-item">
+        <h4>— Как проходит оценка боя?</h4>
+        <p>Матч проходит в формате Bo3 (до 2 побед). За победу с сухим счётом (2:0) дают 15 баллов, при счёте 2:1 — 10 баллов.</p>
       </div>
     </div>
   </section>
 
   <div class="container">
-    <!-- СТРАНИЦА PVP -->
     <div class="page" id="page-pvp">
       <h2 class="section-title fade-in-up"><i class="fas fa-swords"></i> Выбери свой гейммод</h2>
-      <p class="fade-in-up" style="color:#999; margin-bottom: 2rem; font-size: 1.1rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Выбери режим(ы), в которых хочешь пройти проверку. При клике на карточку откроется подробная информация и Discord.</p>
+      <p class="fade-in-up" style="color:#999; margin-bottom: 2rem; font-size: 1.2rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Выбери режим(ы), в которых хочешь пройти проверку. При клике на карточку откроется подробная информация и Discord.</p>
       
       <div class="pvp-modes-grid fade-in-up" id="pvpModesGrid">
         <!-- Сетка генерируется через JS -->
@@ -246,35 +256,93 @@
       <div id="pvpListBlock" class="fade-in-up"></div>
     </div>
 
-    <!-- ОСТАЛЬНЫЕ СТРАНИЦЫ -->
     <div class="page" id="page-speedrun">
       <h2 class="section-title fade-in-up"><i class="fas fa-bolt"></i> Спидран — тир-лист</h2>
+      <div class="grid fade-in-up">
+        <div class="pvp-mode-card" style="padding: 1.5rem;">
+            <h3 style="color:#fff; font-size: 1rem; margin-bottom: 10px;"><i class="fas fa-stopwatch" style="color:var(--orange-main);"></i> Any%</h3>
+            <p style="color:#a0a0a0; font-family:'VT323', monospace; text-transform:none; letter-spacing:0; font-size:1.1rem;">Классический спидран до дракона. Любые баги, глитчи и сиды разрешены.</p>
+        </div>
+        <div class="pvp-mode-card" style="padding: 1.5rem;">
+            <h3 style="color:#fff; font-size: 1rem; margin-bottom: 10px;"><i class="fas fa-dragon" style="color:var(--orange-main);"></i> Random Seed</h3>
+            <p style="color:#a0a0a0; font-family:'VT323', monospace; text-transform:none; letter-spacing:0; font-size:1.1rem;">Случайный сид, без рестартов. Испытание адаптивности и знаний механик.</p>
+        </div>
+        <div class="pvp-mode-card" style="padding: 1.5rem;">
+            <h3 style="color:#fff; font-size: 1rem; margin-bottom: 10px;"><i class="fas fa-gem" style="color:var(--orange-main);"></i> Glitchless</h3>
+            <p style="color:#a0a0a0; font-family:'VT323', monospace; text-transform:none; letter-spacing:0; font-size:1.1rem;">Чистое прохождение без эксплойтов. Только мастерство и удача.</p>
+        </div>
+      </div>
       <div id="speedrunListBlock" class="fade-in-up"></div>
     </div>
 
     <div class="page" id="page-pillars">
       <h2 class="section-title fade-in-up"><i class="fas fa-chess-rook"></i> PvP Столбы — тир-лист</h2>
+      <div class="grid fade-in-up">
+        <div class="pvp-mode-card" style="padding: 1.5rem;">
+          <h3 style="color:#fff; font-size: 1rem; margin-bottom: 10px;"><i class="fas fa-chess-rook" style="color:var(--orange-main);"></i> Pillar PvP</h3>
+          <p style="color:#a0a0a0; font-family:'VT323', monospace; text-transform:none; letter-spacing:0; font-size:1.1rem;">Классические столбы: поднимайся вверх, сбивай соперника, не упади сам.</p>
+        </div>
+      </div>
       <div id="pillarsListBlock" class="fade-in-up"></div>
     </div>
 
     <div class="page" id="page-rules">
       <h2 class="section-title fade-in-up"><i class="fas fa-scroll"></i> Правила и регламент</h2>
-      <div class="rules-content fade-in-up" style="background:#101010; border:1px solid #262626; border-radius:16px; padding:2rem; max-width:900px;">
-        <h3 style="color:var(--orange-main); font-size:1rem; margin-top:1.5rem; margin-bottom:1rem; font-family:'Press Start 2P', cursive;">1. Формат боёв</h3>
-        <p style="margin-bottom:1rem; color:#b0b0b0; font-size:1.1rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Все официальные дуэли проходят строго под присмотром судьи в Discord и Minecraft. Формат Bo3 (до 2 побед).</p>
-        
-        <h3 style="color:var(--orange-main); font-size:1rem; margin-top:1.5rem; margin-bottom:1rem; font-family:'Press Start 2P', cursive;">2. Запрещённое ПО</h3>
-        <p style="margin-bottom:1rem; color:#b0b0b0; font-size:1.1rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">KillAura, Fly, X-Ray, AutoClicker, Anti-KB. Бан навсегда.</p>
-        
-        <h3 style="color:var(--orange-main); font-size:1rem; margin-top:1.5rem; margin-bottom:1rem; font-family:'Press Start 2P', cursive;">3. Оценка</h3>
-        <p style="margin-bottom:1rem; color:#b0b0b0; font-size:1.1rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">2:0 = +15, 2:1 = +10, 1:2 = +2, 0:2 = 0.</p>
+      <div class="rules-content fade-in-up">
+        <h3><i class="fas fa-gavel"></i> 1. Формат боёв (3 раунда)</h3>
+        <p>Все официальные дуэли на платформе <strong>RX TIER</strong> проходят <strong>строго под присмотром судьи</strong>. Матчи проводятся в два этапа:</p>
+        <ul>
+          <li><strong>Discord:</strong> Оба игрока обязаны находиться в голосовом канале судьи и включить <strong>демонстрацию экрана</strong>.</li>
+          <li><strong>Minecraft:</strong> Бой проходит на официальном сервере.</li>
+        </ul>
+        <p>Сам бой проходит в формате <strong>Best of 3 (Bo3)</strong>:</p>
+        <ul>
+          <li><strong>Раунд 1:</strong> Стандартные условия.</li>
+          <li><strong>Раунд 2:</strong> Проигравший в первом раунде получает право сменить сторону.</li>
+          <li><strong>Раунд 3 (если 1:1):</strong> Решающий раунд. <strong>Смена кита запрещена.</strong></li>
+        </ul>
+
+        <h3><i class="fas fa-star"></i> 2. Как оцениваются бои</h3>
+        <p>За каждый официальный матч начисляются баллы:</p>
+        <ul>
+          <li><strong>Победа в матче (2:0):</strong> <span class="highlight">+15 баллов</span>.</li>
+          <li><strong>Победа в матче (2:1):</strong> <span class="highlight">+10 баллов</span>.</li>
+          <li><strong>Поражение (1:2):</strong> <span class="highlight">+2 балла</span>.</li>
+          <li><strong>Поражение (0:2):</strong> 0 баллов.</li>
+          <li><strong>Неявка на матч:</strong> <span class="highlight" style="color:#ff4b4b;">-10 баллов</span>.</li>
+        </ul>
+
+        <h3><i class="fas fa-skull-crossbones"></i> 3. Запрещённое ПО и читы</h3>
+        <p>Использование любых сторонних программ карается <strong>баном навсегда</strong>:</p>
+        <ul>
+          <li><strong>KillAura / Aimbot / Reach</strong></li>
+          <li><strong>Fly / Speed / NoFall</strong></li>
+          <li><strong>X-Ray / ESP</strong></li>
+          <li><strong>AutoClicker / Macros</strong></li>
+          <li><strong>Anti-Knockback</strong></li>
+        </ul>
+
+        <h3><i class="fas fa-handshake"></i> 4. Поведение и уважение</h3>
+        <ul>
+          <li>Оскорбления и токсичность запрещены.</li>
+          <li>Запрещено намеренно затягивать бой (кемпить более 2 минут).</li>
+          <li>Любые спорные ситуации решаются судьёй. Решение окончательное.</li>
+        </ul>
+
+        <h3><i class="fas fa-clipboard-check"></i> 5. Подача заявки</h3>
+        <ul>
+          <li>Заполни форму во вкладке <strong>«Заявки»</strong>.</li>
+          <li>Оба игрока обязаны записывать экран. <strong>Отсутствие записи = поражение.</strong></li>
+          <li><strong>Тайм-аут:</strong> до 5 минут между раундами.</li>
+        </ul>
       </div>
     </div>
 
+    <!-- СТРАНИЦА КАЛЬКУЛЯТОРА С ТАБЛИЦЕЙ -->
     <div class="page" id="page-rankcalc">
       <h2 class="section-title fade-in-up"><i class="fas fa-calculator"></i> Ранг по баллам</h2>
-      <div class="request-section fade-in-up" style="max-width:700px;">
-        <p style="color:#999; margin-bottom:1.5rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Введи сумму баллов — узнаешь свой ранг.</p>
+      <div class="request-section fade-in-up" style="max-width:800px;">
+        <p style="color:#999; margin-bottom:1.5rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Введи сумму баллов — узнаешь свой ранг. Чем выше баллы, тем выше тир.</p>
         <div class="request-grid" style="grid-template-columns:1fr;">
           <div>
             <label class="field-label" for="calcScore">Баллы</label>
@@ -284,6 +352,20 @@
             <button class="btn" id="calcRankBtn"><i class="fas fa-calculator"></i> Узнать ранг</button>
           </div>
           <div class="full" id="calcResult"></div>
+        </div>
+
+        <div style="margin-top:2rem;">
+          <h3 style="color:#fff; margin-bottom:1rem; font-size:1.2rem; font-family:'Press Start 2P', cursive;"><i class="fas fa-list" style="color:var(--orange-main);"></i> Таблица рангов</h3>
+          <table class="tierlist-table" style="width:100%; border-collapse:collapse;">
+            <thead>
+              <tr style="border-bottom: 2px solid #262626;">
+                <th style="text-align:left; padding:10px; font-family:'VT323', monospace; color:#888; font-size:1.1rem;">TIER</th>
+                <th style="text-align:left; padding:10px; font-family:'VT323', monospace; color:#888; font-size:1.1rem;">NAME</th>
+                <th style="text-align:right; padding:10px; font-family:'VT323', monospace; color:#888; font-size:1.1rem;">POINTS</th>
+              </tr>
+            </thead>
+            <tbody id="rankTableBody"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -314,15 +396,12 @@
     </div>
   </div>
 
-  <!-- Модалка для выбора режима -->
   <div class="modal-overlay" id="modeModal">
-    <div class="modal" id="modeModalContent">
-      <!-- Сюда рендерится контент через JS -->
-    </div>
+    <div class="modal" id="modeModalContent"></div>
   </div>
 
   <footer>
-    <div class="footer-staff" id="footerStaff" style="margin-bottom: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;"></div>
+    <div class="footer-staff" id="footerStaff"></div>
     <div class="footer-content">
       <div class="footer-logo"><span class="orange">RX</span> <span style="color:#fff;">TIER</span></div>
       <div class="footer-links">
@@ -333,8 +412,86 @@
     <div class="copyright"><i class="fas fa-copyright"></i> 2026 RX TIER · PvP & Speedrun Community</div>
   </footer>
 
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal" style="max-width:1000px;">
+      <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      <div id="loginScreen">
+        <h2 style="font-size:1.5rem; margin-bottom:1rem;"><i class="fas fa-lock"></i> Админ-доступ</h2>
+        <div class="login-box" style="display:flex; flex-direction:column; gap:1rem; max-width:400px; margin:0 auto;">
+          <input type="password" id="adminPassword" placeholder="Пароль" style="padding:1rem; background:#1a1a1a; border:1px solid #333; border-radius:8px; color:#fff; font-size:1.1rem; font-family:'VT323', monospace;">
+          <input type="password" id="githubToken" placeholder="GitHub Token" style="padding:1rem; background:#1a1a1a; border:1px solid #333; border-radius:8px; color:#fff; font-size:1.1rem; font-family:'VT323', monospace;">
+          <input type="text" id="githubRepo" placeholder="owner/repo" style="padding:1rem; background:#1a1a1a; border:1px solid #333; border-radius:8px; color:#fff; font-size:1.1rem; font-family:'VT323', monospace;">
+          <div class="error-msg" id="loginError" style="color:#ff6b6b; text-align:center;"></div>
+          <button class="btn" id="loginBtn"><i class="fas fa-key"></i> Войти</button>
+        </div>
+      </div>
+      <div class="admin-panel" id="adminPanel">
+        <h2 style="font-size:1.5rem; margin-bottom:1rem;"><i class="fas fa-tools"></i> Панель управления</h2>
+        <div class="admin-tabs" id="adminTabs" style="display:flex; gap:0.6rem; margin-bottom:1.5rem; border-bottom:1px solid #262626; padding-bottom:1rem;">
+          <button class="btn active" data-tab="players" style="font-size:0.8rem;">Игроки</button>
+          <button class="btn ghost" data-tab="staff" style="font-size:0.8rem;">Команда</button>
+        </div>
+        <div id="tabPlayers">
+          <div class="admin-tabs" style="display:flex; gap:0.6rem; margin-bottom:1rem;">
+            <button class="btn active" data-scope="pvp" style="font-size:0.8rem;">PvP</button>
+            <button class="btn ghost" data-scope="speedrun" style="font-size:0.8rem;">Спидран</button>
+            <button class="btn ghost" data-scope="pillars" style="font-size:0.8rem;">Столбы</button>
+          </div>
+          <div class="scope-header" style="display:flex; justify-content:space-between; margin-bottom:1rem;">
+            <h3 id="scopeTitle" style="font-size:1rem;"></h3>
+            <span class="scope-count" id="scopeCount" style="font-size:1rem; font-family:'VT323', monospace;"></span>
+          </div>
+          <div class="add-form" style="display:grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr auto; gap:0.5rem; margin-bottom:1rem;">
+            <input type="text" id="newName" placeholder="Ник" style="padding:0.8rem; background:#1a1a1a; border:1px solid #333; border-radius:6px; color:#fff; font-family:'VT323', monospace;">
+            <select id="newRegion" style="padding:0.8rem; background:#1a1a1a; border:1px solid #333; border-radius:6px; color:#fff; font-family:'VT323', monospace;"><option value="">Регион</option><option value="NA">NA</option><option value="EU">EU</option><option value="ME">ME</option></select>
+            <select id="newTotalRank" style="padding:0.8rem; background:#1a1a1a; border:1px solid #333; border-radius:6px; color:#fff; font-family:'VT323', monospace;"><option value="">Ранг</option><option>RX+</option><option>RX</option><option>HT1</option><option>HT2</option><option>HT3</option><option>LT1</option><option>LT2</option><option>LT3</option></select>
+            <input type="number" id="newPoints" placeholder="Баллы" style="padding:0.8rem; background:#1a1a1a; border:1px solid #333; border-radius:6px; color:#fff; font-family:'VT323', monospace;">
+            <input type="text" id="newSkin" placeholder="Скин URL" style="padding:0.8rem; background:#1a1a1a; border:1px solid #333; border-radius:6px; color:#fff; font-family:'VT323', monospace;">
+            <button class="btn" id="addPlayerBtn"><i class="fas fa-plus"></i></button>
+          </div>
+          <div id="modeScoresBox" style="display:flex; flex-direction:column; gap:5px; margin-bottom:1rem;"></div>
+          <div class="player-list" id="playerList"></div>
+        </div>
+        <div id="tabStaff" style="display:none;">
+          <div class="add-form" style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap:0.5rem; margin-bottom:1rem;">
+            <input type="text" id="staffName" placeholder="Ник" style="padding:0.8rem; background:#1a1a1a; border:1px solid #333; border-radius:6px; color:#fff; font-family:'VT323', monospace;">
+            <select id="staffRole" style="padding:0.8rem; background:#1a1a1a; border:1px solid #333; border-radius:6px; color:#fff; font-family:'VT323', monospace;"><option value="admins">Админ</option><option value="moderators">Модер</option></select>
+            <input type="text" id="staffAvatar" placeholder="Аватар URL" style="padding:0.8rem; background:#1a1a1a; border:1px solid #333; border-radius:6px; color:#fff; font-family:'VT323', monospace;">
+            <input type="text" id="staffLink" placeholder="Ссылка" style="padding:0.8rem; background:#1a1a1a; border:1px solid #333; border-radius:6px; color:#fff; font-family:'VT323', monospace;">
+            <button class="btn" id="addStaffBtn"><i class="fas fa-plus"></i></button>
+          </div>
+          <div class="player-list" id="staffList"></div>
+        </div>
+        <div style="margin-top:1.5rem; display:flex; gap:0.5rem; justify-content:flex-end;">
+           <button class="btn ghost small" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" style="position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1a1a1a; border:2px solid var(--orange-main); color:#fff; padding:0.8rem 1.2rem; border-radius:8px; font-weight:600; z-index:2000; display:none; font-family:'VT323', monospace;"></div>
+
+  <div class="tg-ad-widget" id="tgAdWidget">
+    <div class="tg-ad-header">
+      <div class="tg-title"><i class="fab fa-telegram"></i> RX TIER NEWS</div>
+      <button class="tg-ad-close" onclick="document.getElementById('tgAdWidget').style.display='none'"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="tg-ad-body">
+      <div class="tg-news-item">
+        <i class="fas fa-swords"></i>
+        <div><strong>Дуэль:</strong> KURATH67 <span>вызвал на бой</span> xFlame!</div>
+      </div>
+      <div class="tg-news-item">
+        <i class="fas fa-bolt"></i>
+        <div><strong>Спидран:</strong> <span>Обновлён мировой рекорд в категории</span> Any% <span>— SUB 15!</span></div>
+      </div>
+    </div>
+    <div class="tg-ad-footer">
+      <a href="https://t.me/rxtier" target="_blank" rel="noopener"><i class="fab fa-telegram"></i> Подписаться</a>
+    </div>
+  </div>
+
   <script>
-    // --- АНИМАЦИЯ ВСТУПЛЕНИЯ ---
     window.addEventListener('load', () => {
       setTimeout(() => {
         document.getElementById('introOverlay').classList.add('hidden');
@@ -348,46 +505,18 @@
     const ADMIN_PASSWORD = "RX_Admin_2025!x9#Kp7";
     const MAX_PLAYERS = 100;
     const DATA_FILE = "data.json";
-    const DISCORD_LINK = "https://discord.gg/твой_инвайт"; // ЗАМЕНИ
+    const DISCORD_LINK = "https://discord.gg/твой_инвайт";
 
-    // КИТЫ С ПРАВИЛЬНЫМИ ПРЕДМЕТАМИ
     const PVP_MODES = [
-      { 
-        id: "duels", name: "Duels", icon: "fa-swords", 
-        kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "golden_apple", "golden_apple", null, null] 
-      },
-      { 
-        id: "crystal", name: "Crystal PvP", icon: "fa-gem", 
-        kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_sword", "end_crystal", "obsidian", "totem_of_undying", "golden_apple"] 
-      },
-      { 
-        id: "sword", name: "Sword", icon: "fa-sword", 
-        kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_sword", "golden_apple", null, null, null] 
-      },
-      { 
-        id: "axe", name: "Axe", icon: "fa-hammer", 
-        kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_axe", "shield", "golden_apple", null, null] 
-      },
-      { 
-        id: "uhc", name: "UHC", icon: "fa-heart", 
-        kit: ["iron_helmet", "iron_chestplate", "iron_leggings", "iron_boots", "iron_sword", "bow", "arrow", "golden_apple", "lava_bucket"] 
-      },
-      { 
-        id: "sumo", name: "Sumo", icon: "fa-users", 
-        kit: [null, null, null, null, "stick", null, null, null, null] 
-      },
-      { 
-        id: "nodebuff", name: "NoDebuff", icon: "fa-ban", 
-        kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "potion", null, null, null] 
-      },
-      { 
-        id: "builduhc", name: "BuildUHC", icon: "fa-cubes", 
-        kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "bow", "arrow", "golden_apple", "lava_bucket", "water_bucket"] 
-      },
-      { 
-        id: "pillars", name: "Столбы", icon: "fa-chess-rook", 
-        kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", null, null, null, null] 
-      }
+      { id: "duels", name: "Duels", icon: "fa-swords", kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "golden_apple", "golden_apple", null, null] },
+      { id: "crystal", name: "Crystal PvP", icon: "fa-gem", kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_sword", "end_crystal", "obsidian", "totem_of_undying", "golden_apple"] },
+      { id: "sword", name: "Sword", icon: "fa-sword", kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_sword", "golden_apple", null, null, null] },
+      { id: "axe", name: "Axe", icon: "fa-hammer", kit: ["netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_axe", "shield", "golden_apple", null, null] },
+      { id: "uhc", name: "UHC", icon: "fa-heart", kit: ["iron_helmet", "iron_chestplate", "iron_leggings", "iron_boots", "iron_sword", "bow", "arrow", "golden_apple", "lava_bucket"] },
+      { id: "sumo", name: "Sumo", icon: "fa-users", kit: [null, null, null, null, "stick", null, null, null, null] },
+      { id: "nodebuff", name: "NoDebuff", icon: "fa-ban", kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "potion", null, null, null] },
+      { id: "builduhc", name: "BuildUHC", icon: "fa-cubes", kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", "bow", "arrow", "golden_apple", "lava_bucket", "water_bucket"] },
+      { id: "pillars", name: "Столбы", icon: "fa-chess-rook", kit: ["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots", "diamond_sword", null, null, null, null] }
     ];
 
     const SCOPES = {
@@ -396,12 +525,7 @@
       pillars:  { name: "Столбы",   icon: "fa-chess-rook" }
     };
 
-    const TIER_ICONS = {
-      "RX+": "fa-crown", "RX": "fa-crown",
-      "HT1": "fa-fire", "HT2": "fa-fire", "HT3": "fa-fire", "HT4": "fa-fire", "HT5": "fa-fire",
-      "LT1": "fa-leaf", "LT2": "fa-leaf", "LT3": "fa-leaf", "LT4": "fa-leaf", "LT5": "fa-leaf",
-      "—": "fa-tag"
-    };
+    const TIER_ICONS = { "RX+": "fa-crown", "RX": "fa-crown", "HT1": "fa-fire", "HT2": "fa-fire", "HT3": "fa-fire", "HT4": "fa-fire", "HT5": "fa-fire", "LT1": "fa-leaf", "LT2": "fa-leaf", "LT3": "fa-leaf", "LT4": "fa-leaf", "LT5": "fa-leaf", "—": "fa-tag" };
 
     const RANK_THRESHOLDS = [
       { min: 60, max: 99999, rank: "HT1", name: "High Tier 1" },
@@ -426,10 +550,10 @@
       tbody.innerHTML = RANK_THRESHOLDS.map(r => {
         const pointsText = r.max >= 99999 ? r.min + "+" : (r.min === r.max ? r.min : r.min + " – " + r.max);
         return `
-          <tr>
-            <td><span class="tl-mode-rank" style="font-size:0.9rem;"><i class="fas ${tierIcon(r.rank)}"></i> ${escapeHtml(r.rank)}</span></td>
-            <td style="color:#ddd;">${escapeHtml(r.name)}</td>
-            <td style="text-align:right; font-weight:700; color:var(--orange-main);">${escapeHtml(pointsText)}</td>
+          <tr style="border-bottom: 1px solid #1c1c1c;">
+            <td style="padding: 10px;"><span class="tl-mode-rank" style="font-size:1rem; padding:4px 8px;"><i class="fas ${tierIcon(r.rank)}"></i> ${escapeHtml(r.rank)}</span></td>
+            <td style="color:#ddd; padding:10px; font-family:'VT323', monospace; font-size:1.1rem;">${escapeHtml(r.name)}</td>
+            <td style="text-align:right; font-weight:700; color:var(--orange-main); padding:10px; font-family:'VT323', monospace; font-size:1.1rem;">${escapeHtml(pointsText)}</td>
           </tr>
         `;
       }).join("");
@@ -441,8 +565,8 @@
       let s = Number(score) || 0;
       const rankObj = RANK_THRESHOLDS.find(r => s >= r.min && s <= r.max) || { rank: "—", name: "Нет ранга" };
       $("calcResult").innerHTML = `
-        <div style="background:#141414; border:1px solid var(--orange-deep); border-radius:8px; padding:1.5rem; text-align:center;">
-          <div style="color:#888; font-size:0.9rem; margin-bottom:0.5rem;">Твой ранг за ${escapeHtml(String(s))} баллов:</div>
+        <div style="background:#141414; border:1px solid var(--orange-deep); border-radius:8px; padding:1.5rem; text-align:center; margin-top:1rem;">
+          <div style="color:#888; font-size:1rem; margin-bottom:0.5rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">Твой ранг за ${escapeHtml(String(s))} баллов:</div>
           <span class="tl-mode-rank" style="font-size:1.2rem; padding:0.5rem 1.5rem; font-family:'Press Start 2P', cursive;">
             <i class="fas ${tierIcon(rankObj.rank)}"></i> ${escapeHtml(rankObj.rank)}
           </span>
@@ -452,14 +576,7 @@
     }
 
     function normalizePlayer(p) {
-      return {
-        name: p.name || "",
-        region: p.region || "",
-        points: Number(p.points) || 0,
-        skin: p.skin || "",
-        totalRank: p.totalRank || "—",
-        pvpRanks: p.pvpRanks || {}
-      };
+      return { name: p.name || "", region: p.region || "", points: Number(p.points) || 0, skin: p.skin || "", totalRank: p.totalRank || "—", pvpRanks: p.pvpRanks || {} };
     }
 
     const defaultData = { players: { pvp: [], speedrun: [], pillars: [] }, staff: { admins: [], moderators: [] } };
@@ -474,13 +591,12 @@
 
     const $ = id => document.getElementById(id);
 
-    // Рендер карточек режимов
     function renderModePicker() {
       const grid = $("pvpModesGrid"); if (!grid) return;
       
       grid.innerHTML = PVP_MODES.map(m => {
         let invHtml = '';
-        for(let i=0; i<18; i++) { // 2 ряда по 9
+        for(let i=0; i<27; i++) { // 3 ряда по 9 слотов
           const item = m.kit[i];
           const imgTag = item ? `<img src="https://mc-heads.net/head/${item}/64" onerror="this.src='https://mc-heads.net/head/stone/64'">` : '';
           invHtml += `<div class="inv-slot">${imgTag}</div>`;
@@ -491,9 +607,7 @@
             <div class="pvp-mode-header">
               <div class="pvp-mode-title"><i class="fas ${m.icon}"></i> ${escapeHtml(m.name)}</div>
             </div>
-            <div class="inventory-preview">
-              ${invHtml}
-            </div>
+            <div class="inventory-preview">${invHtml}</div>
             <div class="pvp-mode-footer">
               <span>Нажми для деталей</span>
               <i class="fab fa-discord"></i>
@@ -519,8 +633,8 @@
 
       modalContent.innerHTML = `
         <button class="modal-close" onclick="document.getElementById('modeModal').classList.remove('active')"><i class="fas fa-times"></i></button>
-        <h2 style="color:#fff; font-size:1.5rem; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px; font-family:'Press Start 2P', cursive;"><i class="fas ${mode.icon}" style="color:var(--orange-main);"></i> ${escapeHtml(mode.name)}</h2>
-        <p style="color:#777; margin-bottom:2rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0; font-size:1.1rem;">Информация о режиме и текущем ките.</p>
+        <h2 style="color:#fff; font-size:1.5rem; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;"><i class="fas ${mode.icon}" style="color:var(--orange-main);"></i> ${escapeHtml(mode.name)}</h2>
+        <p style="color:#777; margin-bottom:2rem; font-size:1.1rem;">Информация о режиме и текущем ките.</p>
         
         <div style="background:#101010; padding:1.5rem; border-radius:12px; border:1px solid #262626;">
           <div style="display:grid; grid-template-columns: repeat(9, 1fr); gap:6px; margin-bottom: 1.5rem;">
@@ -528,7 +642,7 @@
           </div>
           <div style="display:flex; gap:1rem; flex-wrap:wrap;">
             <a href="${DISCORD_LINK}" target="_blank" class="btn" style="background:#7289DA; color:#fff;"><i class="fab fa-discord"></i> Discord</a>
-            <button class="btn ghost" style="background:transparent; border:2px solid var(--orange-main); color:var(--orange-main);" onclick="applyForMode('${mode.name}')">Подать заявку</button>
+            <button class="btn ghost" style="border:2px solid var(--orange-main); color:var(--orange-main);" onclick="applyForMode('${mode.name}')">Подать заявку</button>
           </div>
         </div>
       `;
@@ -543,10 +657,7 @@
         const reqModeSelect = $("reqMode");
         if(reqModeSelect) {
           for(let i=0; i<reqModeSelect.options.length; i++) {
-            if(reqModeSelect.options[i].value === modeName) {
-              reqModeSelect.selectedIndex = i;
-              break;
-            }
+            if(reqModeSelect.options[i].value === modeName) { reqModeSelect.selectedIndex = i; break; }
           }
         }
       }, 100);
@@ -563,18 +674,10 @@
     }
 
     async function ghPutFile(newData, sha) {
-      const body = {
-        message: "Update data.json via RX TIER admin",
-        content: btoa(unescape(encodeURIComponent(JSON.stringify(newData, null, 2)))),
-        sha: sha || undefined
-      };
+      const body = { message: "Update data.json via RX TIER admin", content: btoa(unescape(encodeURIComponent(JSON.stringify(newData, null, 2)))), sha: sha || undefined };
       const res = await fetch(`https://api.github.com/repos/${ghRepo}/contents/${DATA_FILE}`, {
         method: "PUT",
-        headers: {
-          Authorization: `Bearer ${ghToken}`,
-          Accept: "application/vnd.github+json",
-          "Content-Type": "application/json"
-        },
+        headers: { Authorization: `Bearer ${ghToken}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
         body: JSON.stringify(body)
       });
       if (!res.ok) throw new Error("GitHub PUT " + res.status + ": " + await res.text());
@@ -582,9 +685,7 @@
     }
 
     function normalizeAll() {
-      Object.keys(SCOPES).forEach(k => {
-        players[k] = (players[k] || []).map(normalizePlayer);
-      });
+      Object.keys(SCOPES).forEach(k => { players[k] = (players[k] || []).map(normalizePlayer); });
       if (!staff) staff = { admins: [], moderators: [] };
       if (!Array.isArray(staff.admins)) staff.admins = [];
       if (!Array.isArray(staff.moderators)) staff.moderators = [];
@@ -596,18 +697,13 @@
         if (!res.ok) throw new Error("no file");
         const json = await res.json();
         data = JSON.parse(JSON.stringify(defaultData));
-        if (json.players) Object.keys(SCOPES).forEach(k => {
-          data.players[k] = Array.isArray(json.players[k]) ? json.players[k] : [];
-        });
+        if (json.players) Object.keys(SCOPES).forEach(k => { data.players[k] = Array.isArray(json.players[k]) ? json.players[k] : []; });
         if (json.staff) data.staff = json.staff;
-        
         players = data.players;
         staff = data.staff;
         normalizeAll();
         setDataStatus("ok", "data.json загружен");
-      } catch (e) {
-        setDataStatus("warn", "data.json ещё не создан");
-      }
+      } catch (e) { setDataStatus("warn", "data.json ещё не создан"); }
       refreshAll();
     }
 
@@ -623,9 +719,7 @@
         dataSha = await ghPutFile(data, dataSha);
         showToast("Сохранено на GitHub. Подожди 30–60 сек.", "fa-cloud-upload-alt");
         return true;
-      } catch (e) {
-        console.error(e); showToast("Ошибка GitHub: " + e.message, "fa-times"); return false;
-      }
+      } catch (e) { console.error(e); showToast("Ошибка GitHub: " + e.message, "fa-times"); return false; }
     }
 
     const heroSection = $("heroSection");
@@ -679,12 +773,12 @@
 
     function fillModeScoresBox() {
       const box = $("modeScoresBox"); if (!box) return;
-      box.innerHTML = `<span style="color:#888; font-size:0.85rem;">Ранги по режимам:</span>` +
+      box.innerHTML = `<span style="color:#888; font-size:0.9rem;">Ранги по режимам:</span>` +
         PVP_MODES.map(m => `
-          <div class="mode-row">
-            <i class="fas ${m.icon}"></i>
-            <span>${escapeHtml(m.name)}</span>
-            <select data-mode-rank="${escapeAttr(m.id)}">
+          <div class="mode-row" style="display:flex; align-items:center; gap:8px;">
+            <i class="fas ${m.icon}" style="color:var(--orange-main); width:18px;"></i>
+            <span style="width:130px; font-size:1rem;">${escapeHtml(m.name)}</span>
+            <select data-mode-rank="${escapeAttr(m.id)}" style="flex:1; background:#0d0d0d; border:1px solid #333; border-radius:6px; padding:0.4rem; color:#fff; font-family:'VT323', monospace;">
               ${TIER_OPTIONS.map(opt => `<option value="${opt}">${opt || "—"}</option>`).join("")}
             </select>
           </div>
@@ -694,43 +788,27 @@
     function getModeRanks() {
       const box = $("modeScoresBox"); if (!box) return {};
       const ranks = {};
-      box.querySelectorAll("select[data-mode-rank]").forEach(sel => {
-        if (sel.value) ranks[sel.dataset.modeRank] = sel.value;
-      });
+      box.querySelectorAll("select[data-mode-rank]").forEach(sel => { if (sel.value) ranks[sel.dataset.modeRank] = sel.value; });
       return ranks;
     }
 
     function setModeRanks(ranks) {
       const box = $("modeScoresBox"); if (!box) return;
       const s = ranks && typeof ranks === "object" ? ranks : {};
-      box.querySelectorAll("select[data-mode-rank]").forEach(sel => {
-        sel.value = s[sel.dataset.modeRank] || "";
-      });
+      box.querySelectorAll("select[data-mode-rank]").forEach(sel => { sel.value = s[sel.dataset.modeRank] || ""; });
     }
 
     function playerCardHtml(p, i) {
       const placeClass = i === 0 ? "gold" : i === 1 ? "silver" : i === 2 ? "bronze" : "";
       const rowClass = i === 0 ? "top1" : i === 1 ? "top2" : i === 2 ? "top3" : "";
       const skin = skinUrl(p);
-      
-      const avatarHtml = skin
-        ? `<img class="pc-avatar" src="${escapeAttr(skin)}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="tl-avatar-ph" style="display:none; width:46px; height:46px; border-radius:8px;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</div>`
-        : `<div class="tl-avatar-ph" style="width:46px; height:46px; border-radius:8px;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</div>`;
-
+      const avatarHtml = skin ? `<img class="pc-avatar" src="${escapeAttr(skin)}" alt="">` : `<div class="tl-avatar-ph" style="width:46px; height:46px; border-radius:8px; display:flex; align-items:center; justify-content:center; background:#222;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</div>`;
       const regionClass = p.region ? `region-${p.region}` : "region-None";
       const regionHtml = p.region ? `<span class="pc-region ${regionClass}">${escapeHtml(p.region)}</span>` : "";
-
       const modesHtml = PVP_MODES.map(m => {
         const rank = (p.pvpRanks || {})[m.id];
-        if (!rank) {
-          return `<div class="pc-mode-badge empty" title="${escapeAttr(m.name)}: нет ранга">
-            <i class="fas ${m.icon}"></i>
-          </div>`;
-        }
-        return `<div class="pc-mode-badge active" title="${escapeAttr(m.name)}: ${escapeAttr(rank)}">
-          <i class="fas ${m.icon}"></i>
-          <span>${escapeHtml(rank)}</span>
-        </div>`;
+        if (!rank) return `<div class="pc-mode-badge empty" title="${escapeAttr(m.name)}: нет ранга"><i class="fas ${m.icon}"></i></div>`;
+        return `<div class="pc-mode-badge active" title="${escapeAttr(m.name)}: ${escapeAttr(rank)}"><i class="fas ${m.icon}"></i><span>${escapeHtml(rank)}</span></div>`;
       }).join("");
 
       return `<div class="player-card-row ${rowClass}">
@@ -738,21 +816,13 @@
         ${avatarHtml}
         <div class="pc-info">
           <div class="pc-name-row">
-            <div class="pc-name">
-              ${escapeHtml(p.name)}
-              ${regionHtml}
-            </div>
-            ${p.points > 0 ? `
-            <div class="pc-points-badge">
-              <i class="fas fa-star"></i> ${p.points} PTS
-            </div>` : ''}
+            <div class="pc-name">${escapeHtml(p.name)} ${regionHtml}</div>
+            ${p.points > 0 ? `<div class="pc-points-badge"><i class="fas fa-star"></i> ${p.points} PTS</div>` : ''}
           </div>
           <div class="pc-total" style="margin-top: 4px; margin-bottom: 2px;">
             <i class="fas fa-crown" style="color:var(--gold); font-size:0.8rem;"></i> ${escapeHtml(p.totalRank || "—")}
           </div>
-          <div class="pc-modes-grid">
-            ${modesHtml}
-          </div>
+          <div class="pc-modes-grid">${modesHtml}</div>
         </div>
       </div>`;
     }
@@ -763,16 +833,11 @@
       const tierOrder = { "RX+": 0, "RX": 1, "HT1": 2, "HT2": 3, "HT3": 4, "HT4": 5, "HT5": 6, "LT1": 7, "LT2": 8, "LT3": 9, "LT4": 10, "LT5": 11, "—": 99 };
       const list = [...(players[scopeKey] || [])].sort((a, b) => (tierOrder[a.totalRank] ?? 99) - (tierOrder[b.totalRank] ?? 99));
 
-      let html = `<div class="tierlist-wrap">
-        <div class="tierlist-head">
-          <h3><i class="fas ${scope.icon}"></i> ${scope.name} — тир-лист</h3>
-          <span class="tierlist-count">${list.length} / ${MAX_PLAYERS}</span>
-        </div>`;
+      let html = `<div class="tierlist-wrap"><div class="tierlist-head"><h3><i class="fas ${scope.icon}"></i> ${scope.name} — тир-лист</h3><span class="tierlist-count">${list.length} / ${MAX_PLAYERS}</span></div>`;
       if (list.length === 0) {
         html += `<div class="tl-empty" style="text-align:center; padding:2rem; color:#555; font-size:1.1rem;"><i class="fas fa-user-slash" style="display:block; font-size:2rem; margin-bottom:10px;"></i>Пока никого нет.</div></div>`;
         container.innerHTML = html; return;
       }
-      
       html += `<div class="player-list" style="gap:0;">`;
       list.forEach((p, i) => { html += playerCardHtml(p, i); });
       html += `</div></div>`;
@@ -791,11 +856,7 @@
         const scope = SCOPES[scopeKey];
         const tierOrder = { "RX+": 0, "RX": 1, "HT1": 2, "HT2": 3, "HT3": 4, "HT4": 5, "HT5": 6, "LT1": 7, "LT2": 8, "LT3": 9, "LT4": 10, "LT5": 11, "—": 99 };
         const list = [...(players[scopeKey] || [])].sort((a, b) => (tierOrder[a.totalRank] ?? 99) - (tierOrder[b.totalRank] ?? 99));
-        html += `<div class="tierlist-wrap">
-          <div class="tierlist-head">
-            <h3><i class="fas ${scope.icon}"></i> ${scope.name}</h3>
-            <span class="tierlist-count">${list.length} / ${MAX_PLAYERS}</span>
-          </div>`;
+        html += `<div class="tierlist-wrap"><div class="tierlist-head"><h3><i class="fas ${scope.icon}"></i> ${scope.name}</h3><span class="tierlist-count">${list.length} / ${MAX_PLAYERS}</span></div>`;
         if (list.length === 0) {
           html += `<div class="tl-empty" style="text-align:center; padding:2rem; color:#555; font-size:1.1rem;"><i class="fas fa-user-slash" style="display:block; font-size:2rem; margin-bottom:10px;"></i>Пока никого нет.</div>`;
         } else {
@@ -811,52 +872,32 @@
     function renderFooterStaff() {
       if (!footerStaff) return;
       let html = "";
-      
       const renderList = (title, icon, members) => {
         if (!members || members.length === 0) return "";
-        return `
-          <div class="staff-column" style="text-align:left; min-width:200px;">
-            <h4 style="color:var(--orange-main); font-size:0.9rem; margin-bottom:10px; border-bottom:1px solid #333; padding-bottom:5px; display:flex; align-items:center; gap:8px; font-family:'Press Start 2P', cursive;"><i class="fas ${icon}"></i> ${title}</h4>
-            ${members.map(m => `
-              <a href="${escapeAttr(m.link || '#')}" target="_blank" class="staff-member" style="display:flex; align-items:center; gap:10px; margin-bottom:10px; text-decoration:none; color:#ccc; transition:0.2s;">
-                <img src="${escapeAttr(m.avatar || 'https://mc-heads.net/head/' + encodeURIComponent(m.name) + '/64')}" style="width:30px; height:30px; border-radius:4px; object-fit:cover; border:1px solid var(--orange-deep); background:#1a1a1a;" alt="${escapeAttr(m.name)}">
-                <span style="font-weight:600; font-size:1.1rem; font-family:'VT323', monospace; text-transform:none; letter-spacing:0;">${escapeHtml(m.name)}</span>
-              </a>
-            `).join("")}
-          </div>
-        `;
+        return `<div class="staff-column"><h4><i class="fas ${icon}"></i> ${title}</h4>${members.map(m => `<a href="${escapeAttr(m.link || '#')}" target="_blank" class="staff-member"><img src="${escapeAttr(m.avatar || 'https://mc-heads.net/head/' + encodeURIComponent(m.name) + '/64')}" class="staff-avatar" alt="${escapeAttr(m.name)}"><span class="staff-name">${escapeHtml(m.name)}</span></a>`).join("")}</div>`;
       };
-
       html += renderList("Администраторы", "fa-user-shield", staff.admins);
       html += renderList("Модераторы", "fa-shield-alt", staff.moderators);
-      
       footerStaff.innerHTML = html;
     }
 
     function renderStaffList() {
       if (!staffList) return;
       let html = "";
-      
       const renderAdminList = (list, roleKey) => {
         return list.map((m, idx) => `
           <div class="player-row" data-role="${roleKey}" data-index="${idx}" style="display:grid; grid-template-columns: 44px 1fr 44px; gap:0.8rem; align-items:center; background:#121212; border:1px solid #242424; border-radius:8px; padding:0.8rem 1rem; margin-bottom:10px;">
             <div class="avatar" style="width:44px; height:44px; border-radius:6px; overflow:hidden; border:1px solid var(--orange-deep);"><img src="${escapeAttr(m.avatar || 'https://mc-heads.net/head/' + encodeURIComponent(m.name) + '/64')}" alt="" style="width:100%; height:100%; object-fit:cover;"></div>
             <div class="p-name">
-              <div class="p-name-row" style="font-family:'Press Start 2P', cursive; font-size:0.8rem; color:#fff;">${escapeHtml(m.name)} ${roleKey === 'admins' ? '<span class="pc-region region-EU" style="font-size:0.6rem;">ADMIN</span>' : '<span class="pc-region region-NA" style="font-size:0.6rem;">MOD</span>'}</div>
-              <div class="p-name-row" style="font-size:1rem; color:#888; font-family:'VT323', monospace; text-transform:none;">${escapeHtml(m.link || 'Нет ссылки')}</div>
+              <div class="p-name-row" style="font-size:0.8rem; color:#fff;">${escapeHtml(m.name)} ${roleKey === 'admins' ? '<span class="pc-region region-EU" style="font-size:0.6rem;">ADMIN</span>' : '<span class="pc-region region-NA" style="font-size:0.6rem;">MOD</span>'}</div>
+              <div class="p-name-row" style="font-size:1rem; color:#888;">${escapeHtml(m.link || 'Нет ссылки')}</div>
             </div>
-            <div class="p-edit" style="justify-self:end;">
-              <button class="btn danger small" style="padding:0.4rem 0.8rem; font-size:0.8rem;" data-del-staff="${roleKey}-${idx}"><i class="fas fa-trash"></i></button>
-            </div>
-          </div>
-        `).join("");
+            <div class="p-edit" style="justify-self:end;"><button class="btn danger small" style="padding:0.4rem 0.8rem; font-size:0.8rem;" data-del-staff="${roleKey}-${idx}"><i class="fas fa-trash"></i></button></div>
+          </div>`).join("");
       };
-
       html += renderAdminList(staff.admins, "admins");
       html += renderAdminList(staff.moderators, "moderators");
-      
-      staffList.innerHTML = html || `<div style="text-align:center; padding:2rem; color:#555; font-size:1.1rem; font-family:'VT323', monospace; text-transform:none;"><i class="fas fa-user-shield" style="display:block; font-size:2rem; margin-bottom:10px;"></i>Команда пуста.</div>`;
-      
+      staffList.innerHTML = html || `<div style="text-align:center; padding:2rem; color:#555; font-size:1.1rem;"><i class="fas fa-user-shield" style="display:block; font-size:2rem; margin-bottom:10px;"></i>Команда пуста.</div>`;
       staffList.querySelectorAll("[data-del-staff]").forEach(btn => {
         btn.addEventListener("click", async () => {
           const [role, idxStr] = btn.dataset.delStaff.split("-");
@@ -909,9 +950,7 @@
     adminModal.addEventListener("click", e => { if (e.target === adminModal) closeModal(); });
 
     async function tryLogin() {
-      if (adminPass.value !== ADMIN_PASSWORD) {
-        loginError.textContent = "❌ Неверный пароль."; adminPass.value = ""; adminPass.focus(); return;
-      }
+      if (adminPass.value !== ADMIN_PASSWORD) { loginError.textContent = "❌ Неверный пароль."; adminPass.value = ""; adminPass.focus(); return; }
       ghToken = ghTokenInput.value.trim(); ghRepo = ghRepoInput.value.trim();
       if (!ghToken || !ghRepo) { loginError.textContent = "Укажи GitHub токен и owner/repo."; return; }
       try {
@@ -920,8 +959,7 @@
         if (!data.players) data.players = { pvp: [], speedrun: [], pillars: [] };
         if (!data.staff) data.staff = { admins: [], moderators: [] };
         Object.keys(SCOPES).forEach(k => { if (!Array.isArray(data.players[k])) data.players[k] = []; });
-        players = data.players;
-        staff = data.staff;
+        players = data.players; staff = data.staff;
         normalizeAll();
         isLoggedIn = true; loginError.textContent = ""; adminPass.value = "";
         refreshAll(); showPanel();
@@ -932,28 +970,21 @@
     adminPass.addEventListener("keydown", e => { if (e.key === "Enter") tryLogin(); });
     logoutBtn.addEventListener("click", () => { isLoggedIn = false; ghToken = ""; ghRepo = ""; dataSha = null; closeModal(); });
 
-    document.querySelectorAll("#adminTabs .admin-tab").forEach(tab => {
+    document.querySelectorAll("#adminTabs .btn").forEach(tab => {
       tab.addEventListener("click", () => {
         const target = tab.dataset.tab;
-        document.querySelectorAll("#adminTabs .admin-tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        
-        if (target === "players") {
-          tabPlayers.style.display = "block";
-          tabStaff.style.display = "none";
-        } else {
-          tabPlayers.style.display = "none";
-          tabStaff.style.display = "block";
-          renderStaffList();
-        }
+        document.querySelectorAll("#adminTabs .btn").forEach(t => { t.classList.remove("active"); t.classList.add("ghost"); });
+        tab.classList.add("active"); tab.classList.remove("ghost");
+        if (target === "players") { tabPlayers.style.display = "block"; tabStaff.style.display = "none"; }
+        else { tabPlayers.style.display = "none"; tabStaff.style.display = "block"; renderStaffList(); }
       });
     });
 
-    document.querySelectorAll("#tabPlayers .admin-tab").forEach(tab => {
+    document.querySelectorAll("#tabPlayers .btn").forEach(tab => {
       tab.addEventListener("click", () => {
         currentScope = tab.dataset.scope; editingIndex = -1;
-        document.querySelectorAll("#tabPlayers .admin-tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active"); renderAdminList();
+        document.querySelectorAll("#tabPlayers .btn").forEach(t => { t.classList.remove("active"); t.classList.add("ghost"); });
+        tab.classList.add("active"); tab.classList.remove("ghost"); renderAdminList();
       });
     });
 
@@ -962,106 +993,68 @@
       scopeTitle.innerHTML = `<i class="fas ${scope.icon}"></i> ${scope.name} — игроки`;
       const list = players[currentScope] || [];
       scopeCount.textContent = `${list.length} / ${MAX_PLAYERS}`;
-      if (list.length === 0) {
-        playerList.innerHTML = `<div style="text-align:center; padding:2rem; color:#555; font-size:1.1rem; font-family:'VT323', monospace; text-transform:none;"><i class="fas fa-user-slash" style="display:block; font-size:2rem; margin-bottom:10px;"></i>Пока никого нет.</div>`;
-        return;
-      }
+      if (list.length === 0) { playerList.innerHTML = `<div style="text-align:center; padding:2rem; color:#555; font-size:1.1rem;"><i class="fas fa-user-slash" style="display:block; font-size:2rem; margin-bottom:10px;"></i>Пока никого нет.</div>`; return; }
       playerList.innerHTML = list.map((p, idx) => {
         const skin = skinUrl(p);
-        const avatarHtml = skin
-          ? `<img src="${escapeAttr(skin)}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" style="width:100%; height:100%; object-fit:cover;"><span style="display:none;">${escapeHtml((p.name||"?").charAt(0).toUpperCase())}</span>`
-          : escapeHtml((p.name||"?").charAt(0).toUpperCase());
+        const avatarHtml = skin ? `<img src="${escapeAttr(skin)}" alt="" style="width:100%; height:100%; object-fit:cover;">` : escapeHtml((p.name||"?").charAt(0).toUpperCase());
         return `<div class="player-row" data-index="${idx}">
           <div class="avatar">${avatarHtml}</div>
           <div class="p-name">
-            <div class="p-name-row" style="font-family:'Press Start 2P', cursive; font-size:0.8rem;">${escapeHtml(p.name)} ${p.region ? `<span class="pc-region region-${p.region}">${p.region}</span>` : ''}</div>
+            <div class="p-name-row" style="font-size:0.8rem;">${escapeHtml(p.name)} ${p.region ? `<span class="pc-region region-${p.region}">${p.region}</span>` : ''}</div>
             <div class="p-name-row">${modeIconsHtml(p)}</div>
-            <div class="p-name-row"><span class="tl-mode-rank" style="font-family:'VT323', monospace; text-transform:none;"><i class="fas ${tierIcon(p.totalRank)}"></i> ${escapeHtml(p.totalRank || "—")}</span></div>
+            <div class="p-name-row"><span class="tl-mode-rank" style="font-family:'VT323', monospace;"><i class="fas ${tierIcon(p.totalRank)}"></i> ${escapeHtml(p.totalRank || "—")}</span></div>
           </div>
-          <div class="p-edit">
-            <button class="btn ghost small" data-edit="${idx}"><i class="fas fa-pen"></i></button>
-            <button class="btn danger small" data-del="${idx}"><i class="fas fa-trash"></i></button>
-          </div>
+          <div class="p-edit"><button class="btn ghost small" data-edit="${idx}"><i class="fas fa-pen"></i></button><button class="btn danger small" data-del="${idx}"><i class="fas fa-trash"></i></button></div>
         </div>`;
       }).join("");
-      playerList.querySelectorAll("[data-del]").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          const i = parseInt(btn.dataset.del, 10);
-          if (!confirm(`Удалить «${players[currentScope][i].name}»?`)) return;
-          players[currentScope].splice(i, 1);
-          data.players = players; await pushToGitHub(); refreshAll();
-        });
-      });
-      playerList.querySelectorAll("[data-edit]").forEach(btn => {
-        btn.addEventListener("click", () => startEdit(parseInt(btn.dataset.edit, 10)));
-      });
+      playerList.querySelectorAll("[data-del]").forEach(btn => { btn.addEventListener("click", async () => { const i = parseInt(btn.dataset.del, 10); if (!confirm(`Удалить «${players[currentScope][i].name}»?`)) return; players[currentScope].splice(i, 1); data.players = players; await pushToGitHub(); refreshAll(); }); });
+      playerList.querySelectorAll("[data-edit]").forEach(btn => { btn.addEventListener("click", () => startEdit(parseInt(btn.dataset.edit, 10))); });
     }
 
     function startEdit(idx) {
       const p = players[currentScope][idx]; if (!p) return;
       editingIndex = idx;
-      newName.value = p.name || ""; 
-      newRegion.value = p.region || "";
-      newTotalRank.value = p.totalRank || "";
-      newPoints.value = p.points || 0;
-      newSkin.value = p.skin || "";
+      newName.value = p.name || ""; newRegion.value = p.region || ""; newTotalRank.value = p.totalRank || ""; newPoints.value = p.points || 0; newSkin.value = p.skin || "";
       setModeRanks(p.pvpRanks);
-      addPlayerBtn.innerHTML = `<i class="fas fa-save"></i> Сохранить`;
+      addPlayerBtn.innerHTML = `<i class="fas fa-save"></i>`;
       addPlayerBtn.classList.add("success");
       newName.focus(); showToast("Режим редактирования.", "fa-pen");
     }
     function cancelEdit() {
-      editingIndex = -1;
-      newName.value = ""; newRegion.value = ""; newTotalRank.value = ""; newPoints.value = ""; newSkin.value = "";
-      setModeRanks({});
-      addPlayerBtn.innerHTML = `<i class="fas fa-plus"></i> Добавить`;
-      addPlayerBtn.classList.remove("success");
+      editingIndex = -1; newName.value = ""; newRegion.value = ""; newTotalRank.value = ""; newPoints.value = ""; newSkin.value = "";
+      setModeRanks({}); addPlayerBtn.innerHTML = `<i class="fas fa-plus"></i>`; addPlayerBtn.classList.remove("success");
     }
 
     async function addOrSavePlayer() {
       const name = newName.value.trim();
       if (!name) { alert("Введите ник."); newName.focus(); return; }
-      const region = newRegion.value;
-      const totalRank = newTotalRank.value.trim() || "—";
-      const points = parseInt(newPoints.value, 10) || 0;
-      const skin = newSkin.value.trim();
-      const pvpRanks = getModeRanks();
+      const region = newRegion.value; const totalRank = newTotalRank.value.trim() || "—";
+      const points = parseInt(newPoints.value, 10) || 0; const skin = newSkin.value.trim(); const pvpRanks = getModeRanks();
       const list = players[currentScope];
-
       if (editingIndex >= 0) {
         list[editingIndex] = { name, region, totalRank, points, skin, pvpRanks };
-        data.players = players; await pushToGitHub(); refreshAll();
-        showToast(`«${name}» обновлён`, "fa-save"); cancelEdit(); return;
+        data.players = players; await pushToGitHub(); refreshAll(); showToast(`«${name}» обновлён`, "fa-save"); cancelEdit(); return;
       }
       if (list.length >= MAX_PLAYERS) { alert("Лимит " + MAX_PLAYERS); return; }
-      if (list.some(p => p.name.toLowerCase() === name.toLowerCase())) {
-        if (!confirm(`«${name}» уже есть. Добавить ещё?`)) return;
-      }
+      if (list.some(p => p.name.toLowerCase() === name.toLowerCase())) { if (!confirm(`«${name}» уже есть. Добавить ещё?`)) return; }
       list.push({ name, region, totalRank, points, skin, pvpRanks });
       data.players = players; await pushToGitHub(); refreshAll();
       showToast(`«${name}» добавлен`, "fa-user-plus");
       newName.value = ""; newRegion.value = ""; newTotalRank.value = ""; newPoints.value = ""; newSkin.value = "";
-      setModeRanks({});
-      newName.focus();
+      setModeRanks({}); newName.focus();
     }
     addPlayerBtn.addEventListener("click", addOrSavePlayer);
-    [newName, newRegion, newTotalRank, newPoints, newSkin].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") addOrSavePlayer(); }));
 
     async function addStaffMember() {
       const name = staffName.value.trim();
       if (!name) { alert("Введите ник."); staffName.focus(); return; }
-      const role = staffRole.value;
-      const avatar = staffAvatar.value.trim() || `https://mc-heads.net/head/${encodeURIComponent(name)}/64`;
-      const link = staffLink.value.trim();
-      
+      const role = staffRole.value; const avatar = staffAvatar.value.trim() || `https://mc-heads.net/head/${encodeURIComponent(name)}/64`; const link = staffLink.value.trim();
       staff[role].push({ name, avatar, link });
-      data.staff = staff;
-      await pushToGitHub(); refreshAll();
+      data.staff = staff; await pushToGitHub(); refreshAll();
       showToast(`«${name}» добавлен в команду`, "fa-user-shield");
       staffName.value = ""; staffAvatar.value = ""; staffLink.value = "";
     }
     addStaffBtn.addEventListener("click", addStaffMember);
-    [staffName, staffAvatar, staffLink].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") addStaffMember(); }));
 
     function fillRequestModes() {
       $("reqMode").innerHTML = PVP_MODES.map(m => `<option value="${escapeAttr(m.name)}">${escapeHtml(m.name)}</option>`).join("") + `<option value="Любой">Любой</option>`;
@@ -1071,57 +1064,38 @@
     function showToast(text, icon = "fa-check") {
       if (!toast) return;
       toast.innerHTML = `<i class="fas ${icon}"></i>${escapeHtml(text)}`;
-      toast.classList.add("show");
+      toast.style.display = "block";
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+      toastTimer = setTimeout(() => toast.style.display = "none", 3000);
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[s]));
-    }
-    function escapeAttr(str) {
-      return String(str).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-    }
+    function escapeHtml(str) { return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[s])); }
+    function escapeAttr(str) { return String(str).replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 
     function modeIconsHtml(p) {
       const ranks = p.pvpRanks || {};
       return PVP_MODES.map(m => {
         const rank = ranks[m.id];
-        if (!rank) {
-          return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: нет ранга" style="opacity:0.3; font-family:'VT323', monospace; text-transform:none;"><i class="fas ${m.icon}"></i></span>`;
-        }
-        return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: ${escapeAttr(rank)}" style="font-family:'VT323', monospace; text-transform:none;"><i class="fas ${m.icon}"></i> ${escapeHtml(rank)}</span>`;
+        if (!rank) return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}" style="opacity:0.3;"><i class="fas ${m.icon}"></i></span>`;
+        return `<span class="tl-mode-rank" title="${escapeAttr(m.name)}: ${escapeAttr(rank)}"><i class="fas ${m.icon}"></i> ${escapeHtml(rank)}</span>`;
       }).join("");
     }
 
     function refreshAll() {
-      renderAllScopeLists();
-      renderPublicLists();
-      renderFooterStaff();
-      if (isLoggedIn) {
-        renderAdminList();
-        renderStaffList();
-      }
+      renderAllScopeLists(); renderPublicLists(); renderFooterStaff();
+      if (isLoggedIn) { renderAdminList(); renderStaffList(); }
     }
 
-    // Инициализация
-    renderModePicker();
-    fillRequestModes();
-    fillModeScoresBox();
-    renderRankTable();
-    $("calcRankBtn").addEventListener("click", calcRank);
-    $("calcScore").addEventListener("keydown", e => { if (e.key === "Enter") calcRank(); });
+    renderModePicker(); fillRequestModes(); fillModeScoresBox(); renderRankTable();
     loadPublicData();
     setInterval(loadPublicData, 60000);
     window.addEventListener("hashchange", () => {
       const hash = location.hash.replace("#", "");
-      if (["pvp","speedrun","pillars","rankcalc","players","request","rules"].includes(hash)) navigate(hash);
-      else navigate("home");
+      if (["pvp","speedrun","pillars","rankcalc","players","request","rules"].includes(hash)) navigate(hash); else navigate("home");
     });
     (function initRoute() {
       const initial = location.hash.replace("#", "");
-      if (["pvp","speedrun","pillars","rankcalc","players","request","rules"].includes(initial)) navigate(initial);
-      else navigate("home");
+      if (["pvp","speedrun","pillars","rankcalc","players","request","rules"].includes(initial)) navigate(initial); else navigate("home");
     })();
   </script>
 </body>
