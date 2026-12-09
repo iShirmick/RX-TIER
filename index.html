@@ -29,11 +29,21 @@
     nav a i { color: var(--orange-main); font-size: 1rem; }
     nav a:hover { color: var(--orange-main); border-bottom-color: var(--orange-main); transform: translateY(-2px); }
     nav a.active { color: var(--orange-main); border-bottom-color: var(--orange-main); }
-    .hero { background: radial-gradient(circle at 30% 30%, #1f1a14, #030303); padding: 4rem 2rem; text-align: center; border-bottom: 1px solid #2b1f0f; position: relative; overflow: hidden; }
+    
+    /* Обновленный Hero-блок */
+    .hero { background: radial-gradient(circle at 30% 30%, #1f1a14, #030303); padding: 5rem 2rem 4rem; text-align: center; border-bottom: 1px solid #2b1f0f; position: relative; overflow: hidden; }
     .hero::before { content: ""; position: absolute; top: -50%; left: -20%; width: 140%; height: 140%; background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,140,26,0.02) 40px, rgba(255,140,26,0.02) 80px); pointer-events: none; }
     .hero h1 { font-size: 4rem; font-weight: 900; text-transform: uppercase; letter-spacing: 6px; background: linear-gradient(135deg, #ffb86b, #ff8c1a, #cc5500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 30px rgba(255,140,26,0.5); margin-bottom: 1rem; }
-    .hero p { font-size: 1.25rem; color: #b0b0b0; max-width: 700px; margin: 0 auto 2rem; border-left: 4px solid var(--orange-main); text-align: left; background: rgba(20,20,20,0.6); backdrop-filter: blur(4px); padding: 1rem 2rem; border-radius: 0 20px 20px 0; }
-    .badge { display: inline-block; background: var(--orange-main); color: #0a0a0a; font-weight: 800; padding: 0.6rem 2rem; border-radius: 40px; font-size: 1.1rem; letter-spacing: 2px; box-shadow: 0 0 30px rgba(255,140,26,0.6); text-transform: uppercase; }
+    .hero p.lead { font-size: 1.3rem; color: #e0e0e0; max-width: 800px; margin: 0 auto 1.5rem; font-weight: 500; }
+    .hero p.instructions { font-size: 1.05rem; color: #b0b0b0; max-width: 850px; margin: 0 auto 2.5rem; text-align: left; background: rgba(20,20,20,0.6); backdrop-filter: blur(4px); padding: 1.5rem 2rem; border-radius: 12px; border-left: 4px solid var(--orange-main); }
+    .hero p.instructions strong { color: #fff; }
+    .hero p.instructions i { color: var(--orange-main); margin-right: 8px; }
+    .hero .badge-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--orange-main); color: #0a0a0a; font-weight: 800; padding: 0.6rem 2rem; border-radius: 40px; font-size: 1rem; letter-spacing: 1px; box-shadow: 0 0 30px rgba(255,140,26,0.4); text-transform: uppercase; text-decoration: none; transition: 0.2s; }
+    .badge:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(255,140,26,0.7); }
+    .badge.outline { background: transparent; border: 2px solid var(--orange-main); color: var(--orange-main); box-shadow: none; }
+    .badge.outline:hover { background: var(--orange-main); color: #000; }
+    
     .container { max-width: 1400px; margin: 0 auto; padding: 3rem 2rem; flex: 1; width: 100%; }
     
     .section-title { 
@@ -336,7 +346,8 @@
       nav { justify-content: center; gap: 1rem; }
       nav a { font-size: 0.9rem; }
       .hero h1 { font-size: 2.8rem; letter-spacing: 3px; } 
-      .hero p { font-size: 1.1rem; padding: 0.8rem 1.2rem; }
+      .hero p.lead { font-size: 1.1rem; }
+      .hero p.instructions { font-size: 1rem; padding: 1.2rem 1.5rem; }
       .section-title { font-size: 1.8rem; } 
       .footer-content { flex-direction: column; }
       .footer-staff { flex-direction: column; align-items: center; text-align: center; }
@@ -383,10 +394,21 @@
     </nav>
   </header>
 
+  <!-- ОБНОВЛЕННЫЙ HERO-БЛОК -->
   <section class="hero" id="heroSection">
     <h1>RX TIER</h1>
-    <p><i class="fas fa-fire" style="color: var(--orange-main); margin-right: 12px;"></i>
-      Добро пожаловать на официальный сайт сообщества. Здесь ты можешь проверить свой ранг, вызвать соперника на дуэль и узнать последние новости из мира Minecraft PvP.</p>
+    <p class="lead">Твой путь к вершине PvP и скоростного прохождения Minecraft. Оранжевый драйв, максимум скорости.</p>
+    
+    <p class="instructions">
+      <i class="fas fa-info-circle"></i> <strong>Что это такое?</strong> RX TIER — это независимая площадка для проведения официальных дуэлей по Minecraft (PvP) и соревнований по спидрану. Мы ведём прозрачный рейтинг игроков, присваиваем тиры (HT1, LT2 и т.д.) и фиксируем результаты в общем тир-листе.<br><br>
+      <i class="fas fa-play-circle"></i> <strong>Как принять участие?</strong> Заполни форму на вкладке <strong>«Заявки»</strong>, выбрав режим и соперника. С тобой свяжется судья для согласования времени. Бой проходит <strong>только под присмотром</strong> в Discord (демонстрация экрана) и в Minecraft на официальном сервере.<br><br>
+      <i class="fas fa-star"></i> <strong>Почему это круто?</strong> Победа в матче приносит баллы, которые повышают твой ранг. Докажи, что ты лучший, и попади в топ сводного списка игроков!
+    </p>
+    
+    <div class="badge-container">
+      <a href="#request" onclick="navigate('request')" class="badge"><i class="fas fa-paper-plane"></i> Оставить заявку</a>
+      <a href="#rules" onclick="navigate('rules')" class="badge outline"><i class="fas fa-scroll"></i> Читать правила</a>
+    </div>
     <div class="badge"><i class="fas fa-skull"></i> PvP & SPEEDRUN <i class="fas fa-bolt"></i></div>
   </section>
 
@@ -425,51 +447,60 @@
       <h2 class="section-title"><i class="fas fa-scroll"></i> Правила и регламент</h2>
       
       <div class="rules-content">
-        <h3><i class="fas fa-gavel"></i> 1. Формат боёв (3 раунда)</h3>
-        <p>Все официальные дуэли на платформе <strong>RX TIER</strong> проходят в формате <strong>Best of 3 (Bo3)</strong> — до двух побед одного из игроков.</p>
+        <h3><i class="fas fa-gavel"></i> 1. Формат боёв (3 раунда) и условия</h3>
+        <p>Все официальные дуэли на платформе <strong>RX TIER</strong> проходят <strong>строго под присмотром судьи</strong>. Матчи проводятся в два этапа:</p>
+        <ul>
+          <li><strong>Discord:</strong> Оба игрока обязаны находиться в голосовом канале судьи и включить <strong>демонстрацию экрана</strong> (Screen Share) на всё время матча. Это необходимо для фиксации читов и спорных моментов.</li>
+          <li><strong>Minecraft:</strong> Бой проходит на официальном сервере RX TIER или на приватном сервере, предоставленном судьёй. Использование сторонних серверов запрещено.</li>
+        </ul>
+        <p>Сам бой проходит в формате <strong>Best of 3 (Bo3)</strong> — до двух побед одного из игроков:</p>
         <ul>
           <li><strong>Раунд 1:</strong> Стандартные условия (карта и кит определяются выбранным режимом).</li>
-          <li><strong>Раунд 2:</strong> Проигравший в первом раунде получает право выбрать смену стороны (если применимо к режиму).</li>
-          <li><strong>Раунд 3 (если 1:1):</strong> Решающий раунд. Кит и карта выбираются судьёй или случайным образом.</li>
+          <li><strong>Раунд 2:</strong> Проигравший в первом раунде получает право сменить сторону или выбрать карту (если это предусмотрено режимом).</li>
+          <li><strong>Раунд 3 (если 1:1):</strong> Решающий раунд. Кит и карта выбираются судьёй или случайным образом. <strong>Смена кита в решающем раунде запрещена.</strong></li>
         </ul>
-        <p><span class="highlight">Победа в раунде</span> присуждается игроку, который убил соперника или выбил его с арены (в зависимости от режима).</p>
+        <p><span class="highlight">Победа в раунде</span> присуждается игроку, который убил соперника или выбил его с арены (в зависимости от режима). Если игрок вылетает из игры (дисконнект), судья может присудить техническое поражение в раунде.</p>
 
         <h3><i class="fas fa-star"></i> 2. Как оцениваются бои и начисляются баллы</h3>
-        <p>За каждый официальный матч начисляются баллы, которые влияют на твой общий ранг и место в тир-листе.</p>
+        <p>За каждый официальный матч начисляются баллы, которые влияют на твой общий ранг и место в тир-листе. <strong>Очки начисляет только судья</strong> после окончания матча.</p>
         <ul>
           <li><strong>Победа в матче (2:0):</strong> <span class="highlight">+15 баллов</span> к рейтингу.</li>
           <li><strong>Победа в матче (2:1):</strong> <span class="highlight">+10 баллов</span> к рейтингу.</li>
           <li><strong>Поражение (1:2):</strong> <span class="highlight">+2 балла</span> (утешительные за упорную борьбу).</li>
           <li><strong>Поражение (0:2):</strong> 0 баллов.</li>
-          <li><strong>Техническая победа (неявка соперника):</strong> <span class="highlight">+15 баллов</span>.</li>
+          <li><strong>Техническая победа:</strong> <span class="highlight">+15 баллов</span> (если соперник не явился или был дисквалифицирован).</li>
+          <li><strong>Неявка на матч:</strong> <span class="highlight" style="color:#ff4b4b;">-10 баллов</span> от текущего рейтинга.</li>
         </ul>
-        <p>Баллы суммируются с баллами за отдельные режимы (Duels, Crystal PvP и т.д.), формируя итоговый <strong>Total Score</strong>.</p>
+        <p>Баллы суммируются с баллами за отдельные режимы (Duels, Crystal PvP и т.д.), формируя итоговый <strong>Total Score</strong>. Оспорить начисление баллов можно в течение 24 часов после матча, прикрепив запись.</p>
 
-        <h3><i class="fas fa-skull-crossbones"></i> 3. Запрещённое ПО и читы</h3>
-        <p>Использование любых сторонних программ, дающих нечестное преимущество, строго карается <strong>баном навсегда</strong> и удалением из тир-листа.</p>
+        <h3><i class="fas fa-skull-crossbones"></i> 3. Запрещённое ПО и читы (Строгий бан)</h3>
+        <p>Использование любых сторонних программ, дающих нечестное преимущество, строго карается <strong>баном навсегда</strong> и удалением из тир-листа без права восстановления.</p>
         <ul>
           <li><strong>KillAura / Aimbot</strong> — любые формы автоприцеливания и автоударов.</li>
           <li><strong>Fly / Speed / NoFall</strong> — любые модификации движения, полёта или урона от падения.</li>
           <li><strong>X-Ray / ESP</strong> — просвечивание блоков и отображение сущностей через стены.</li>
           <li><strong>AutoClicker / Macros</strong> — автоматизация кликов или комбо-связок (разрешён только обычный клик).</li>
           <li><strong>Читы на реген / Anti-Knockback</strong> — любые изменения физики отбрасывания или здоровья.</li>
+          <li><strong>Смена версии клиента</strong> во время матча (разрешена только заранее оговорённая версия).</li>
         </ul>
-        <p>Разрешённые модификации: OptiFine, Sodium, Lunar Client, Badlion Client (без встроенных читов), а также стандартные настройки управления.</p>
+        <p>Разрешённые модификации: OptiFine, Sodium, Lunar Client, Badlion Client (без встроенных читов), а также стандартные настройки управления. Использование макросов на мыши/клавиатуре приравнивается к читерству.</p>
 
         <h3><i class="fas fa-handshake"></i> 4. Поведение и уважение</h3>
         <ul>
-          <li>Оскорбления, токсичность и унижение соперника запрещены. За нарушение — предупреждение, при повторе — временный бан.</li>
-          <li>Запрещено намеренно затягивать бой (кемпить на краю карты более 2 минут без атаки).</li>
-          <li>Любые спорные ситуации решаются судьёй. Решение судьи окончательное.</li>
+          <li>Оскорбления, токсичность и унижение соперника запрещены. За нарушение — предупреждение, при повторе — временный бан (от 3 дней).</li>
+          <li>Запрещено намеренно затягивать бой (кемпить на краю карты более 2 минут без атаки). Судья вправе выдать предупреждение и снизить баллы.</li>
+          <li>Любые спорные ситуации решаются судьёй. <strong>Решение судьи окончательное и обжалованию не подлежит.</strong></li>
+          <li>Запрещено перебивать судью во время объявления результатов или инструкций.</li>
         </ul>
 
         <h3><i class="fas fa-clipboard-check"></i> 5. Подача заявки и судейство</h3>
         <p>Чтобы вызвать соперника на официальный матч:</p>
         <ul>
           <li>Заполни форму во вкладке <strong>«Заявки»</strong>.</li>
-          <li>После отправки заявки с тобой свяжется судья для подтверждения времени и выбора режима.</li>
-          <li>Перед началом боя оба игрока обязаны записать экран (запись боя). Это защита от читов и спорных моментов.</li>
+          <li>После отправки заявки с тобой свяжется судья для подтверждения времени и выбора режима. <strong>Заявки без указания Discord-тега рассматриваться не будут.</strong></li>
+          <li>Перед началом боя оба игрока обязаны записать экран (запись боя). Это защита от читов и спорных моментов. <strong>Отсутствие записи = техническое поражение.</strong></li>
           <li>Результат боя вносится судьёй в общий рейтинг (data.json) в течение 24 часов.</li>
+          <li><strong>Тайм-аут:</strong> Игрок может взять паузу до 5 минут между раундами (по уважительной причине). Превышение паузы — техническое поражение в раунде.</li>
         </ul>
       </div>
     </div>
@@ -1169,7 +1200,6 @@
     adminPass.addEventListener("keydown", e => { if (e.key === "Enter") tryLogin(); });
     logoutBtn.addEventListener("click", () => { isLoggedIn = false; ghToken = ""; ghRepo = ""; dataSha = null; closeModal(); });
 
-    // Обработчики для вкладок админки
     document.querySelectorAll("#adminTabs .admin-tab").forEach(tab => {
       tab.addEventListener("click", () => {
         const target = tab.dataset.tab;
@@ -1195,7 +1225,6 @@
       });
     });
 
-    // Обработчики для игроков
     function renderAdminList() {
       const scope = SCOPES[currentScope];
       scopeTitle.innerHTML = `<i class="fas ${scope.icon}"></i> ${scope.name} — игроки`;
@@ -1286,7 +1315,6 @@
     addPlayerBtn.addEventListener("click", addOrSavePlayer);
     [newName, newRegion, newTotalRank, newPoints, newSkin].forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") addOrSavePlayer(); }));
 
-    // Обработчик добавления члена команды
     async function addStaffMember() {
       const name = staffName.value.trim();
       if (!name) { alert("Введите ник."); staffName.focus(); return; }
