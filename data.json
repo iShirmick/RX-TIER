@@ -22,5 +22,21 @@
     ],
     "speedrun": [],
     "pillars": []
+ },
+  "staff": {
+    "admins": [
+      {
+        "name": "KURATH67",
+        "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/63c9a64d-d36d-492c-889a-75767e409069-profile_image-70x70.png",
+        "link": "https://t.me/rxtier"
+      }
+    ],
+    "moderators": [
+      {
+        "name": "r3dept",
+        "avatar": "https://mc-heads.net/head/r3dept/64",
+        "link": ""
+      }
+    ]
   }
 }
